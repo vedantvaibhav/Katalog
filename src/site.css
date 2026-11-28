@@ -1,0 +1,371 @@
+/* The site's styles: the brand's tokens, the home page, the pages and every piece on them.
+   index.html and design-system.html both read this file. */
+
+/* ---- brand ------------------------------------------------------------------------- */
+:root {
+    color-scheme: light;
+    --orange: #ff5b0f;
+    --orange-ink: #e24a05;   /* the orange, for small text on white */
+    --ink: #141414;
+    --ink-2: rgba(20, 20, 20, 0.68);
+    --ink-3: rgba(20, 20, 20, 0.44);
+    --line: #e4e2dc;
+    --paper: #f6f5f2;
+    --cream: #f6efe6;
+    --white: #ffffff;
+    --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+    --text: "Geist", "Helvetica Neue", Arial, sans-serif;
+    --edge: clamp(16px, 2.4vw, 36px);
+    --pad: clamp(16px, 1.6vw, 24px);
+    --gap: clamp(36px, 4.2vw, 64px);     /* between one block of a page and the next */
+    --ease: cubic-bezier(.2, .7, .1, 1);
+    /* how everything arrives: quick off the mark, then a long soft landing, no bounce */
+    --rise: cubic-bezier(.19, 1, .22, 1);
+    --swap: cubic-bezier(.65, 0, .35, 1);  /* a thing crossing from one place to another: the orange under the pills */
+    /* the studio's gradient, top to bottom: the same stops as GRADIENT in src/stage.js */
+    --studio: linear-gradient(180deg, #1f0504 0%, #8f0f08 30%, #cc330a 62%, #eb6312 100%);
+}
+
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--studio) fixed #cc330a; color: var(--ink); font: 15px/1.5 var(--text); -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
+button, a, label { touch-action: manipulation; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+/* the brand's lettering: the nav and every heading */
+.brand { font-family: var(--display); font-weight: 400; letter-spacing: 0.01em; text-transform: uppercase; }
+
+/* ---- stage ------------------------------------------------------------------------- */
+#app { position: fixed; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#app.dragging { cursor: grabbing; }
+#grain { position: fixed; inset: 0; pointer-events: none; opacity: 0.3; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ---- loading: the count, bottom left, on the studio gradient. The screen fades away ---------- */
+#loader { position: fixed; inset: 0; z-index: 20; background: var(--studio); overflow: hidden; transition: opacity 0.9s ease; }
+#loader.leave { opacity: 0; pointer-events: none; }
+#loader .count { position: absolute; left: var(--edge); bottom: calc(var(--edge) * 0.6 + env(safe-area-inset-bottom, 0px)); display: flex; font: 400 clamp(110px, 19vw, 320px)/0.8 var(--display); color: var(--ink); }
+#loader .count i { width: 0.43em; text-align: center; font-style: normal; }
+#loader .note { position: absolute; right: var(--edge); bottom: var(--edge); max-width: 36ch; text-align: right; font-weight: 500; }
+#loader.failed .count { opacity: 0.25; }
+/* the wave: the page sheet comes up over the home with its left side a little ahead of its
+   right, so its edge leans and curves gently as it goes, and straightens as it lands. The easing
+   is built into the steps, so the keyframes run on a linear clock. Only this one move uses it:
+   everything else fades */
+@keyframes wave-in {
+    0% { clip-path: polygon(0% 100%, 12.5% 100%, 25% 100%, 37.5% 100%, 50% 100%, 62.5% 100%, 75% 100%, 87.5% 100%, 100% 100%, 100% 100%, 0% 100%); }
+    2.5% { clip-path: polygon(0% 99.98%, 12.5% 99.98%, 25% 99.98%, 37.5% 99.98%, 50% 99.98%, 62.5% 99.99%, 75% 99.99%, 87.5% 99.99%, 100% 99.99%, 100% 100%, 0% 100%); }
+    5% { clip-path: polygon(0% 99.87%, 12.5% 99.87%, 25% 99.87%, 37.5% 99.88%, 50% 99.88%, 62.5% 99.89%, 75% 99.9%, 87.5% 99.91%, 100% 99.92%, 100% 100%, 0% 100%); }
+    7.5% { clip-path: polygon(0% 99.58%, 12.5% 99.58%, 25% 99.59%, 37.5% 99.61%, 50% 99.62%, 62.5% 99.65%, 75% 99.67%, 87.5% 99.7%, 100% 99.73%, 100% 100%, 0% 100%); }
+    10% { clip-path: polygon(0% 99.04%, 12.5% 99.05%, 25% 99.07%, 37.5% 99.1%, 50% 99.14%, 62.5% 99.19%, 75% 99.25%, 87.5% 99.31%, 100% 99.39%, 100% 100%, 0% 100%); }
+    12.5% { clip-path: polygon(0% 98.2%, 12.5% 98.22%, 25% 98.26%, 37.5% 98.32%, 50% 98.39%, 62.5% 98.48%, 75% 98.59%, 87.5% 98.71%, 100% 98.85%, 100% 100%, 0% 100%); }
+    15% { clip-path: polygon(0% 97.01%, 12.5% 97.05%, 25% 97.12%, 37.5% 97.22%, 50% 97.34%, 62.5% 97.49%, 75% 97.66%, 87.5% 97.87%, 100% 98.1%, 100% 100%, 0% 100%); }
+    17.5% { clip-path: polygon(0% 95.45%, 12.5% 95.52%, 25% 95.62%, 37.5% 95.76%, 50% 95.95%, 62.5% 96.18%, 75% 96.44%, 87.5% 96.75%, 100% 97.1%, 100% 100%, 0% 100%); }
+    20% { clip-path: polygon(0% 93.5%, 12.5% 93.59%, 25% 93.74%, 37.5% 93.94%, 50% 94.21%, 62.5% 94.53%, 75% 94.91%, 87.5% 95.35%, 100% 95.85%, 100% 100%, 0% 100%); }
+    22.5% { clip-path: polygon(0% 91.15%, 12.5% 91.27%, 25% 91.47%, 37.5% 91.75%, 50% 92.11%, 62.5% 92.55%, 75% 93.06%, 87.5% 93.66%, 100% 94.34%, 100% 100%, 0% 100%); }
+    25% { clip-path: polygon(0% 88.4%, 12.5% 88.56%, 25% 88.82%, 37.5% 89.18%, 50% 89.65%, 62.5% 90.22%, 75% 90.89%, 87.5% 91.67%, 100% 92.56%, 100% 100%, 0% 100%); }
+    27.5% { clip-path: polygon(0% 85.27%, 12.5% 85.47%, 25% 85.79%, 37.5% 86.25%, 50% 86.84%, 62.5% 87.56%, 75% 88.41%, 87.5% 89.38%, 100% 90.49%, 100% 100%, 0% 100%); }
+    30% { clip-path: polygon(0% 81.78%, 12.5% 82.02%, 25% 82.42%, 37.5% 82.98%, 50% 83.69%, 62.5% 84.57%, 75% 85.6%, 87.5% 86.8%, 100% 88.15%, 100% 100%, 0% 100%); }
+    32.5% { clip-path: polygon(0% 77.96%, 12.5% 78.25%, 25% 78.72%, 37.5% 79.38%, 50% 80.23%, 62.5% 81.27%, 75% 82.5%, 87.5% 83.92%, 100% 85.53%, 100% 100%, 0% 100%); }
+    35% { clip-path: polygon(0% 73.86%, 12.5% 74.19%, 25% 74.73%, 37.5% 75.5%, 50% 76.48%, 62.5% 77.69%, 75% 79.11%, 87.5% 80.75%, 100% 82.61%, 100% 100%, 0% 100%); }
+    37.5% { clip-path: polygon(0% 69.51%, 12.5% 69.88%, 25% 70.5%, 37.5% 71.37%, 50% 72.48%, 62.5% 73.84%, 75% 75.45%, 87.5% 77.3%, 100% 79.4%, 100% 100%, 0% 100%); }
+    40% { clip-path: polygon(0% 64.98%, 12.5% 65.39%, 25% 66.07%, 37.5% 67.03%, 50% 68.26%, 62.5% 69.76%, 75% 71.53%, 87.5% 73.58%, 100% 75.9%, 100% 100%, 0% 100%); }
+    42.5% { clip-path: polygon(0% 60.32%, 12.5% 60.76%, 25% 61.5%, 37.5% 62.53%, 50% 63.85%, 62.5% 65.47%, 75% 67.39%, 87.5% 69.6%, 100% 72.1%, 100% 100%, 0% 100%); }
+    45% { clip-path: polygon(0% 55.58%, 12.5% 56.05%, 25% 56.82%, 37.5% 57.91%, 50% 59.31%, 62.5% 61.02%, 75% 63.05%, 87.5% 65.38%, 100% 68.03%, 100% 100%, 0% 100%); }
+    47.5% { clip-path: polygon(0% 50.82%, 12.5% 51.3%, 25% 52.11%, 37.5% 53.23%, 50% 54.68%, 62.5% 56.45%, 75% 58.54%, 87.5% 60.95%, 100% 63.68%, 100% 100%, 0% 100%); }
+    50% { clip-path: polygon(0% 46.1%, 12.5% 46.59%, 25% 47.4%, 37.5% 48.54%, 50% 50%, 62.5% 51.79%, 75% 53.9%, 87.5% 56.34%, 100% 59.1%, 100% 100%, 0% 100%); }
+    52.5% { clip-path: polygon(0% 41.46%, 12.5% 41.94%, 25% 42.75%, 37.5% 43.87%, 50% 45.32%, 62.5% 47.09%, 75% 49.18%, 87.5% 51.59%, 100% 54.32%, 100% 100%, 0% 100%); }
+    55% { clip-path: polygon(0% 36.95%, 12.5% 37.42%, 25% 38.2%, 37.5% 39.29%, 50% 40.69%, 62.5% 42.4%, 75% 44.42%, 87.5% 46.76%, 100% 49.4%, 100% 100%, 0% 100%); }
+    57.5% { clip-path: polygon(0% 32.61%, 12.5% 33.05%, 25% 33.79%, 37.5% 34.82%, 50% 36.15%, 62.5% 37.77%, 75% 39.68%, 87.5% 41.89%, 100% 44.4%, 100% 100%, 0% 100%); }
+    60% { clip-path: polygon(0% 28.47%, 12.5% 28.88%, 25% 29.56%, 37.5% 30.52%, 50% 31.74%, 62.5% 33.25%, 75% 35.02%, 87.5% 37.07%, 100% 39.39%, 100% 100%, 0% 100%); }
+    62.5% { clip-path: polygon(0% 24.55%, 12.5% 24.92%, 25% 25.54%, 37.5% 26.41%, 50% 27.52%, 62.5% 28.88%, 75% 30.49%, 87.5% 32.34%, 100% 34.44%, 100% 100%, 0% 100%); }
+    65% { clip-path: polygon(0% 20.89%, 12.5% 21.22%, 25% 21.77%, 37.5% 22.53%, 50% 23.52%, 62.5% 24.72%, 75% 26.14%, 87.5% 27.78%, 100% 29.64%, 100% 100%, 0% 100%); }
+    67.5% { clip-path: polygon(0% 17.5%, 12.5% 17.78%, 25% 18.26%, 37.5% 18.92%, 50% 19.77%, 62.5% 20.81%, 75% 22.04%, 87.5% 23.46%, 100% 25.06%, 100% 100%, 0% 100%); }
+    70% { clip-path: polygon(0% 14.4%, 12.5% 14.64%, 25% 15.03%, 37.5% 15.59%, 50% 16.31%, 62.5% 17.18%, 75% 18.22%, 87.5% 19.41%, 100% 20.77%, 100% 100%, 0% 100%); }
+    72.5% { clip-path: polygon(0% 11.59%, 12.5% 11.79%, 25% 12.12%, 37.5% 12.57%, 50% 13.16%, 62.5% 13.88%, 75% 14.73%, 87.5% 15.71%, 100% 16.82%, 100% 100%, 0% 100%); }
+    75% { clip-path: polygon(0% 9.11%, 12.5% 9.26%, 25% 9.52%, 37.5% 9.88%, 50% 10.35%, 62.5% 10.92%, 75% 11.6%, 87.5% 12.38%, 100% 13.26%, 100% 100%, 0% 100%); }
+    77.5% { clip-path: polygon(0% 6.94%, 12.5% 7.05%, 25% 7.25%, 37.5% 7.53%, 50% 7.89%, 62.5% 8.33%, 75% 8.85%, 87.5% 9.45%, 100% 10.13%, 100% 100%, 0% 100%); }
+    80% { clip-path: polygon(0% 5.09%, 12.5% 5.17%, 25% 5.32%, 37.5% 5.53%, 50% 5.79%, 62.5% 6.12%, 75% 6.5%, 87.5% 6.94%, 100% 7.44%, 100% 100%, 0% 100%); }
+    82.5% { clip-path: polygon(0% 3.56%, 12.5% 3.62%, 25% 3.72%, 37.5% 3.87%, 50% 4.05%, 62.5% 4.28%, 75% 4.55%, 87.5% 4.86%, 100% 5.21%, 100% 100%, 0% 100%); }
+    85% { clip-path: polygon(0% 2.34%, 12.5% 2.38%, 25% 2.44%, 37.5% 2.54%, 50% 2.66%, 62.5% 2.81%, 75% 2.99%, 87.5% 3.19%, 100% 3.42%, 100% 100%, 0% 100%); }
+    87.5% { clip-path: polygon(0% 1.41%, 12.5% 1.43%, 25% 1.47%, 37.5% 1.53%, 50% 1.61%, 62.5% 1.7%, 75% 1.8%, 87.5% 1.92%, 100% 2.06%, 100% 100%, 0% 100%); }
+    90% { clip-path: polygon(0% 0.75%, 12.5% 0.76%, 25% 0.79%, 37.5% 0.82%, 50% 0.86%, 62.5% 0.9%, 75% 0.96%, 87.5% 1.03%, 100% 1.1%, 100% 100%, 0% 100%); }
+    92.5% { clip-path: polygon(0% 0.33%, 12.5% 0.34%, 25% 0.35%, 37.5% 0.36%, 50% 0.38%, 62.5% 0.4%, 75% 0.42%, 87.5% 0.45%, 100% 0.48%, 100% 100%, 0% 100%); }
+    95% { clip-path: polygon(0% 0.1%, 12.5% 0.1%, 25% 0.11%, 37.5% 0.11%, 50% 0.12%, 62.5% 0.12%, 75% 0.13%, 87.5% 0.14%, 100% 0.15%, 100% 100%, 0% 100%); }
+    97.5% { clip-path: polygon(0% 0.01%, 12.5% 0.01%, 25% 0.01%, 37.5% 0.01%, 50% 0.02%, 62.5% 0.02%, 75% 0.02%, 87.5% 0.02%, 100% 0.02%, 100% 100%, 0% 100%); }
+    100% { clip-path: polygon(0% 0%, 12.5% 0%, 25% 0%, 37.5% 0%, 50% 0%, 62.5% 0%, 75% 0%, 87.5% 0%, 100% 0%, 100% 100%, 0% 100%); }
+}
+/* going home: the sheet lifts away from the bottom up, so the home comes up from below. Its edge
+   leads on the left and is springy, its lean swinging past level and back before it settles
+   (written by gen/wave-out.py) */
+@keyframes wave-out {
+    0% { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 87.5% 100%, 75% 100%, 62.5% 100%, 50% 100%, 37.5% 100%, 25% 100%, 12.5% 100%, 0% 100%); }
+    2.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 87.5% 100%, 75% 99.45%, 62.5% 98.87%, 50% 98.24%, 37.5% 97.57%, 25% 96.85%, 12.5% 96.1%, 0% 95.33%); }
+    5% { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 87.5% 99.55%, 75% 98.55%, 62.5% 97.48%, 50% 96.33%, 37.5% 95.08%, 25% 93.76%, 12.5% 92.36%, 0% 90.94%); }
+    7.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 99.9%, 87.5% 98.6%, 75% 97.26%, 62.5% 95.82%, 50% 94.26%, 37.5% 92.57%, 25% 90.76%, 12.5% 88.85%, 0% 86.9%); }
+    10% { clip-path: polygon(0% 0%, 100% 0%, 100% 98.62%, 87.5% 97.12%, 75% 95.56%, 62.5% 93.88%, 50% 92.04%, 37.5% 90.04%, 25% 87.88%, 12.5% 85.59%, 0% 83.25%); }
+    12.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 96.68%, 87.5% 95.11%, 75% 93.46%, 62.5% 91.66%, 50% 89.68%, 37.5% 87.49%, 25% 85.12%, 12.5% 82.6%, 0% 80.01%); }
+    15% { clip-path: polygon(0% 0%, 100% 0%, 100% 94.11%, 87.5% 92.58%, 75% 90.96%, 62.5% 89.18%, 50% 87.17%, 37.5% 84.94%, 25% 82.48%, 12.5% 79.86%, 0% 77.15%); }
+    17.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 90.95%, 87.5% 89.58%, 75% 88.1%, 62.5% 86.43%, 50% 84.53%, 37.5% 82.36%, 25% 79.95%, 12.5% 77.35%, 0% 74.66%); }
+    20% { clip-path: polygon(0% 0%, 100% 0%, 100% 87.29%, 87.5% 86.16%, 75% 84.91%, 62.5% 83.46%, 50% 81.75%, 37.5% 79.75%, 25% 77.49%, 12.5% 75.02%, 0% 72.45%); }
+    22.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 83.21%, 87.5% 82.39%, 75% 81.45%, 62.5% 80.29%, 50% 78.85%, 37.5% 77.1%, 25% 75.07%, 12.5% 72.83%, 0% 70.46%); }
+    25% { clip-path: polygon(0% 0%, 100% 0%, 100% 78.81%, 87.5% 78.35%, 75% 77.76%, 62.5% 76.95%, 50% 75.83%, 37.5% 74.4%, 25% 72.66%, 12.5% 70.7%, 0% 68.62%); }
+    27.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 74.19%, 87.5% 74.11%, 75% 73.91%, 62.5% 73.47%, 50% 72.71%, 37.5% 71.63%, 25% 70.23%, 12.5% 68.59%, 0% 66.83%); }
+    30% { clip-path: polygon(0% 0%, 100% 0%, 100% 69.46%, 87.5% 69.77%, 75% 69.95%, 62.5% 69.88%, 50% 69.5%, 37.5% 68.77%, 25% 67.72%, 12.5% 66.43%, 0% 65.01%); }
+    32.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 64.7%, 87.5% 65.38%, 75% 65.93%, 62.5% 66.23%, 50% 66.2%, 37.5% 65.83%, 25% 65.13%, 12.5% 64.18%, 0% 63.1%); }
+    35% { clip-path: polygon(0% 0%, 100% 0%, 100% 60.01%, 87.5% 61.03%, 75% 61.91%, 62.5% 62.53%, 50% 62.84%, 37.5% 62.79%, 25% 62.41%, 12.5% 61.78%, 0% 61.02%); }
+    37.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 55.47%, 87.5% 56.76%, 75% 57.92%, 62.5% 58.83%, 50% 59.42%, 37.5% 59.65%, 25% 59.56%, 12.5% 59.22%, 0% 58.74%); }
+    40% { clip-path: polygon(0% 0%, 100% 0%, 100% 51.12%, 87.5% 52.63%, 75% 54.01%, 62.5% 55.14%, 50% 55.95%, 37.5% 56.42%, 25% 56.56%, 12.5% 56.46%, 0% 56.22%); }
+    42.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 47.01%, 87.5% 48.67%, 75% 50.2%, 62.5% 51.49%, 50% 52.46%, 37.5% 53.1%, 25% 53.42%, 12.5% 53.5%, 0% 53.45%); }
+    45% { clip-path: polygon(0% 0%, 100% 0%, 100% 43.16%, 87.5% 44.9%, 75% 46.51%, 62.5% 47.89%, 50% 48.97%, 37.5% 49.71%, 25% 50.15%, 12.5% 50.35%, 0% 50.43%); }
+    47.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 39.58%, 87.5% 41.33%, 75% 42.96%, 62.5% 44.36%, 50% 45.47%, 37.5% 46.26%, 25% 46.76%, 12.5% 47.03%, 0% 47.18%); }
+    50% { clip-path: polygon(0% 0%, 100% 0%, 100% 36.27%, 87.5% 37.97%, 75% 39.55%, 62.5% 40.92%, 50% 42%, 37.5% 42.78%, 25% 43.28%, 12.5% 43.56%, 0% 43.73%); }
+    52.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 33.21%, 87.5% 34.8%, 75% 36.28%, 62.5% 37.56%, 50% 38.57%, 37.5% 39.29%, 25% 39.74%, 12.5% 39.99%, 0% 40.13%); }
+    55% { clip-path: polygon(0% 0%, 100% 0%, 100% 30.38%, 87.5% 31.81%, 75% 33.15%, 62.5% 34.29%, 50% 35.18%, 37.5% 35.81%, 25% 36.18%, 12.5% 36.36%, 0% 36.44%); }
+    57.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 27.73%, 87.5% 28.99%, 75% 30.15%, 62.5% 31.13%, 50% 31.87%, 37.5% 32.37%, 25% 32.63%, 12.5% 32.72%, 0% 32.71%); }
+    60% { clip-path: polygon(0% 0%, 100% 0%, 100% 25.25%, 87.5% 26.3%, 75% 27.27%, 62.5% 28.07%, 50% 28.65%, 37.5% 29.01%, 25% 29.15%, 12.5% 29.12%, 0% 29.01%); }
+    62.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 22.89%, 87.5% 23.74%, 75% 24.5%, 62.5% 25.11%, 50% 25.53%, 37.5% 25.74%, 25% 25.75%, 12.5% 25.61%, 0% 25.4%); }
+    65% { clip-path: polygon(0% 0%, 100% 0%, 100% 20.63%, 87.5% 21.27%, 75% 21.84%, 62.5% 22.27%, 50% 22.53%, 37.5% 22.59%, 25% 22.49%, 12.5% 22.24%, 0% 21.93%); }
+    67.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 18.45%, 87.5% 18.9%, 75% 19.28%, 62.5% 19.55%, 50% 19.66%, 37.5% 19.6%, 25% 19.38%, 12.5% 19.05%, 0% 18.65%); }
+    70% { clip-path: polygon(0% 0%, 100% 0%, 100% 16.33%, 87.5% 16.61%, 75% 16.83%, 62.5% 16.95%, 50% 16.94%, 37.5% 16.77%, 25% 16.47%, 12.5% 16.07%, 0% 15.61%); }
+    72.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 14.25%, 87.5% 14.4%, 75% 14.49%, 62.5% 14.49%, 50% 14.38%, 37.5% 14.14%, 25% 13.78%, 12.5% 13.33%, 0% 12.83%); }
+    75% { clip-path: polygon(0% 0%, 100% 0%, 100% 12.24%, 87.5% 12.27%, 75% 12.26%, 62.5% 12.18%, 50% 11.99%, 37.5% 11.7%, 25% 11.31%, 12.5% 10.85%, 0% 10.34%); }
+    77.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 10.29%, 87.5% 10.24%, 75% 10.16%, 62.5% 10.02%, 50% 9.8%, 37.5% 9.48%, 25% 9.09%, 12.5% 8.63%, 0% 8.14%); }
+    80% { clip-path: polygon(0% 0%, 100% 0%, 100% 8.42%, 87.5% 8.33%, 75% 8.21%, 62.5% 8.04%, 50% 7.8%, 37.5% 7.49%, 25% 7.12%, 12.5% 6.69%, 0% 6.24%); }
+    82.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 6.67%, 87.5% 6.55%, 75% 6.41%, 62.5% 6.24%, 50% 6.01%, 37.5% 5.73%, 25% 5.39%, 12.5% 5.02%, 0% 4.62%); }
+    85% { clip-path: polygon(0% 0%, 100% 0%, 100% 5.05%, 87.5% 4.94%, 75% 4.8%, 62.5% 4.64%, 50% 4.44%, 37.5% 4.2%, 25% 3.92%, 12.5% 3.61%, 0% 3.29%); }
+    87.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 3.61%, 87.5% 3.51%, 75% 3.4%, 62.5% 3.26%, 50% 3.1%, 37.5% 2.91%, 25% 2.69%, 12.5% 2.45%, 0% 2.2%); }
+    90% { clip-path: polygon(0% 0%, 100% 0%, 100% 2.38%, 87.5% 2.3%, 75% 2.21%, 62.5% 2.11%, 50% 1.99%, 37.5% 1.85%, 25% 1.7%, 12.5% 1.53%, 0% 1.36%); }
+    92.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 1.38%, 87.5% 1.32%, 75% 1.27%, 62.5% 1.2%, 50% 1.12%, 37.5% 1.04%, 25% 0.94%, 12.5% 0.84%, 0% 0.73%); }
+    95% { clip-path: polygon(0% 0%, 100% 0%, 100% 0.64%, 87.5% 0.61%, 75% 0.57%, 62.5% 0.54%, 50% 0.5%, 37.5% 0.46%, 25% 0.41%, 12.5% 0.36%, 0% 0.3%); }
+    97.5% { clip-path: polygon(0% 0%, 100% 0%, 100% 0.17%, 87.5% 0.16%, 75% 0.15%, 62.5% 0.14%, 50% 0.13%, 37.5% 0.11%, 25% 0.1%, 12.5% 0.08%, 0% 0.06%); }
+    100% { clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 87.5% 0%, 75% 0%, 62.5% 0%, 50% 0%, 37.5% 0%, 25% 0%, 12.5% 0%, 0% 0%); }
+}
+
+
+/* ---- home: the mark and the nav over the stage --------------------------------------- */
+/* the logo: the mark and the name, set in Bricolage Grotesque. The mark is sized to the name */
+.logo { display: flex; align-items: center; gap: 0.3em; text-decoration: none; font: 800 36px/1 "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-optical-sizing: auto; letter-spacing: -0.04em; }
+.logo svg { flex: none; width: 0.95em; height: 0.95em; display: block; color: var(--orange); transition: transform 0.5s var(--ease); }
+.logo .word { padding-bottom: 0.04em; }
+.logo:hover svg { transform: rotate(-8deg); }
+#logo { position: fixed; left: var(--edge); top: calc(var(--edge) + env(safe-area-inset-top, 0px)); z-index: 3; color: var(--cream); transition: opacity 1s ease 0.2s; }
+
+#nav { position: fixed; right: var(--edge); top: 50%; transform: translateY(-50%); display: grid; gap: 2px; justify-items: end; z-index: 3; }
+#nav a { display: flex; align-items: baseline; gap: 12px; text-decoration: none; font-size: clamp(38px, 4.2vw, 68px); line-height: 0.98; color: var(--cream); transition: color 0.2s, opacity 1s ease; transition-delay: 0s, 0.2s; }
+#nav a .num { font: 500 11px/1 var(--text); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: rgba(246, 239, 230, 0.6); transform: translateY(-2em); transition: color 0.2s; }
+/* cream, not ink: when the camera goes in close, the nav can end up over black cloth */
+#nav a:hover { color: var(--white); }
+#nav a:hover .num { color: var(--white); }
+body.loading #nav a, body.loading #logo { opacity: 0; }
+
+#menu { display: none; }
+
+/* ---- the outfits: the pills --------------------------------------------------------------- */
+/* The demo's labels on the clothes are not shown: the owner wants only the clothes. They are
+   switched off in src/model.js; this keeps them out of sight and out of reach all the same */
+#overlay { position: fixed; inset: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.callout { position: absolute; left: 0; top: 0; white-space: nowrap; }
+#outfits { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 3; display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(20, 20, 20, 0.88); transition: opacity 1s ease 0.2s; }
+/* the orange behind the look that is on: one piece, which slides from pill to pill (src/model.js
+   gives it the pill's place and width) */
+#outfits .thumb { position: absolute; left: 0; top: 5px; bottom: 5px; width: var(--w, 0); transform: translateX(var(--x, 0)); border-radius: 999px; background: var(--orange); pointer-events: none; transition: transform 0.55s var(--swap), width 0.55s var(--swap); }
+#outfits button { all: unset; position: relative; cursor: pointer; display: grid; gap: 3px; min-width: 76px; padding: 8px 18px 6px; border-radius: 999px; font: 400 19px/1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; color: rgba(246, 239, 230, 0.7); transition: color 0.3s; }
+/* the SKU number over each look's name */
+#outfits .sku { font: 500 9.5px/1 var(--text); letter-spacing: 0.1em; opacity: 0.7; font-variant-numeric: tabular-nums; }
+#outfits button:hover { color: var(--cream); }
+#outfits button.active { color: var(--ink); }
+#outfits button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+/* an outfit still downloading: its pill fills from the left as the data arrives */
+#outfits button.waiting { cursor: progress; color: rgba(246, 239, 230, 0.4); background: linear-gradient(to right, rgba(246, 239, 230, 0.16) var(--loaded, 0%), transparent var(--loaded, 0%)); }
+#outfits button.failed { cursor: not-allowed; color: rgba(246, 239, 230, 0.35); text-decoration: line-through; }
+body.loading #outfits { opacity: 0; }
+
+/* ---- pages: one white sheet. It comes up over the home on the wave, and fades away again ---- */
+#page { position: fixed; inset: 0; z-index: 10; background: var(--white); color: var(--ink); visibility: hidden; clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%); }
+body.page-open #page { visibility: visible; clip-path: none; animation: wave-in 1.35s linear both; }
+body.page-leaving #page { animation: wave-out 1.15s linear both; }
+body.page-instant #page { animation: none; }
+
+/* the bar across the top: the mark and the pages. It is part of each page and scrolls with it */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: calc(12px + env(safe-area-inset-top, 0px)) var(--edge) 12px; border-bottom: 1px solid var(--line); }
+.top .logo { font-size: 29px; color: var(--ink); }
+.top nav { display: flex; gap: clamp(16px, 2.6vw, 38px); }
+.top nav a { text-decoration: none; font-size: 24px; line-height: 1; padding-top: 3px; color: var(--ink-3); transition: color 0.2s; white-space: nowrap; }
+.top nav a:hover { color: var(--ink); }
+.top nav a.current { color: var(--ink); }
+
+/* between two pages: the old one fades out and the new one fades in. Nothing slides, and what
+   is in view on the new page is simply there (section.plain), not rising in */
+.scroller { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(20, 20, 20, 0.25) transparent; transition: opacity 0.3s ease; }
+body.swapping .scroller { opacity: 0; }
+section.plain .rise { transition: none; }
+
+/* a page: a heading, then blocks with the same space between them */
+section[data-page] { max-width: 1560px; margin: 0 auto; padding: 0 var(--edge) clamp(48px, 6vw, 96px); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 30px; padding: clamp(24px, 3.2vw, 48px) 0 clamp(18px, 2vw, 28px); }
+h1 { margin: 0; font: 400 clamp(60px, 8vw, 132px)/0.86 var(--display); letter-spacing: 0; text-transform: uppercase; }
+h1 i, .thanks i { font-style: normal; color: var(--orange); }
+h2 { margin: 0 0 clamp(12px, 1.3vw, 18px); font: 400 clamp(28px, 2.7vw, 42px)/1 var(--display); letter-spacing: 0.01em; text-transform: uppercase; }
+.lede { margin: 12px 0 0; max-width: 46ch; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; text-wrap: pretty; }
+.block { margin-top: var(--gap); }
+.more { display: inline-flex; flex: none; gap: 8px; white-space: nowrap; color: var(--orange-ink); text-decoration: none; }
+.more span { transition: transform 0.4s var(--ease); }
+a.more:hover span { transform: translateX(5px); }
+.name { display: block; font-size: clamp(28px, 2.4vw, 38px); line-height: 1; }
+.line { display: block; margin-top: 6px; color: var(--ink-2); text-wrap: pretty; }
+
+/* the grid a page's cells sit on: hairlines between them and a hairline round them all */
+.grid { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.grid > * { background: var(--white); min-width: 0; }
+
+/* things on a page rise in as they are reached, one after another */
+.rise { opacity: 0; translate: 0 48px; transition: opacity 0.9s ease, translate 1.25s var(--rise); transition-delay: calc(var(--i, 0) * 70ms + 60ms); }
+.rise.seen { opacity: 1; translate: none; }
+
+/* work: a case study a card, the picture on the left, a hairline round it and a small gap to
+   the next. Tall enough that one and a half fit in a window */
+.rows { display: grid; gap: clamp(12px, 1.2vw, 18px); }
+.case { display: grid; grid-template-columns: 1.35fr 1fr; border: 1px solid var(--line); text-decoration: none; }
+.case .shot { position: relative; overflow: hidden; min-height: clamp(300px, 52vh, 600px); background: var(--paper); }
+.case .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1.4s var(--rise); }
+.case.seen .shot img { transform: none; }
+.case.seen:hover .shot img { transform: scale(1.03); }
+.case .info { display: flex; flex-direction: column; min-width: 0; }
+.case .body { display: flex; flex-direction: column; gap: 12px; padding: clamp(18px, 1.8vw, 28px) var(--pad); }
+.case .name { font-size: clamp(32px, 2.8vw, 46px); }
+.case .metric { margin-top: -6px; color: var(--orange-ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.case .intro { display: block; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { padding: 5px 9px 4px; background: var(--paper); font-size: 12px; line-height: 1.2; color: var(--ink-2); }
+.case .go { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding: 15px var(--pad) 12px; border-top: 1px solid var(--line); font: 400 clamp(20px, 1.6vw, 24px)/1 var(--display); letter-spacing: 0.02em; text-transform: uppercase; transition: background 0.3s, color 0.3s; }
+.case .go svg { flex: none; transition: transform 0.4s var(--ease); }
+.case:hover .go { background: var(--orange); color: var(--ink); border-top-color: var(--orange); }
+.case:hover .go svg { transform: translateX(6px); }
+.case:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+
+/* a case study's own page */
+.back { display: inline-flex; gap: 8px; margin-top: clamp(16px, 2vw, 28px); color: var(--ink-2); text-decoration: none; }
+.back:hover { color: var(--ink); }
+.back span { transition: transform 0.4s var(--ease); }
+.back:hover span { transform: translateX(-4px); }
+.facts { grid-template-columns: repeat(4, 1fr); }
+.facts > div { padding: 14px var(--pad) 15px; }
+.facts span { display: block; font-size: 13px; color: var(--ink-2); }
+.facts b { display: block; margin-top: 2px; font-weight: 500; font-size: clamp(15px, 1.2vw, 17px); }
+.hero-shot { margin-top: clamp(16px, 1.6vw, 24px); overflow: hidden; aspect-ratio: 2 / 1; background: var(--paper); }
+.hero-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1.6s var(--rise); }
+.hero-shot.seen img { transform: none; }
+.split { display: grid; grid-template-columns: 1fr 2fr; gap: 16px clamp(24px, 4vw, 64px); align-items: start; }
+.split h2 { margin: 0; }
+.split p { margin: 0; max-width: 58ch; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.5; text-wrap: pretty; }
+.did { grid-template-columns: minmax(0, 1fr); }  /* one under another, beside its heading, like the brief and the result */
+.did > div { padding: var(--pad) var(--pad) calc(var(--pad) + 4px); }
+.did .name { font-size: clamp(24px, 2vw, 32px); }
+.next { display: grid; grid-template-columns: 2fr 1fr; border: 1px solid var(--line); text-decoration: none; }
+.next .info { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: var(--pad); }
+.next .name { font-size: clamp(44px, 4.6vw, 76px); line-height: 0.9; }
+.next .shot { position: relative; overflow: hidden; aspect-ratio: 21 / 9; border-right: 1px solid var(--line); }
+.next .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--rise); }
+.next:hover .shot img { transform: scale(1.04); }
+.cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 30px; padding: clamp(22px, 2.6vw, 40px) var(--pad); background: var(--ink); color: var(--white); text-decoration: none; transition: background 0.3s, color 0.3s; }
+.cta .brand { font-size: clamp(34px, 3.8vw, 60px); line-height: 0.95; }
+.cta svg { flex: none; transition: transform 0.4s var(--ease); }
+.cta:hover { background: var(--orange); color: var(--ink); }
+.cta:hover svg { transform: translateX(8px); }
+
+/* services: the heading, the four numbers under it, then the brands */
+.stats { grid-template-columns: repeat(4, 1fr); }
+.stat { display: grid; gap: 14px; align-content: space-between; padding: 14px var(--pad) 16px; min-height: clamp(110px, 9.4vw, 150px); }
+.stat span { color: var(--ink-2); }
+.stat b { font: 400 clamp(46px, 4.6vw, 76px)/0.84 var(--display); color: var(--orange); }
+.stat b span { color: inherit; }
+.source { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; color: var(--ink-2); }
+.stats4 { grid-template-columns: repeat(var(--n, 4), 1fr); margin-top: clamp(16px, 1.6vw, 24px); }
+.logos { grid-template-columns: repeat(7, 1fr); }
+.logos span { display: grid; place-items: center; height: clamp(76px, 6.6vw, 104px); transition: background 0.3s; }
+.logos img { max-width: 56%; max-height: 34%; object-fit: contain; transition: transform 0.5s var(--ease); }
+.logos span:hover { background: var(--paper); }
+.logos span:hover img { transform: scale(1.08); }
+
+/* get in touch: laid out as shopos.ai's contact page is, in our own lettering and grid. The
+   heading and the line under it on the left, the brands sliding past in a row of cells along the
+   foot of that column, and on the right the form as cells on the hairline grid, one field under
+   another. The two end on one line: the row of brands is as tall as the form's button (--bar) */
+section[data-page="contact"] { padding-bottom: 0; }
+.ask-wrap { --bar: clamp(70px, 5.4vw, 84px); box-sizing: border-box; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 120px); min-height: calc(100vh - 64px); min-height: calc(100dvh - 64px); padding: clamp(24px, 3.2vw, 48px) 0 clamp(24px, 3vw, 40px); }
+.ask-left { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-width: 0; }
+.ask-wrap form { align-self: end; }
+.ask-wrap .fields > .send { height: var(--bar); padding-top: 0; padding-bottom: 0; }
+/* the brands: a row of hairline cells, as tall as the form's button, sliding past in a frame */
+.marquee { overflow: hidden; border: 1px solid var(--line); }
+.marquee-track { display: flex; width: max-content; animation: drift 60s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-set { display: flex; }
+.marquee-set span { box-sizing: border-box; display: grid; place-items: center; width: clamp(140px, 11vw, 190px); height: var(--bar); border-right: 1px solid var(--line); }
+.marquee-set img { display: block; width: auto; height: auto; max-width: 62%; max-height: 38%; object-fit: contain; }
+@keyframes drift { to { transform: translateX(-50%); } }
+.fields { grid-template-columns: minmax(0, 1fr); }
+.field { display: grid; align-content: start; gap: 6px; padding: 20px var(--pad) 20px; transition: background 0.25s, box-shadow 0.25s; }
+.grid > .field:focus-within { background: var(--paper); box-shadow: inset 0 -3px 0 var(--orange); }
+.field > span:first-child { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.field > span:first-child em { font-style: normal; font-weight: 400; color: var(--ink-3); }
+.field input { font: 400 clamp(18px, 1.5vw, 21px)/1.35 var(--text); letter-spacing: -0.01em; padding: 2px 0; border: 0; border-radius: 0; background: transparent; color: var(--ink); outline: none; min-width: 0; width: 100%; }
+.field input::placeholder { color: var(--ink-3); }
+.phone { display: flex; align-items: center; gap: 14px; }
+.picker { position: relative; flex: none; padding-right: 14px; border-right: 1px solid rgba(20, 20, 20, 0.12); }
+.pick { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font: 400 clamp(18px, 1.5vw, 21px)/1.35 var(--text); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--ink); padding: 2px 0; }
+.pick svg { width: 11px; height: 7px; color: var(--ink-3); transition: transform 0.3s var(--ease); }
+.pick[aria-expanded="true"] svg { transform: rotate(180deg); }
+.pick:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+.picker ul { position: absolute; left: -10px; top: calc(100% + 12px); z-index: 5; width: 264px; max-height: 292px; margin: 0; padding: 6px; list-style: none; overflow-y: auto; overscroll-behavior: contain; background: var(--white); border: 1px solid var(--ink); box-shadow: 0 22px 44px rgba(20, 20, 20, 0.16); scrollbar-width: thin; animation: drop 0.35s var(--rise); }
+@keyframes drop { from { opacity: 0; translate: 0 10px; } }
+.picker li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 9px 10px; font-size: 15px; line-height: 1.2; cursor: pointer; outline: none; }
+.picker li span { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.picker li:hover, .picker li:focus { background: var(--paper); }
+.picker li[aria-selected="true"] { background: var(--ink); color: var(--white); }
+.picker li[aria-selected="true"] span { color: rgba(255, 255, 255, 0.6); }
+.grid > .send { all: unset; box-sizing: border-box; grid-column: 1 / -1; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 22px var(--pad) 19px; background: var(--ink); color: var(--white); font: 400 clamp(28px, 2.4vw, 38px)/1 var(--display); letter-spacing: 0.01em; text-transform: uppercase; transition: background 0.25s, color 0.25s; }
+.send svg { transition: transform 0.4s var(--ease); }
+.grid > .send:hover { background: var(--orange); color: var(--ink); }
+.send:hover svg { transform: translateX(6px); }
+.grid > .send:focus-visible { outline: 3px solid var(--orange); outline-offset: -6px; }
+.thanks { display: none; grid-column: 1 / -1; padding: clamp(28px, 4vw, 60px) var(--pad); font-size: clamp(34px, 3.4vw, 56px); line-height: 0.95; }
+form.sent > :not(.thanks) { display: none; }
+form.sent .thanks { display: block; }
+
+/* ---- phones and tall windows ---------------------------------------------------- */
+@media (max-width: 760px), (max-aspect-ratio: 3/4) {
+    #logo { font-size: 31px; }
+    .top .logo { font-size: 27px; }
+    .top .logo .word { display: none; }
+    #nav { display: none; }
+    #outfits { bottom: calc(34px + env(safe-area-inset-bottom, 0px)); }
+    #outfits button { min-width: 62px; padding: 8px 14px 6px; font-size: 17px; }
+    #menu { all: unset; position: fixed; right: var(--edge); top: calc(var(--edge) + env(safe-area-inset-top, 0px)); z-index: 6; display: flex; align-items: center; cursor: pointer; transition: opacity 0.8s 0.5s; }
+    body.loading #menu { opacity: 0; }
+    #menu:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; border-radius: 999px; }
+    #menu span { padding: 9px 16px 7px; border-radius: 999px; background: var(--orange); color: var(--ink); font-size: 19px; line-height: 1; }
+    #menu i { width: 38px; height: 38px; border-radius: 50%; background: var(--orange); display: grid; place-items: center; margin-left: -4px; }
+    #menu i::before { content: ""; width: 14px; height: 8px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+    body.menu-open #nav { display: grid; position: fixed; inset: 0; transform: none; z-index: 5; align-content: center; justify-items: start; gap: 6px; padding: 0 var(--edge); background: var(--ink); }
+    body.menu-open #nav a { font-size: clamp(54px, 16vw, 84px); color: var(--cream); }
+    body.menu-open #nav a .num { color: var(--orange); }
+    .top { padding-top: calc(10px + env(safe-area-inset-top, 0px)); padding-bottom: 10px; gap: 12px; }
+    .top nav { gap: 14px; }
+    .top nav a { font-size: 21px; }
+    h1 { font-size: clamp(52px, 16vw, 96px); }
+    .case, .next { grid-template-columns: minmax(0, 1fr); }
+    .case .shot { min-height: 0; aspect-ratio: 3 / 2; border-bottom: 1px solid var(--line); }
+    .next .shot { border-right: 0; border-bottom: 1px solid var(--line); }
+    .facts, .stats4, .stats { grid-template-columns: 1fr 1fr; }
+    .hero-shot { aspect-ratio: 4 / 3; }
+    .split { grid-template-columns: minmax(0, 1fr); }
+    .did { grid-template-columns: minmax(0, 1fr); }
+    .logos { grid-template-columns: repeat(3, 1fr); }
+    .ask-wrap { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 36px; }
+    .ask-left { display: contents; }
+    .ask-wrap .marquee { order: 3; margin-bottom: 28px; }
+    .picker ul { width: min(264px, 76vw); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}
