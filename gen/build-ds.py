@@ -222,8 +222,10 @@ html = f'''<!doctype html>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Geist:wght@300..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/src/site.css">
     <style>
-        /* This page only: the site's styles (src/site.css) do the rest, so the examples are the real thing */
-        html, body {{ height: auto; overflow: auto; background: var(--white); }}
+        /* This page only: the site's styles (src/site.css) do the rest, so the examples are the real thing.
+           In the build, Vite puts site.css after this block, so a rule here that should win over one
+           of site.css's needs to be the more specific of the two (:root html, not html) */
+        :root, :root body {{ height: auto; overflow: auto; background: var(--white); }}
         .ds-top {{ position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px var(--edge); background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }}
         .ds-top .logo {{ font-size: 26px; }}
         .ds-top .logo small {{ font: 500 14px/1 var(--text); letter-spacing: 0; color: var(--ink-2); margin-left: 6px; }}
