@@ -18,6 +18,8 @@ npm run dev
 
 `npm run build` writes a static site to `dist`.
 
+It is deployed on Vercel, which serves the design system page at `/design-system` (`vercel.json` turns on clean addresses; the dev server does the same in `vite.config.js`).
+
 | Add to the address | Effect |
 |---|---|
 | `#/work`, `#/services`, `#/contact` | Open on that page. |
