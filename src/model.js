@@ -87,7 +87,10 @@ app.setCanvasResolution(RESOLUTION_AUTO);
 window.addEventListener('resize', () => app.resizeCanvas());
 
 // ---- outfits -------------------------------------------------------------------------------
-const defs = figureOrder.map(name => figures[name]);
+// ?look3=<name> puts another outfit from figures.js in the third place, to try a new one
+const looks = figureOrder.slice();
+if (figures[params.get('look3')]) looks[2] = params.get('look3');
+const defs = looks.map(name => figures[name]);
 // "lite" is 500k gaussians an outfit, "standard" 1M. A phone without WebGPU gets lite
 const TIERS = { lite: 'morph-500k', standard: 'morph-1m' };
 const phone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
@@ -100,7 +103,7 @@ const bands = defs.map(def => def.callouts.map(callout => callout.focus?.y ?? nu
 let morph;
 for (const tier of order) {
     try {
-        morph = await Morph.load(device, `${base}${TIERS[tier]}`, figureOrder, p => loader.set(0.92 * p), bands);
+        morph = await Morph.load(device, `${base}${TIERS[tier]}`, looks, p => loader.set(0.92 * p), bands);
         break;
     } catch (err) {
         console.warn(err.message);
@@ -147,7 +150,7 @@ material.getShaderChunks('glsl').set('gsplatModifyVS', rigGLSL);
 material.getShaderChunks('wgsl').set('gsplatModifyVS', rigWGSL);
 // ?recolour=0 shows the outfits as they were captured
 const recolourOn = params.get('recolour') === '0' ? 0 : 1;
-const recolours = figureOrder.map(name => recolourUniforms(name, recolourOn));
+const recolours = looks.map(name => recolourUniforms(name, recolourOn));
 // WebGL2 hands the colour hook a slightly different colour from the stored one that WebGPU
 // hands it. 0.7 was found by eye: with it the two renderers recolour alike (?space= to try others)
 const tune = { space: Number(params.get('space')) || (device.isWebGPU ? 1 : 0.7) };
@@ -207,7 +210,7 @@ const callouts = new Callouts(document.getElementById('overlay'), defs, String, 
 callouts.enabled = false;
 const closeup = new Closeup({ camera, controls, pivot: PIVOT, aspect: () => canvas.width / canvas.height });
 const bodies = defs.map((def, i) => ({
-    top: morph.meta.figures[figureOrder[i]].topY,
+    top: morph.meta.figures[looks[i]].topY,
     box: callout => morph.extents[i]?.[def.callouts.indexOf(callout)] ?? null
 }));
 const director = new Director({ camera, controls, pivot: PIVOT, callouts, closeup, bodies, morph, change, defs });
