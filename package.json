@@ -11,10 +11,20 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "playcanvas": "^2.24.0"
+    "framer-motion": "^11.11.17",
+    "lenis": "^1.1.14",
+    "marked": "^15.0.12",
+    "playcanvas": "^2.24.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
     "vite": "^8.3.8"
   }
 }

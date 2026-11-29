@@ -1,0 +1,32 @@
+// Tailwind is only loaded by the React pages (src/shared/tokens.css). The home keeps src/site.css.
+/** @type {import('tailwindcss').Config} */
+export default {
+    content: ['./loop.html', './audit.html', './journal.html', './design-system.html', './src/shared/**/*.{js,jsx}', './src/loop/**/*.{js,jsx}', './src/audit/**/*.{js,jsx}', './src/journal/**/*.{js,jsx}', './src/eggs/**/*.{js,jsx}', './src/ds/**/*.{js,jsx}'],
+    theme: {
+        extend: {
+            colors: {
+                orange: { DEFAULT: '#ff5b0f', ink: '#e24a05', glow: '#ff8a3d' },
+                ink: { DEFAULT: '#141414', 2: 'rgba(20,20,20,.68)', 3: 'rgba(20,20,20,.44)' },
+                cream: { DEFAULT: '#f6efe6', 2: 'rgba(246,239,230,.68)', 3: 'rgba(246,239,230,.42)' },
+                night: { DEFAULT: '#0b0403', 2: '#140806', 3: '#1f0504' },
+                ember: { 1: '#1f0504', 2: '#8f0f08', 3: '#cc330a', 4: '#eb6312' },
+                line: { DEFAULT: '#e4e2dc', dark: 'rgba(246,239,230,.12)' },
+                paper: '#f6f5f2'
+            },
+            fontFamily: {
+                display: ['"Bebas Neue"', '"Arial Narrow"', 'Impact', 'sans-serif'],
+                sans: ['Geist', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+                serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+                word: ['"Bricolage Grotesque"', 'sans-serif']
+            },
+            transitionTimingFunction: {
+                rise: 'cubic-bezier(.19,1,.22,1)',
+                swap: 'cubic-bezier(.65,0,.35,1)',
+                ease: 'cubic-bezier(.2,.7,.1,1)'
+            },
+            backgroundImage: {
+                studio: 'linear-gradient(180deg,#1f0504 0%,#8f0f08 30%,#cc330a 62%,#eb6312 100%)'
+            }
+        }
+    }
+};
