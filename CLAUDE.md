@@ -126,6 +126,95 @@ label's slot to know which piece is picked.
 Sloosh was used for the Work pictures and, earlier, for the mesh figure (about 117 credits in
 all; `gen/` holds everything that came back, and is not served).
 
+## New clothes (branch new-clothes)
+
+The owner wants better clothes than the captures, on the same stage. A generated outfit goes
+through `gen/new-clothes/`: a look made in Sloosh on the mannequin (front, then back and side views
+from it), a 3D model from the four views (Hunyuan 3D 3.1 Pro won against Rodin Gen-2.5: truer
+colour, crisper pockets), `mesh-to-points.py` samples the model's surface into coloured points in
+the figure frame, `project-views.py` recolours them from the four generated views (below), and
+`pack-outfit.mjs` packs them into `public/morph-*/` beside the captures,
+with the original demo's own blocks and pairing order (`build-morph.orig.mjs`, recovered from the
+git history) so a morph between a capture and a generated outfit pairs like the captures do.
+Each point is a flat disc on the surface; there is no view-dependent colour. For clarity the
+sampler keeps only surface seen from outside (the models carry a mannequin body under the
+clothes, which showed through as white specks), gives a garment's inside faces the outside's
+colour, and evens out colour flecks from the texture; the owner judged the first pass not clear
+enough. The figure entry
+(`generated(...)` in `src/splat/figures.js`) takes the joints and anchors the packer prints.
+`?look3=<name>` tries any outfit in the third place. On this branch the three looks are all
+generated and replace the captures (`figureOrder`): the cobalt chore jacket (`cobalt_01`), a
+black bomber with raw denim (`bomber_01`, the owner's pick of two fronts, B) and a navy soft suit
+with a knit polo (`suit_01`, also B). Check side views before the 3D: both of the bomber's came
+back facing the same way, so its left view is the other one mirrored (`bomber-left.jpg`; the
+original is `bomber-left-wrongway.jpg`). Cobalt's two side views both show its left side too
+(the projection mirrors one, `view-right-mirrored.jpg`).
+
+The owner asked to push quality. The model's texture is soft, so `project-views.py` takes each
+point's colour from the views themselves (1536 x 2752, about 0.7 mm a pixel): it cuts the figure
+out of each view, fits the points' outline to it (scale, stretch, offset, and which way a side
+view faces; the other views' scale is held to the front's), lines each view up locally by
+matching 32 px blocks of a drawing of the points against the photo (the model's hems and edges
+sit up to 20 px off the photo's), blends the views by how squarely each point faces them, sets
+aside a view's colour that is plainly another garment's, and gives points no view sees squarely
+the colour of the nearest one that is (within 20 mm). Run from `gen/new-clothes/`:
+`python3 -I -W ignore project-views.py work/<o>-hunyuan.points work/<o>-proj.points <front>
+<back> <side> <side> --preview work/<o>-proj.png`, with the views `look-b view-back view-left
+view-right-mirrored` (cobalt), `bomber-b bomber-back bomber-left bomber-right`, `suit-b suit-back
+suit-left suit-right` (.jpg); then `clean-edges.py` (below) and `pack-outfit.mjs` on its
+`-clean.points` (delete the outfit from both `meta.json` first). Both need scipy (`pip install
+--user scipy`).
+`quality-before-after.jpg` shows the chests before and after. Tried and dropped: a per-channel
+colour match between views (turned the pale head blue), cutting the backdrop out locally (took in
+the halo round the figure), thicker discs and ignoring colour at depth steps (no change).
+
+The owner then asked for the fringe, the collars and the quality fixed on all three ("just not
+there"). The fringe was two things, found by drawing the points close up from the stage camera's
+side (a test drawing must sort all its splats by depth at once, or far points show through):
+the model is one skin, so it joins a jacket's open edge to the tee with a wall (12 mm deep on
+the chore jacket, 25 mm and overhung on the bomber), which no view looks at; and beside every
+edge the model's own texture is a smear of both garments, so the views' true colour there was
+"disagreeing" with it and being set aside. `clean-edges.py` (after `project-views.py`, before
+packing) settles both by the shape instead of the texture: a point is judged against the
+well-coloured points level with it (its own layer), a point between layers takes the layer on
+top's colour in shadow (a jacket shows its own inside there), nothing a view says is used within
+7 mm of a wall 3 mm deep or more, and a deep wall has its top's colour handed down it. That
+also cleaned the hems, the collars' edges and undersides, and the cuffs. Run from
+`gen/new-clothes/`: `python3 -I -W ignore clean-edges.py work/<o>-proj.points
+work/<o>-clean.points`, then pack the `-clean.points`. `stage-edges.jpg` is the stage after.
+Tried and dropped there: widening the untrusted band to 14 mm (the layers are not told apart
+that far off, and tee bled onto the jackets), and a rule for sloping bevels (found next to none).
+What is left is in the shape, not the colour: collars and lapels are lumpy, the bomber's wall
+has holes where the sampler found it hidden, and at a jacket's bottom corner the model's cloth
+can reach a centimetre past the photo's and takes a pale patch. The grey strip down the
+bomber's near edge is its zip tape, from the photo, and is right. A cleaner source mesh is the
+way past those, and costs credits (quote first).
+
+For that cleaner mesh, what a model costs per outfit from the four views (quoted on the canvas
+"Katalog new clothes: cleaner 3D (pricing)", wf_01M8KETCR83GABN9W816Y4A4PY): Tripo H3.1 4.5
+(6 with detailed texture), Rodin Gen-2.5 6, Hunyuan 3D 3.1 Pro 7.875 (the one in use), Meshy 7.1
+18, Hi3D 3.0 30 at "quality" (over 130 at "master"). Colour comes from the photos now, so only
+the shape matters. Rodin's shape was tried for nothing, on the cobalt model already paid for
+(`cobalt-rodin.glb` through the whole pipeline): its collar is no cleaner and its edges are
+worse (`rodin-vs-hunyuan.jpg`, Hunyuan above, Rodin below). Tripo H3.1 was then run for all
+three at the owner's word (13.5 credits; `*-tripo.glb`, which need `YAW=90`): it shuts every
+jacket (no opening over the tee, in shape or texture) and its collars are no cleaner
+(`tripo-vs-hunyuan.jpg`: in each row Hunyuan's collar, Tripo's collar, Hunyuan's chest, Tripo's
+chest). Not packed; the stage keeps the Hunyuan models. So neither cheap model beats Hunyuan
+here. `make-points.sh` runs the three conversion steps for one model.
+
+The collars were never a matter of shape. Drawn with no colour, lit from the normals, the
+Hunyuan collars, lapels and polo are smooth and clean: what read as lumps was blotched colour.
+A collar's top (and a shoulder's, a shoe's) tilts away from all four views, so they see it at a
+slant and lay stretched, uneven colour on it, and the fill beside it copied whole points of
+every brightness the views had laid nearby. `clean-edges.py` now evens those: the more slantwise
+a point was seen, the more it takes its layer's median colour, and a filled point is mostly that
+median too; walls are told from the turn averaged over each point's eight nearest, for cleaner
+lines. `stage-collars.jpg` is the stage after. Look at the bare shape before blaming it (and
+before spending on another model): a model's shape and its colour fail separately. What is
+still rough: the jagged line where a collar meets the tee at the neck with no wall between
+them (clearest on the bomber), and the edge step takes about three minutes an outfit.
+
 ## Working rules
 
 - Every shader exists twice, GLSL and WGSL: in `src/stage.js` and in `src/splat/`. WebGPU is the main path and WebGL2 the fallback. Keep both in step and test

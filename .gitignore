@@ -1,3 +1,6 @@
 node_modules
 dist
 .DS_Store
+
+# the converter's working files: sampled points, 60+ MB each, made again in seconds
+gen/new-clothes/work/

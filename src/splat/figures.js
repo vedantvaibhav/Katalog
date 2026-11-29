@@ -119,4 +119,31 @@ export const figures = {
     }
 };
 
-export const figureOrder = ['casual_01', 'casual_02', 'outdoor_01'];
+// Katalog's outfits made from generated 3D models (gen/new-clothes/), packed beside the captures.
+// Their joints and anchors are printed by gen/new-clothes/pack-outfit.mjs.
+const generated = (label, title, m, names) => ({
+    title, label, joints: m.joints, crotchY: m.crotchY, splitX: m.splitX, headYawLimit: 25,
+    look: { name: title },
+    callouts: [
+        { id: 'top', name: names[0], note: '', price: 0, pos: m.anchors.top, normal: [0.3, 0, 1], focus: { y: [m.crotchY + 0.03, 1.55] } },
+        { id: 'inner', name: names[1], note: '', price: 0, pos: m.anchors.inner, normal: [0, 0, 1], focus: { r: 0.11 } },
+        { id: 'bottoms', name: names[2], note: '', price: 0, pos: m.anchors.bottoms, normal: [0, 0, 1], focus: { y: [0.1, m.crotchY + 0.03] } },
+        { id: 'shoes', name: names[3], note: '', price: 0, pos: m.anchors.shoes, normal: [0, 0.3, 1], focus: { y: [-0.05, 0.11] } },
+        { of: 'top', name: names[0], note: '', pos: m.anchors.back, normal: [0, 0, -1], focus: { r: 0.2 } }
+    ]
+});
+
+// the cobalt chore jacket look: generated in Sloosh from look B (gen/new-clothes/look-b.jpg) and its
+// back and side views, made 3D by Hunyuan 3D 3.1 Pro (cobalt-hunyuan.glb), converted by
+// gen/new-clothes/mesh-to-points.py and pack-outfit.mjs
+figures.cobalt_01 = generated('Jacket', 'Cobalt chore jacket', {"joints": {"pelvis": [0, 0.945, 0], "spine": [0, 1.115, 0], "chest": [0, 1.315, 0], "neck": [0, 1.512, 0], "hipL": [0.09, 0.915, 0], "kneeL": [0.1, 0.501, 0.01], "ankleL": [0.105, 0.092, 0], "hipR": [-0.09, 0.915, 0], "kneeR": [-0.1, 0.501, 0.01], "ankleR": [-0.105, 0.092, 0]}, "crotchY": 0.835, "splitX": [0, 0], "anchors": {"top": [0.127, 1.284, 0.068], "inner": [0.011, 1.255, 0.098], "bottoms": [0.101, 0.619, 0.086], "shoes": [-0.098, 0.071, 0.066], "back": [0.001, 1.285, -0.162]}}, ['Chore jacket', 'Heavy tee', 'Pleated trousers', 'Leather sneakers']);
+
+// the black bomber look, made the same way from gen/new-clothes/bomber-b.jpg (its left view is the
+// generated side view mirrored: both side views came back facing the same way)
+figures.bomber_01 = generated('Bomber', 'Black bomber', {"joints":{"pelvis":[0,0.945,0],"spine":[0,1.115,0],"chest":[0,1.315,0],"neck":[0,1.512,0],"hipL":[0.09,0.915,0],"kneeL":[0.1,0.501,0.01],"ankleL":[0.105,0.092,0],"hipR":[-0.09,0.915,0],"kneeR":[-0.1,0.501,0.01],"ankleR":[-0.105,0.092,0]},"crotchY":0.835,"splitX":[0,0],"anchors":{"top":[0.126,1.283,0.082],"inner":[-0.019,1.255,0.104],"bottoms":[0.099,0.619,0.064],"shoes":[-0.093,0.082,0.06],"back":[0.003,1.284,-0.187]}}, ['Satin bomber', 'Crewneck tee', 'Raw denim jeans', 'Leather sneakers']);
+
+// the navy suit look, made the same way from gen/new-clothes/suit-b.jpg
+figures.suit_01 = generated('Suit', 'Navy soft suit', {"joints":{"pelvis":[0,0.946,0],"spine":[0,1.116,0],"chest":[0,1.316,0],"neck":[0,1.512,0],"hipL":[0.09,0.916,0],"kneeL":[0.1,0.501,0.01],"ankleL":[0.105,0.092,0],"hipR":[-0.09,0.916,0],"kneeR":[-0.1,0.501,0.01],"ankleR":[-0.105,0.092,0]},"crotchY":0.836,"splitX":[0,0],"anchors":{"top":[0.123,1.284,0.054],"inner":[-0.001,1.253,0.08],"bottoms":[0.102,0.62,0.079],"shoes":[-0.096,0.07,0.109],"back":[-0.001,1.285,-0.189]}}, ['Unstructured jacket', 'Knit polo', 'Wide trousers', 'Leather sneakers']);
+
+// on the new-clothes branch the three generated looks replace the captures
+export const figureOrder = ['cobalt_01', 'bomber_01', 'suit_01'];
