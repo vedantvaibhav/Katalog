@@ -1,4 +1,8 @@
-# Katalog
+# catalog@ktlg
+
+The catalog studio's site: the 3D studio home, plus /loop (how one product becomes autonomous cataloging loops), /audit (a two-minute catalog audit that runs in the browser), /journal (ten long reads) and /design-system.
+
+Formerly Katalog.
 
 A site for Katalog, an agency: a home page with three captured outfits in 3D in a gradient
 studio, and pages (Work, Services, Get in touch) that come up over it.

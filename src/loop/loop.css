@@ -1,0 +1,13 @@
+/* The loop page's own bits: Lenis, the goal slider, the scroll-lit pitch. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+.loop-range { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; cursor: pointer; }
+.loop-range::-webkit-slider-runnable-track { height: 1px; background: rgba(246,239,230,.25); }
+.loop-range::-moz-range-track { height: 1px; background: rgba(246,239,230,.25); }
+.loop-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; background: #ff5b0f; box-shadow: 0 0 0 6px rgba(255,91,15,.18), 0 0 22px rgba(255,91,15,.8); }
+.loop-range::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: #ff5b0f; box-shadow: 0 0 0 6px rgba(255,91,15,.18), 0 0 22px rgba(255,91,15,.8); }
+.loop-range:focus-visible { outline: 1px solid #ff5b0f; outline-offset: 4px; }
+.btn:disabled { cursor: default; }

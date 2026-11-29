@@ -1,5 +1,5 @@
 // The home page's stage: the three captured outfits of the splat-fashion demo, as Gaussian
-// splats on one rigged figure, in Katalog's gradient studio (src/stage.js).
+// splats on one rigged figure, in catalog@ktlg's gradient studio (src/stage.js).
 //
 // Everything that moves is the demo's own, from src/splat/: the figure breathes, sways and
 // turns its head to the camera (rig.js), the outfit pills morph from one look to the next on a
@@ -7,12 +7,14 @@
 // one piece after another (director.js, closeup.js). The demo's labels on the clothes are not
 // shown (callouts.js is switched off, and #overlay is hidden in site.css): the owner wants only
 // the clothes.
-// Katalog's changes: one or two garments of each outfit recoloured to set off the orange studio
+// catalog@ktlg's changes: one or two garments of each outfit recoloured to set off the orange studio
 // (splat/recolour.js), the studio, the loader and the pages. The demo's developer controls,
 // presentation mode and shopping bag are left out.
 //
 // The captures are CC BY 4.0 by Christoph Schindelar. The owner had the credit taken off the
 // home page; it is on the design system page and in the README.
+// the site-wide Easter eggs (src/eggs/, its own stream)
+import { startEggs } from './eggs/index.js';
 import {
     AppBase,
     AppOptions,
@@ -47,6 +49,8 @@ import { HEIGHT, Morph } from './splat/morph.js';
 import { recolourUniforms } from './splat/recolour.js';
 import { rigGLSL, rigWGSL } from './splat/rig-shader.js';
 import { Rig } from './splat/rig.js';
+
+startEggs();
 
 const params = new URLSearchParams(location.search);
 const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('app'));
@@ -91,10 +95,12 @@ window.addEventListener('resize', () => app.resizeCanvas());
 const looks = figureOrder.slice();
 if (figures[params.get('look3')]) looks[2] = params.get('look3');
 const defs = looks.map(name => figures[name]);
-// "lite" is 500k gaussians an outfit, "standard" 1M. A phone without WebGPU gets lite
+// "lite" is 500k gaussians an outfit, "standard" 1M. A phone (a window 768px wide or less, or a
+// touch screen under 600px) or a device with little memory gets lite; ?detail= picks either
 const TIERS = { lite: 'morph-500k', standard: 'morph-1m' };
-const phone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
-const wanted = params.get('detail') in TIERS ? params.get('detail') : (phone && !device.isWebGPU ? 'lite' : 'standard');
+const phone = matchMedia('(max-width: 768px)').matches || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600);
+const lowMemory = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
+const wanted = params.get('detail') in TIERS ? params.get('detail') : (phone || lowMemory ? 'lite' : 'standard');
 const order = wanted === 'lite' ? ['lite', 'standard'] : ['standard', 'lite'];
 const base = import.meta.env.BASE_URL;
 const bands = defs.map(def => def.callouts.map(callout => callout.focus?.y ?? null));
