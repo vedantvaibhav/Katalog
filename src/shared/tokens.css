@@ -1,0 +1,54 @@
+/* catalog@ktlg tokens for the React pages. The colours, faces and curves match src/site.css;
+   the night surfaces are new: the studio after dark, for the mystical pages. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --orange: #ff5b0f;
+    --orange-ink: #e24a05;
+    --ink: #141414;
+    --cream: #f6efe6;
+    --night: #0b0403;
+    --night-2: #140806;
+    --line-dark: rgba(246, 239, 230, .12);
+    --studio: linear-gradient(180deg, #1f0504 0%, #8f0f08 30%, #cc330a 62%, #eb6312 100%);
+    --edge: clamp(16px, 2.4vw, 36px);
+    --pad: clamp(16px, 1.6vw, 24px);
+    --gap: clamp(36px, 4.2vw, 64px);
+    --rise: cubic-bezier(.19, 1, .22, 1);
+    --swap: cubic-bezier(.65, 0, .35, 1);
+    --ease: cubic-bezier(.2, .7, .1, 1);
+    color-scheme: dark;
+}
+
+html { background: var(--night); }
+body { background: var(--night); color: var(--cream); font: 15px/1.5 Geist, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+::selection { background: var(--orange); color: var(--night); }
+
+@layer components {
+    /* Bebas, capitals, tight: headings, nav, buttons */
+    .brand { font-family: "Bebas Neue", "Arial Narrow", Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; line-height: .86; font-weight: 400; }
+    .h-page { @apply brand; font-size: clamp(60px, 11vw, 168px); }
+    .h-section { @apply brand; font-size: clamp(28px, 4vw, 56px); }
+    .dot { color: var(--orange); }
+    .wrap { max-width: 1560px; margin: 0 auto; padding-left: var(--edge); padding-right: var(--edge); }
+    /* the hairline grid: cells share 1px lines, no rounded corners */
+    .hairgrid { display: grid; gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); }
+    .hairgrid > * { background: var(--night); }
+    .btn { @apply brand inline-flex items-center justify-center gap-2 px-6 py-3 text-[22px] transition-colors duration-300 ease-ease; background: var(--orange); color: var(--night); }
+    .btn:hover { background: var(--cream); }
+    .btn-ghost { @apply brand inline-flex items-center justify-center gap-2 px-6 py-3 text-[22px] transition-colors duration-300 ease-ease; border: 1px solid var(--line-dark); color: var(--cream); }
+    .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+    .mono-prompt { font-family: Geist, sans-serif; font-feature-settings: "tnum"; letter-spacing: .02em; }
+}
+
+/* film grain over every page, as on the home */
+.grain::after { content: ""; position: fixed; inset: -50%; pointer-events: none; z-index: 60; opacity: .07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 1.2s steps(6) infinite; }
+@keyframes grain { 0%,100% { transform: translate(0,0) } 20% { transform: translate(-3%,2%) } 40% { transform: translate(2%,-3%) } 60% { transform: translate(-2%,-1%) } 80% { transform: translate(3%,3%) } }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}

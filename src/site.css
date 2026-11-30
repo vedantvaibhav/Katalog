@@ -43,6 +43,14 @@ a { color: inherit; }
 #loader.leave { opacity: 0; pointer-events: none; }
 #loader .count { position: absolute; left: var(--edge); bottom: calc(var(--edge) * 0.6 + env(safe-area-inset-bottom, 0px)); display: flex; font: 400 clamp(110px, 19vw, 320px)/0.8 var(--display); color: var(--ink); }
 #loader .count i { width: 0.43em; text-align: center; font-style: normal; }
+/* the terminal line: types the prompt, then flickers through the studio being set up */
+#loader .term { position: absolute; left: var(--edge); top: calc(var(--edge) + env(safe-area-inset-top, 0px)); right: var(--edge); font: 400 13px/1.6 var(--text); font-feature-settings: "tnum"; color: rgba(246, 239, 230, 0.86); letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; }
+#loader .term i { font-style: normal; color: var(--orange); }
+#loader .term .typed span { color: var(--cream); }
+#loader .term .caret { display: inline-block; width: 0.55em; height: 1.05em; margin-left: 2px; vertical-align: -0.18em; background: var(--orange); animation: caret 0.9s steps(1) infinite; }
+#loader .term .flick { min-height: 1.6em; color: rgba(246, 239, 230, 0.5); font-variant-numeric: tabular-nums; }
+@keyframes caret { 50% { opacity: 0; } }
+#loader.leave .term { opacity: 0; transition: opacity 0.4s ease; }
 #loader .note { position: absolute; right: var(--edge); bottom: var(--edge); max-width: 36ch; text-align: right; font-weight: 500; }
 #loader.failed .count { opacity: 0.25; }
 /* the wave: the page sheet comes up over the home with its left side a little ahead of its
@@ -144,7 +152,8 @@ a { color: inherit; }
 /* the logo: the mark and the name, set in Bricolage Grotesque. The mark is sized to the name */
 .logo { display: flex; align-items: center; gap: 0.3em; text-decoration: none; font: 800 36px/1 "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-optical-sizing: auto; letter-spacing: -0.04em; }
 .logo svg { flex: none; width: 0.95em; height: 0.95em; display: block; color: var(--orange); transition: transform 0.5s var(--ease); }
-.logo .word { padding-bottom: 0.04em; }
+.logo .word { padding-bottom: 0.02em; font: 600 0.56em/1 var(--text); letter-spacing: -0.035em; white-space: nowrap; }
+.logo .word i { font-style: normal; color: var(--orange); }
 .logo:hover svg { transform: rotate(-8deg); }
 #logo { position: fixed; left: var(--edge); top: calc(var(--edge) + env(safe-area-inset-top, 0px)); z-index: 3; color: var(--cream); transition: opacity 1s ease 0.2s; }
 
@@ -157,6 +166,49 @@ a { color: inherit; }
 body.loading #nav a, body.loading #logo { opacity: 0; }
 
 #menu { display: none; }
+/* the menu sheet: the nav, full screen, the studio glowing up from below. On phones from the
+   Menu button, and in a narrow window from a page's top bar too */
+body.menu-open #nav { display: grid; position: fixed; inset: 0; transform: none; z-index: 30; align-content: center; justify-items: start; gap: 4px; padding: 0 var(--edge); background: radial-gradient(120% 60% at 50% 115%, #cc330a 0%, #8f0f08 38%, rgba(31, 5, 4, 0) 72%), var(--ink); }
+body.menu-open #nav a { font-size: clamp(54px, 15vw, 104px); color: var(--cream); opacity: 1; animation: menu-in 0.7s var(--rise) both; }
+body.menu-open #nav a:nth-child(2) { animation-delay: 40ms; }
+body.menu-open #nav a:nth-child(3) { animation-delay: 80ms; }
+body.menu-open #nav a:nth-child(4) { animation-delay: 120ms; }
+body.menu-open #nav a:nth-child(5) { animation-delay: 160ms; }
+body.menu-open #nav a:hover { color: var(--orange); }
+body.menu-open #nav a .num { color: var(--orange); }
+@keyframes menu-in { from { opacity: 0; translate: 0 28px; } }
+#menu { all: unset; position: fixed; right: var(--edge); top: calc(var(--edge) + env(safe-area-inset-top, 0px)); z-index: 6; display: none; align-items: center; cursor: pointer; transition: opacity 0.8s 0.5s; }
+body.menu-open #menu { display: flex; z-index: 31; }
+#menu:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; border-radius: 999px; }
+#menu span { padding: 9px 16px 7px; border-radius: 999px; background: var(--orange); color: var(--ink); font-size: 19px; line-height: 1; }
+#menu i { width: 38px; height: 38px; border-radius: 50%; background: var(--orange); display: grid; place-items: center; margin-left: -4px; }
+#menu i::before { content: ""; grid-area: 1 / 1; width: 14px; height: 8px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+#menu i::after { content: ""; grid-area: 1 / 1; width: 16px; height: 2px; background: var(--ink); opacity: 0; transform: rotate(-45deg); }
+body.menu-open #menu i::before { height: 0; border-bottom: 0; transform: rotate(45deg); width: 16px; }
+body.menu-open #menu i::after { opacity: 1; }
+
+/* ---- the front door: one line on what the studio does, and two ways in ------------------------ */
+#hero { position: fixed; left: var(--edge); top: clamp(120px, 27vh, 280px); z-index: 3; width: min(34vw, 560px); pointer-events: none; transition: opacity 0.8s ease; }
+body.in-show #hero { opacity: 0; }
+body.in-show #hero * { pointer-events: none !important; }
+.hero-line { margin: 0; font-size: clamp(40px, 4.3vw, 74px); line-height: 0.9; color: var(--cream); pointer-events: auto; text-wrap: balance; }
+.hero-line em { font: italic 400 1.02em/0.9 "Instrument Serif", Georgia, serif; text-transform: none; letter-spacing: -0.01em; color: #ffd9c4; }
+.hero-line i { font-style: normal; color: var(--orange); }
+/* split text: each word rises out of its own slot, one after another, once the loader has gone */
+.hero-line .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.04em 0.06em 0.06em 0; margin: -0.04em -0.06em -0.06em 0; }
+.hero-line .w > span { display: inline-block; transform: translateY(110%); transition: transform 1s var(--rise); transition-delay: calc(var(--w) * 55ms + 250ms); }
+body:not(.loading) .hero-line .w > span { transform: none; }
+/* on hover the words catch the light, one after another */
+.hero-line:hover .w > span { animation: glint 1.2s ease both; animation-delay: calc(var(--w) * 35ms); }
+@keyframes glint { 40% { color: #fff3ea; text-shadow: 0 0 22px rgba(255, 91, 15, 0.75); } }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(16px, 2vh, 26px); opacity: 0; translate: 0 14px; transition: opacity 0.8s ease, translate 1s var(--rise); transition-delay: calc(var(--words, 12) * 55ms + 450ms); }
+body:not(.loading) .hero-cta { opacity: 1; translate: none; }
+.hero-cta a { pointer-events: auto; display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 10px 18px 8px; border-radius: 999px; font: 400 20px/1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; transition: background 0.25s, color 0.25s, box-shadow 0.25s; }
+.hero-cta .cta-a { background: var(--orange); color: var(--ink); }
+.hero-cta .cta-a:hover { background: var(--cream); }
+.hero-cta .cta-b { color: var(--cream); background: rgba(20, 20, 20, 0.55); box-shadow: inset 0 0 0 1px rgba(246, 239, 230, 0.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.hero-cta .cta-b:hover { box-shadow: inset 0 0 0 1px var(--orange); color: var(--white); }
+.hero-cta a:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
 
 /* ---- the outfits: the pills --------------------------------------------------------------- */
 /* The demo's labels on the clothes are not shown: the owner wants only the clothes. They are
@@ -191,6 +243,13 @@ body.page-instant #page { animation: none; }
 .top nav a { text-decoration: none; font-size: 24px; line-height: 1; padding-top: 3px; color: var(--ink-3); transition: color 0.2s; white-space: nowrap; }
 .top nav a:hover { color: var(--ink); }
 .top nav a.current { color: var(--ink); }
+.top-menu { all: unset; display: none; cursor: pointer; padding: 8px 15px 6px; border-radius: 999px; background: var(--ink); color: var(--white); font: 400 19px/1 var(--display); letter-spacing: 0.02em; text-transform: uppercase; }
+.top-menu:hover { background: var(--orange); color: var(--ink); }
+.top-menu:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+@media (max-width: 1000px) {
+    .top nav { display: none; }
+    .top-menu { display: inline-block; }
+}
 
 /* between two pages: the old one fades out and the new one fades in. Nothing slides, and what
    is in view on the new page is simply there (section.plain), not rising in */
@@ -241,6 +300,13 @@ a.more:hover span { transform: translateX(5px); }
 .case:hover .go svg { transform: translateX(6px); }
 .case:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
 
+/* the pictures on hover: a WebGL copy of the picture, split into red, green and blue by the
+   pointer's speed with a ripple round it (src/pages.js, hoverFx), laid over the picture */
+.fx-canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; opacity: 0; }
+/* how far a case study has been read: a thin orange line along the top of the sheet */
+.read-progress { position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 3px; background: var(--orange); transform: scaleX(0); transform-origin: left; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+body.on-case .read-progress { opacity: 1; }
+
 /* a case study's own page */
 .back { display: inline-flex; gap: 8px; margin-top: clamp(16px, 2vw, 28px); color: var(--ink-2); text-decoration: none; }
 .back:hover { color: var(--ink); }
@@ -250,7 +316,7 @@ a.more:hover span { transform: translateX(5px); }
 .facts > div { padding: 14px var(--pad) 15px; }
 .facts span { display: block; font-size: 13px; color: var(--ink-2); }
 .facts b { display: block; margin-top: 2px; font-weight: 500; font-size: clamp(15px, 1.2vw, 17px); }
-.hero-shot { margin-top: clamp(16px, 1.6vw, 24px); overflow: hidden; aspect-ratio: 2 / 1; background: var(--paper); }
+.hero-shot { position: relative; margin-top: clamp(16px, 1.6vw, 24px); overflow: hidden; aspect-ratio: 2 / 1; background: var(--paper); }
 .hero-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1.6s var(--rise); }
 .hero-shot.seen img { transform: none; }
 .split { display: grid; grid-template-columns: 1fr 2fr; gap: 16px clamp(24px, 4vw, 64px); align-items: start; }
@@ -271,7 +337,35 @@ a.more:hover span { transform: translateX(5px); }
 .cta:hover { background: var(--orange); color: var(--ink); }
 .cta:hover svg { transform: translateX(8px); }
 
-/* services: the heading, the four numbers under it, then the brands */
+/* what we do (the 'services' route): the loop's four moves as cells with big orange numbers and a
+   small moving drawing each, what comes out, SHEIN's four numbers, the engines, then the brands */
+.moves { position: relative; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; overflow: hidden; }
+/* a beam of orange running along the top hairline, round and round */
+.moves::after { content: ""; position: absolute; left: 0; top: 0; width: 30%; height: 2px; background: linear-gradient(90deg, transparent, var(--orange), transparent); animation: beam 5s linear infinite; pointer-events: none; }
+@keyframes beam { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+.move { display: grid; grid-template-rows: auto auto 1fr; gap: 12px; align-content: start; padding: var(--pad) var(--pad) calc(var(--pad) + 6px); min-height: clamp(230px, 19vw, 310px); transition: background 0.3s; }
+.move:hover { background: var(--paper); }
+.move-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: clamp(8px, 2vw, 28px); }
+.move-n { font: 400 clamp(76px, 7.4vw, 128px)/0.78 var(--display); color: var(--orange); letter-spacing: -0.01em; }
+.move .line { margin-top: 0; }
+.glyph svg { display: block; width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.glyph .g-box { stroke-dasharray: 22 66; animation: trace 3.2s linear infinite; }
+.glyph .g-dot, .glyph .g-pulse, .glyph .g-bar { fill: var(--orange); stroke: none; }
+.glyph .g-pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s var(--ease) infinite; }
+.glyph .g-spin { transform-origin: 20px 20px; animation: spin 3.6s linear infinite; }
+.glyph .g-bar { transform-box: fill-box; transform-origin: bottom; animation: grow 2.4s var(--ease) infinite; }
+.glyph .g-bar:nth-child(2) { animation-delay: 0.2s; }
+.glyph .g-bar:nth-child(3) { animation-delay: 0.4s; }
+@keyframes trace { to { stroke-dashoffset: -88; } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(2.2); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes grow { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+.outcomes, .engines { grid-template-columns: repeat(3, 1fr); }
+.outcomes > div, .engines > div { padding: var(--pad) var(--pad) calc(var(--pad) + 4px); }
+.outcomes > div { border-top: 3px solid var(--orange); }
+.engine { display: grid; align-content: start; gap: 2px; }
+.engine-k { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: var(--orange-ink); font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+.block > .stats + .source { margin-top: 10px; }
 .stats { grid-template-columns: repeat(4, 1fr); }
 .stat { display: grid; gap: 14px; align-content: space-between; padding: 14px var(--pad) 16px; min-height: clamp(110px, 9.4vw, 150px); }
 .stat span { color: var(--ink-2); }
@@ -335,19 +429,20 @@ form.sent .thanks { display: block; }
 @media (max-width: 760px), (max-aspect-ratio: 3/4) {
     #logo { font-size: 31px; }
     .top .logo { font-size: 27px; }
-    .top .logo .word { display: none; }
     #nav { display: none; }
+    /* the front door on a phone: the line over the head of the figure, the two links just above the pills */
+    #hero { inset: 0; width: auto; left: 0; top: 0; }
+    .hero-line { position: absolute; left: var(--edge); right: var(--edge); top: calc(var(--edge) + 52px + env(safe-area-inset-top, 0px)); font-size: clamp(24px, 7vw, 34px); line-height: 0.92; }
+    .hero-cta { position: absolute; left: 0; right: 0; bottom: calc(34px + 50px + 14px + env(safe-area-inset-bottom, 0px)); justify-content: center; margin: 0; }
+    .hero-cta a { font-size: 18px; min-height: 38px; padding: 10px 15px 8px; }
+    .moves, .outcomes, .engines { grid-template-columns: minmax(0, 1fr); }
+    .move { min-height: 0; }
+    .move-top { margin-bottom: 4px; }
     #outfits { bottom: calc(34px + env(safe-area-inset-bottom, 0px)); }
     #outfits button { min-width: 62px; padding: 8px 14px 6px; font-size: 17px; }
-    #menu { all: unset; position: fixed; right: var(--edge); top: calc(var(--edge) + env(safe-area-inset-top, 0px)); z-index: 6; display: flex; align-items: center; cursor: pointer; transition: opacity 0.8s 0.5s; }
+    #menu { display: flex; }
     body.loading #menu { opacity: 0; }
-    #menu:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; border-radius: 999px; }
-    #menu span { padding: 9px 16px 7px; border-radius: 999px; background: var(--orange); color: var(--ink); font-size: 19px; line-height: 1; }
-    #menu i { width: 38px; height: 38px; border-radius: 50%; background: var(--orange); display: grid; place-items: center; margin-left: -4px; }
-    #menu i::before { content: ""; width: 14px; height: 8px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
-    body.menu-open #nav { display: grid; position: fixed; inset: 0; transform: none; z-index: 5; align-content: center; justify-items: start; gap: 6px; padding: 0 var(--edge); background: var(--ink); }
-    body.menu-open #nav a { font-size: clamp(54px, 16vw, 84px); color: var(--cream); }
-    body.menu-open #nav a .num { color: var(--orange); }
+    body.menu-open #nav { display: grid; }
     .top { padding-top: calc(10px + env(safe-area-inset-top, 0px)); padding-bottom: 10px; gap: 12px; }
     .top nav { gap: 14px; }
     .top nav a { font-size: 21px; }
@@ -366,6 +461,13 @@ form.sent .thanks { display: block; }
     .picker ul { width: min(264px, 76vw); }
 }
 
+/* a short, wide window (a phone on its side): the line smaller and higher */
+@media (max-height: 560px) and (min-aspect-ratio: 3/4) and (min-width: 761px) {
+    #hero { top: 72px; }
+    .hero-line { font-size: clamp(26px, 3.4vw, 40px); }
+    .hero-cta a { font-size: 17px; min-height: 34px; padding: 8px 14px 6px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation: none !important; }
 }

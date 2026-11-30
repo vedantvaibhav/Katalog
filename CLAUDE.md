@@ -1,6 +1,6 @@
 # Project notes for Claude
 
-A site for an agency called Katalog: a home page that is three captured outfits in 3D in a
+A site for catalog@ktlg (formerly Katalog), the catalog studio in the ShopOS roll-up: a home page that is three captured outfits in 3D in a
 gradient studio, and pages (Work and its case studies, Services, Get in touch) that come up over
 it, plus a design system page. Built on the PlayCanvas engine.
 
@@ -214,6 +214,33 @@ lines. `stage-collars.jpg` is the stage after. Look at the bare shape before bla
 before spending on another model): a model's shape and its colour fail separately. What is
 still rough: the jagged line where a collar meets the tee at the neck with no wall between
 them (clearest on the bomber), and the edge step takes about three minutes an outfit.
+
+## catalog@ktlg (branch catalog-at-ktlg, 30 Nov 2026)
+
+Saitec, the studio's founder, asked for a rebuild renamed **catalog@ktlg**: mystical, mobile-first,
+21st.dev and Codrops-style effects, a catalog audit, Easter eggs and a journal. Where his ask and
+the notes above differ, his ask is the newer one. Positioning, never "creative services": we take
+your product, deconstruct it into a goal (more sales, more eyeballs), build it into autonomous
+loops of cataloging, and hand back outcomes (a refresh, a new drop, or several hundred image tests
+at once). Never criticise a brand; no outside framework or agency names.
+
+The home keeps the 3D stage untouched, with a split-text hero line, a typing terminal on the
+loader and new nav; Services became "What we do." New React + Tailwind pages, one Vite entry each,
+on a night palette (the studio after dark):
+
+| Path | Entry | Code |
+|---|---|---|
+| /loop | `loop.html` | `src/loop/`: three.js orbit hero (lazy), pinned four moves, the loop simulator |
+| /audit | `audit.html` | `src/audit/`: images analysed in the browser (nothing uploaded), six taps, Wrapped-style story cards, PNG export |
+| /journal | `journal.html` | `src/journal/` reads `content/journal/*.md` (front matter + `:::loop` and `:::stat` blocks); posts at `/journal#/<slug>`; `_`-files are dev-only |
+| /design-system | `design-system.html` | `src/ds/`; the old generator `gen/build-ds.py` is retired (running it would overwrite the page) |
+
+Shared: `src/shared/` (Shell, copy.js with the positioning, tokens.css, mount), the component kit
+`src/shared/ui/` (ShimmerText, ScrambleText, SplitReveal, NumberTicker, Marquee, SpotlightCard,
+BorderBeam, EmberBackground, GridBeams, MagneticButton, OrbitRing, Terminal, StoryProgress,
+shapes), Tailwind theme in `tailwind.config.js`. Easter eggs in `src/eggs/` (plain JS, every page):
+type "ktlg" or press ` for the terminal, Cmd/Ctrl+K palette, Konami code for night shoot,
+`window.ktlg.help()` lists the rest. Phones load the 500k outfits.
 
 ## Working rules
 

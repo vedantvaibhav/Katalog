@@ -1,0 +1,123 @@
+/* The journal: an editorial magazine for the studio after dark. Tailwind does the layout;
+   this file holds the long-read typography and the few effects that are easier in plain CSS. */
+
+/* the embers glowing in from below the page */
+.j-embers { position: absolute; inset: auto 0 0 0; height: 70vh; pointer-events: none; z-index: 0;
+    background: radial-gradient(60% 70% at 50% 100%, rgba(235,99,18,.30), rgba(204,51,10,.16) 40%, rgba(143,15,8,.08) 62%, transparent 80%); }
+.j-embers-top { position: absolute; inset: 0 0 auto 0; height: 90vh; pointer-events: none; z-index: 0;
+    background: radial-gradient(70% 60% at 80% 0%, rgba(143,15,8,.28), transparent 70%), radial-gradient(50% 50% at 0% 30%, rgba(204,51,10,.12), transparent 70%); }
+
+/* Ken Burns: a slow drift and push on a cover, no WebGL */
+@keyframes j-kb {
+    0% { transform: scale(1.06) translate3d(0, 0, 0); }
+    50% { transform: scale(1.16) translate3d(-2.2%, -1.6%, 0); }
+    100% { transform: scale(1.1) translate3d(1.8%, -2.6%, 0); }
+}
+.j-kb { animation: j-kb 32s ease-in-out infinite alternate; transform-origin: 60% 40%; will-change: transform; }
+
+/* covers mix orange with black */
+.j-shade::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(11,4,3,.05) 0%, rgba(11,4,3,.25) 45%, rgba(11,4,3,.92) 100%), linear-gradient(90deg, rgba(11,4,3,.72), rgba(31,5,4,.3) 45%, transparent 70%); }
+
+.j-ember { background: radial-gradient(90% 80% at 50% 110%, #eb6312 0%, #cc330a 28%, #8f0f08 55%, #1f0504 85%, #0b0403 100%); }
+
+/* the cover that follows the pointer over the list (desktop) */
+.j-reveal { position: fixed; left: 0; top: 0; z-index: 30; width: 300px; height: 380px; pointer-events: none; }
+.j-reveal-inner { position: absolute; inset: 0; overflow: hidden; clip-path: inset(50% 0 50% 0); opacity: 0;
+    transition: clip-path .7s var(--rise), opacity .4s var(--ease); }
+.j-reveal.is-on .j-reveal-inner { clip-path: inset(0 0 0 0); opacity: 1; }
+.j-reveal-layer { position: absolute; inset: 0; opacity: 0; transform: scale(1.15); transition: opacity .45s var(--ease), transform 1.2s var(--rise); }
+.j-reveal-layer.is-on { opacity: 1; transform: scale(1); }
+.j-reveal-layer img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.9) contrast(1.05); }
+
+/* list rows: the title slides right and an orange rule draws in on hover */
+.j-row { position: relative; }
+.j-row::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--rise); }
+.j-row:hover::before, .j-row:focus-visible::before { transform: scaleX(1); }
+.j-row .j-row-title { transition: transform .6s var(--rise), color .3s; }
+.j-row:hover .j-row-title { transform: translateX(14px); color: var(--orange); }
+.j-row:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+
+/* ---------- the long read ---------- */
+.j-prose { font-family: Geist, "Helvetica Neue", Arial, sans-serif; font-size: 18px; line-height: 1.72; color: rgba(246,239,230,.86); max-width: 66ch; font-weight: 350; }
+@media (min-width: 768px) { .j-prose { font-size: 19px; } }
+.j-prose > * + * { margin-top: 1.15em; }
+.j-prose p { text-wrap: pretty; hanging-punctuation: first; }
+.j-prose strong { color: var(--cream); font-weight: 600; }
+.j-prose em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 1.12em; color: var(--cream); }
+.j-prose a { color: var(--cream); text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: .2em; text-decoration-thickness: 1px; transition: color .2s; }
+.j-prose a:hover { color: var(--orange); }
+
+/* drop cap on the first paragraph */
+.j-prose > p:first-of-type::first-letter { font-family: "Bebas Neue", Impact, sans-serif; float: left; font-size: 5.4em; line-height: .8; padding: .06em .1em 0 0; margin-top: .02em; color: var(--orange); text-shadow: 0 0 40px rgba(255,91,15,.35); }
+.j-prose > p:first-of-type::first-line { color: var(--cream); font-weight: 500; letter-spacing: .01em; }
+
+.j-prose h2 { font-family: "Bebas Neue", Impact, sans-serif; text-transform: uppercase; font-weight: 400; color: var(--cream); font-size: clamp(36px, 6vw, 56px); line-height: .9; letter-spacing: .01em; margin-top: 72px; scroll-margin-top: 80px; text-wrap: balance; }
+.j-prose h2 .dot { color: var(--orange); }
+.j-prose h3 { font-family: Geist, sans-serif; font-weight: 600; color: var(--cream); font-size: 1.12em; margin-top: 1.8em; scroll-margin-top: 80px; }
+.j-prose h2 + *, .j-prose h3 + * { margin-top: .7em; }
+
+.j-prose ul, .j-prose ol { padding-left: 0; list-style: none; }
+.j-prose li { position: relative; padding-left: 1.6em; }
+.j-prose li + li { margin-top: .5em; }
+.j-prose ul > li::before { content: ""; position: absolute; left: .2em; top: .78em; width: .55em; height: 1px; background: var(--orange); }
+.j-prose ol { counter-reset: j; }
+.j-prose ol > li { counter-increment: j; }
+.j-prose ol > li::before { content: counter(j, decimal-leading-zero); position: absolute; left: 0; top: .2em; font-size: .7em; color: var(--orange); font-feature-settings: "tnum"; }
+
+/* pull quotes: huge Bebas statements that break the measure */
+.j-prose blockquote { position: relative; margin: 1.6em 0; padding: .4em 0 .2em; border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
+@media (min-width: 1024px) { .j-prose blockquote { margin-left: -6%; margin-right: -14%; } }
+.j-prose blockquote p { font-family: "Bebas Neue", Impact, sans-serif; text-transform: uppercase; font-size: clamp(40px, 8.4vw, 84px); line-height: .9; color: var(--cream); letter-spacing: .005em; padding: .25em 0; text-wrap: balance; }
+.j-prose blockquote p::before { content: "\201C"; color: var(--orange); margin-right: .04em; }
+.j-prose blockquote p:last-child::after { content: "\201D"; color: var(--orange); margin-left: .02em; }
+.j-prose blockquote p + p { margin-top: 0; }
+.j-prose blockquote em { font-family: inherit; font-style: normal; font-size: inherit; color: var(--orange); }
+
+.j-prose hr { border: 0; height: 1px; background: var(--line-dark); margin: 2.4em 0; }
+.j-prose code { font-size: .88em; background: rgba(246,239,230,.07); padding: .1em .35em; }
+.j-prose pre { overflow-x: auto; background: var(--night-2); border: 1px solid var(--line-dark); padding: 1em; font-size: .85em; }
+
+.j-prose table { width: 100%; border-collapse: collapse; font-size: .9em; display: block; overflow-x: auto; }
+.j-prose th, .j-prose td { border: 1px solid var(--line-dark); padding: .6em .8em; text-align: left; }
+.j-prose th { color: var(--cream); font-weight: 600; }
+
+.j-figure { margin: 2em 0; }
+.j-figure img { width: 100%; height: auto; display: block; }
+.j-prose > p > img { width: 100%; height: auto; }
+.j-figure figcaption { margin-top: .7em; font-size: 14px; color: rgba(246,239,230,.5); }
+@media (min-width: 1024px) { .j-figure { margin-left: -6%; margin-right: -14%; } }
+
+/* :::loop, a highlighted callout card */
+.j-loop { position: relative; margin: 2em 0; padding: 1.4em 1.4em 1.5em; border: 1px solid rgba(255,91,15,.38); overflow: hidden;
+    background: radial-gradient(120% 140% at 100% 120%, rgba(204,51,10,.32), rgba(143,15,8,.14) 45%, transparent 75%), var(--night-2); }
+.j-loop::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #ff5b0f, #8f0f08); }
+.j-loop-label { display: flex; align-items: center; gap: .55em; font-family: "Bebas Neue", Impact, sans-serif; text-transform: uppercase; font-size: 22px; letter-spacing: .04em; color: var(--orange); line-height: 1; }
+.j-loop-label svg { animation: j-spin 14s linear infinite; }
+@keyframes j-spin { to { transform: rotate(360deg); } }
+.j-loop-body { margin-top: .8em; color: var(--cream); font-size: .96em; }
+.j-loop-body > * + * { margin-top: .8em; }
+.j-loop-body p::first-letter { all: unset; }
+
+/* :::stat, big number tiles */
+.j-stats { display: grid; gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); margin: 2em 0; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .j-stats[data-n="2"] { grid-template-columns: 1fr 1fr; } .j-stats[data-n="3"] { grid-template-columns: repeat(3, 1fr); } }
+.j-stat { background: var(--night); padding: 1.1em 1.2em 1.2em; position: relative; overflow: hidden; }
+.j-stat::after { content: ""; position: absolute; inset: auto -20% -60% -20%; height: 80%; background: radial-gradient(50% 60% at 50% 100%, rgba(255,91,15,.22), transparent 70%); pointer-events: none; }
+.j-stat-value { font-family: "Bebas Neue", Impact, sans-serif; font-size: clamp(64px, 12vw, 112px); line-height: .82; color: var(--orange); font-feature-settings: "tnum"; }
+.j-stat-label { margin-top: .5em !important; font-size: 15px; line-height: 1.4; color: rgba(246,239,230,.72); }
+
+/* the progress bar along the top */
+.j-progress { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 70; background: var(--orange); transform-origin: 0 50%; box-shadow: 0 0 12px rgba(255,91,15,.7); }
+
+/* chips */
+.j-chip { position: relative; display: inline-flex; align-items: center; gap: .5em; white-space: nowrap; padding: .55em .95em; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: rgba(246,239,230,.68); border: 1px solid var(--line-dark); transition: color .25s, border-color .25s; }
+.j-chip:hover { color: var(--cream); border-color: rgba(246,239,230,.3); }
+.j-chip[aria-pressed="true"] { color: var(--night); border-color: var(--orange); }
+.j-chip:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.j-noscroll { scrollbar-width: none; }
+.j-noscroll::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .j-kb, .j-loop-label svg { animation: none !important; }
+}

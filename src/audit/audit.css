@@ -1,0 +1,40 @@
+/* The audit's own effects: border beam, shimmer text, the scan's light sweep, sparkles. */
+@property --beam-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+
+.beam { position: relative; isolation: isolate; }
+.beam::before { content: ""; position: absolute; inset: 0; padding: 1.5px; pointer-events: none; z-index: 1;
+    background: conic-gradient(from var(--beam-a), transparent 0deg, transparent 260deg, #ff8a3d 310deg, #ff5b0f 330deg, #f6efe6 345deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: beam-spin 4.5s linear infinite; }
+.beam.is-over::before { animation-duration: 1.4s; }
+@keyframes beam-spin { to { --beam-a: 360deg; } }
+
+.shimmer { background: linear-gradient(100deg, #f6efe6 0%, #f6efe6 38%, #ffb07a 47%, #ff5b0f 50%, #ffb07a 53%, #f6efe6 62%, #f6efe6 100%);
+    background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 3.6s var(--ease) infinite; }
+@keyframes shimmer { 0% { background-position: 120% 0 } 100% { background-position: -120% 0 } }
+
+.sweep { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.sweep::after { content: ""; position: absolute; top: -20%; bottom: -20%; width: 40%; left: -50%;
+    background: linear-gradient(90deg, transparent, rgba(255,138,61,.0) 10%, rgba(255,138,61,.55) 48%, rgba(246,239,230,.85) 50%, rgba(255,138,61,.55) 52%, transparent 90%);
+    mix-blend-mode: screen; filter: blur(2px); transform: skewX(-14deg); animation: sweep 1.8s var(--swap) infinite; }
+@keyframes sweep { to { left: 120%; } }
+
+.embers { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(120% 60% at 50% 115%, rgba(235,99,18,.55), rgba(204,51,10,.32) 35%, rgba(143,15,8,.18) 55%, transparent 75%); }
+
+.spark { position: absolute; width: 10px; height: 10px; pointer-events: none; animation: spark 2.4s ease-in-out infinite; }
+@keyframes spark { 0%, 100% { transform: scale(0) rotate(0); opacity: 0 } 50% { transform: scale(1) rotate(90deg); opacity: 1 } }
+
+.caret::after { content: "\2588"; margin-left: 2px; color: #ff5b0f; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0 } }
+
+.story-progress > span { transform-origin: left; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .beam::before { animation: none; background: linear-gradient(135deg, #ff5b0f, transparent 40%, transparent 60%, #ff8a3d); }
+    .sweep::after, .spark, .shimmer { animation: none; }
+    .shimmer { color: #f6efe6; background: none; }
+}
