@@ -50,14 +50,15 @@
 
 /* The intro, since 2 Dec 2026: the drop on the left (columns 1–7, about 60%), the URL form floating
    free on the right (9–12), centred on the drop's height; stacked on phones. */
-.au-split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 20px; margin-top: clamp(32px, 4vw, 64px); }
+.au-split { --drop-h: clamp(388px, 46vh, 480px);   /* never shorter than the URL form beside it */ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 20px; margin-top: clamp(32px, 4vw, 64px); }
 .au-left { grid-column: 1 / span 7; min-width: 0; }
 /* the form keeps the same air on its right as Get in touch's (.ask form in site.css), and the same one-column gap */
-.au-right { grid-column: 9 / -1; align-self: start; padding-right: clamp(24px, 4.4vw, 72px); padding-top: clamp(40px, 9vh, 96px); }
+/* …and sits at the foot of the drop's height, so its button's foot is level with the drop's (the owner) */
+.au-right { grid-column: 9 / -1; align-self: start; display: flex; flex-direction: column; justify-content: flex-end; min-height: var(--drop-h); padding-right: clamp(24px, 4.4vw, 72px); }
 
 /* the drop: one full box. A click anywhere opens the picker; files dropped anywhere on the page land
    here, and while they are dragged the box lights (orange dashes, a deeper fill, a slight lift) */
-.au-drop { position: relative; display: flex; flex-direction: column; min-height: clamp(340px, 46vh, 480px); border: 1.5px dashed #d4d2ce; border-radius: 10px; background: var(--fill); cursor: pointer;
+.au-drop { position: relative; display: flex; flex-direction: column; min-height: var(--drop-h); border: 1.5px dashed #d4d2ce; border-radius: 10px; background: var(--fill); cursor: pointer;
     transition: border-color .2s var(--ease), background-color .2s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease); }
 .au-drop:hover { border-color: #b9b6b0; }
 .au-drop.is-over { border-color: var(--orange); background: #fff4ec; transform: scale(1.01); box-shadow: 0 18px 50px rgba(255, 91, 15, .12); }
@@ -108,7 +109,7 @@
 /* tablets held upright and phones: the drop, then the URL form under a hairline */
 @media (max-width: 899px) {
     .au-left, .au-right { grid-column: 1 / -1; }
-    .au-right { border-top: 1px solid var(--hair); padding-top: 32px; padding-right: 0; }
+    .au-right { border-top: 1px solid var(--hair); padding-top: 32px; padding-right: 0; min-height: 0; }
     .ud-h { max-width: 22ch; }
 }
 @media (max-width: 759px) {

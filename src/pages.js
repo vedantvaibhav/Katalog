@@ -20,8 +20,8 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
 
 /** How long a page takes to fade out before the next fades in: `.scroller` in site.css. */
 const SWAP = 150;
-/** How long the sheet takes to lift away, going home: `wave-out` in site.css. */
-const LEAVE = 400;
+/** How long the studio takes to rise over the sheet, going home: `home-rising` in site.css. */
+const LEAVE = 380;
 /** How long the sheet takes to come up over the home page: `wave-in` in site.css. */
 const WAVE = 420;
 /** How long what is in view on a page reached from another stays plain: until it has been seen. */
@@ -469,7 +469,7 @@ export class Pages {
 
         if (from === null) {
             // up from the home page, on the wave
-            this.body.classList.remove('page-leaving');
+            this.body.classList.remove('home-rising');
             this._show(to);
             this.body.classList.toggle('page-instant', instant);
             void this.body.offsetWidth;
@@ -478,12 +478,13 @@ export class Pages {
             // another page before the sheet is up must not stop the home being told
             this._cover = setTimeout(() => this.onChange?.(true), instant ? 0 : WAVE);
         } else if (to === null) {
-            // home: the sheet lifts away from the bottom up, over the home, which is already running under it
+            // home: the studio slides up over the sheet, the same slide as every way home (site.css
+            // `home-rising`); the home is already running under it
             this.body.classList.remove('page-instant');
             clearTimeout(this._cover);
             this.onChange?.(false);
-            this.body.classList.add('page-leaving');
-            this._timer = setTimeout(() => this.body.classList.remove('page-open', 'page-leaving'), LEAVE);
+            this.body.classList.add('home-rising');
+            this._timer = setTimeout(() => this.body.classList.remove('page-open', 'home-rising'), LEAVE);
         } else {
             // one page to another: out, change, in
             this.body.classList.add('swapping');
