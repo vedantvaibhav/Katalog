@@ -155,7 +155,9 @@ change both together.
   an arrow and a count ("Campaign pictures", the case studies' 8; "One product, nine looks", cut
   from `catalog.jpg` by `src/loop/pics.js`). On the right (9–12), floating free, "Or drop a URL.
   We'll deep dive in 24 hours." with two fields one under the other and the pill; the same air
-  on its right and the same one-column gap as Get in touch's form. Under 900px they stack, the
+  on its right and the same one-column gap as Get in touch's form, and set at the foot of the
+  drop's height so its button's foot is level with the drop's (`--drop-h`, never shorter than
+  the form). Under 900px they stack, the
   URL form under a hairline.
 
 **Buttons, links, tags**
@@ -194,20 +196,24 @@ change both together.
   stretch, the page settles on the whole footer or back off it. Mouse and trackpad only.
 
 **Motion**
-- **Between pages, always a slide-in** (the owner, more than once: "when I'm clicking on
-  anything… I need a slide-in effect"). The new page slides up from the bottom over the old one,
-  0.38s, `cubic-bezier(.16, 1, .3, 1)`, a soft shadow on its edge. `src/shared/page-slide.css` and
-  `page-slide.head.js` hold it, and `vite.config.js` (`page-slide`) puts both **inline in every
-  page's `<head>`**: a stylesheet a script adds later is too late for the first frame, which is
-  why the slide never ran in the dev server. Two routes to the same move: where the browser
-  transitions between documents itself (view transitions) it does, the old page sinking back
-  under the new; everywhere else (the app's own browser pane does not carry the transition to the
-  arriving page; Firefox; older Safari) a click on a site link leaves a note in `sessionStorage`
-  (`ktlg-from`: `studio` or `paper`) and the arriving page slides its `<body>` in over that
-  colour (`html.slide-in`), leaving `data-slid` on `<html>` (test with it). The React pages'
-  entry script is in the `<head>` with `blocking="render"` and `mount.jsx` renders with
-  `flushSync`, so the page is there when it slides (the build drops the attribute;
-  `hold-first-frame` in `vite.config.js` puts it back). None with reduced motion.
+- **Between pages** (the owner, 2 Dec 2026): **to or from the home's studio, the slide; from one
+  white page to another, a simple fade.** The slide: the new page up from the bottom over the old
+  one, 0.38s, `cubic-bezier(.16, 1, .3, 1)`, a soft shadow on its edge, the old sinking back a
+  little. Home to a page and any page to Home both slide; going home from Work or Get in touch
+  (sheets inside the home document) the studio, garments and hero rise up over the sheet
+  (`body.home-rising` in site.css; the old springy `wave-out` is gone). Between white pages (Work,
+  What we do, The CRO loop, Audit, Journal, Get in touch, a case study, a post): a 0.3s
+  ease-in-out fade. Home to Work or Get in touch keeps the sheet rising (`wave-in`).
+  `src/shared/page-slide.css` and `page-slide.head.js` hold it; `vite.config.js` (`page-slide`)
+  puts both inline in every page's `<head>` (a stylesheet added later is too late for the first
+  frame). A click on a site link notes `from|to|time` in `sessionStorage` (`ktlg-from`; `studio`
+  is the home with no sheet open, everything else `paper`); the arriving page picks `slide` or
+  `fade` from it. Where the browser transitions between documents itself it is told the kind (a
+  view transition type; `:active-view-transition-type(fade)` styles the fade); elsewhere the page
+  does it itself (`html.slide-in` / `html.fade-in`) and leaves `data-moved` on `<html>` (test
+  with it). The React pages' entry script is in the `<head>` with `blocking="render"` and
+  `mount.jsx` renders with `flushSync`, so a page is there when it moves in (`hold-first-frame`
+  in `vite.config.js` puts the attribute back after the build). None with reduced motion.
 - Rise (`src/shared/Rise.jsx`, `.rise`): 12px, 0.4s, 40ms apart, once.
 - Pinned scroll scenes (the wheel, the board, the weeks, Warehouse keeps and smarter): the
   scroll sets a target and the scene glides to it on its own clock, an exponential ease with

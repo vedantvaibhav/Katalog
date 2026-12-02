@@ -1,6 +1,7 @@
-/* The slide between pages (the owner, 2 Dec 2026: "when I'm clicking on anything… I need a slide-in
-   effect"): going to another page (the home, What we do, The CRO loop, Audit, Journal), the new page
-   slides up from the bottom over the old one, snappy: 0.38s on a hard ease-out.
+/* The move between pages (the owner, 2 Dec 2026). To or from the home's studio: the slide, the new
+   page up from the bottom over the old one, snappy, 0.38s on a hard ease-out ("when I'm clicking on
+   anything… I need a slide-in effect"). From one white page to another (Work, What we do, The CRO
+   loop, Audit, Journal, Get in touch): "a simple ease-in and out", a 0.3s fade.
    vite.config.js puts this file and page-slide.head.js inline in every page's <head>, so both are
    there for the page's very first frame (a stylesheet a script adds later is too late).
    Two ways to the same move:
@@ -14,6 +15,11 @@
 ::view-transition-new(root) { mix-blend-mode: normal; z-index: 1; box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.16); animation: vt-slide 0.38s cubic-bezier(.16, 1, .3, 1) both; }
 @keyframes vt-slide { from { transform: translateY(100%); } }
 @keyframes vt-under { to { transform: translateY(-5%) scale(0.98); opacity: 0.6; } }
+/* from one white page to another: a simple fade, ease-in-out (the owner, 2 Dec 2026) */
+html:active-view-transition-type(fade)::view-transition-old(root) { animation: vt-fade-out 0.3s ease-in-out both; }
+html:active-view-transition-type(fade)::view-transition-new(root) { box-shadow: none; animation: vt-fade-in 0.3s ease-in-out both; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
 
 html.slide-in { overflow: hidden; }
 html.slide-in.from-paper { background: #e4e3e0; }
@@ -22,7 +28,11 @@ html.slide-in body { animation: page-slide 0.38s cubic-bezier(.16, 1, .3, 1) bac
 html.slide-in.to-paper body { min-height: 100vh; background-color: #fff; }
 @keyframes page-slide { from { transform: translateY(100vh); } }
 
+html.fade-in { background: #fff; }
+html.fade-in body { animation: page-fade 0.3s ease-in-out backwards; }
+@keyframes page-fade { from { opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
     ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-    html.slide-in body { animation: none; }
+    html.slide-in body, html.fade-in body { animation: none; }
 }
