@@ -18,21 +18,21 @@ export function Glyph({ emotion, className = 'h-4 w-4' }) {
     );
 }
 
-// The emotion as a small badge: glyph and name, orange on a hairline.
+// The emotion as a tag pill: ink, with its glyph.
 export function EmotionBadge({ emotion, className = '' }) {
     return (
-        <span className={`inline-flex items-center gap-2 border border-orange/40 px-2.5 py-1 text-[12px] font-medium uppercase tracking-[.14em] text-orange ${className}`}>
-            <Glyph emotion={emotion} className="h-3.5 w-3.5" />{emotion}
+        <span className={`tag ${className}`}>
+            <Glyph emotion={emotion} className="h-3 w-3" />{emotion}
         </span>
     );
 }
 
-// For a post with no cover: a glow of the studio gradient with the emotion's glyph, large.
+// For a post with no cover: the soft fill with the emotion's glyph, large and quiet.
 export function EmberArt({ emotion, className = '' }) {
     return (
-        <div className={`j-ember relative overflow-hidden ${className}`} aria-hidden="true">
-            <div className="absolute inset-0 flex items-center justify-center text-orange/80">
-                <Glyph emotion={emotion} className="h-1/3 w-1/3 drop-shadow-[0_0_24px_rgba(255,91,15,.55)]" />
+        <div className={`relative overflow-hidden bg-fill ${className}`} aria-hidden="true">
+            <div className="absolute inset-0 flex items-center justify-center text-quiet">
+                <Glyph emotion={emotion} className="h-1/4 w-1/4" />
             </div>
         </div>
     );

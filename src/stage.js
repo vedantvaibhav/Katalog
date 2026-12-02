@@ -281,8 +281,10 @@ export class Stage {
     /**
      * @param {Entity} figure - Entity the figure stands on; it may be turned about its middle.
      * @param {number} [stance] - Half the distance between the figure's feet, metres.
+     * @param {boolean} [feet] - False for something with no feet on the floor (a floating jacket):
+     * no shadows under shoes, only the soft one under its middle.
      */
-    update(figure, stance = 0.1) {
+    update(figure, stance = 0.1, feet = true) {
         const m = this.material;
         const M = figure.getWorldTransform();
         const device = this.app.graphicsDevice;
@@ -293,7 +295,7 @@ export class Stage {
         // the shoes reach forward of the ankles
         M.transformPoint(p.set(stance, 0, 0.05), p);
         M.transformPoint(q.set(-stance, 0, 0.05), q);
-        m.setParameter('uFeet', [p.x, p.z, q.x, q.z]);
+        m.setParameter('uFeet', feet ? [p.x, p.z, q.x, q.z] : [1e3, 1e3, 1e3, 1e3]);
 
         M.transformPoint(p.set(0, 0, 0), p);
         M.transformVector(q.set(0, 0, 1), q);

@@ -1,19 +1,17 @@
-// Site-wide Easter eggs for catalog@ktlg. Safe to call on every page: the vanilla home
+// Site-wide Easter eggs for KTLG. Safe to call on every page: the vanilla home
 // (src/model.js) and the React pages (src/shared/mount.jsx). Plain DOM, its own namespaced CSS
 // (egg-*), no network calls. Anything heavy loads on first use. Each egg lives in its own module:
 //
-//   terminal.js  ` or "ktlg" or a long press on the K: catalog@ktlg:~$ (lazy)
+//   terminal.js  ` or "ktlg" or a long press on the K: ktlg:~$ (lazy)
 //   palette.js   ⌘K / Ctrl+K: jump anywhere, run commands (lazy)
 //   night.js     Konami code, or seven taps on the footer's "@": night shoot
 //   cursor.js    desktop: an orange ring that grows over links, "SKU" over pictures
-//   idle.js      45 s idle: a playful counter in the corner
 //   select.js    select text: "catalogued ✓"
 //   polaroid.js  the hidden one: `ls -a` in the terminal (lazy)
 //   console.js   console art
 import { css, typing, stack, toast } from './util.js';
 import { consoleArt } from './console.js';
 import { startCursor } from './cursor.js';
-import { startIdle } from './idle.js';
 import { startSelect } from './select.js';
 import { toggleNight, isNight } from './night.js';
 
@@ -112,21 +110,20 @@ function expose() {
         ['palette', '⌘K or Ctrl+K: jump to any page or case study', 'ktlg.palette()'],
         ['night shoot', 'The Konami code, or tap the footer\'s @ seven times', 'ktlg.night()'],
         ['cursor', 'Desktop: watch the ring over links and pictures', ''],
-        ['idle', 'Leave the page alone for 45 seconds', ''],
         ['catalogued', 'Select some text', ''],
         ['hidden', 'In the terminal, look for what ls does not show', '…']
     ];
     window.ktlg = Object.freeze({
         help() {
             try { console.table(list.map(([egg, how, call]) => ({ egg, how, call }))); } catch { console.log(list.map((l) => l.join(' — ')).join('\n')); }
-            return 'catalog@ktlg — seven eggs. Some are hidden better than others.';
+            return 'KTLG — six eggs. Some are hidden better than others.';
         },
-        terminal: (cmd) => { openTerminal(cmd); return 'catalog@ktlg:~$'; },
+        terminal: (cmd) => { openTerminal(cmd); return 'ktlg:~$'; },
         palette: () => { togglePalette(); return '⌘K'; },
         night: () => { const on = toggleNight(); return on ? 'Night shoot. Lights are yours.' : 'Lights up.'; },
         get nightShoot() { return isNight(); },
         polaroid: async () => { (await polaroid()).openPolaroids(); return 'developing…'; },
-        version: 'catalog@ktlg'
+        version: 'KTLG'
     });
 }
 
@@ -137,7 +134,6 @@ function start() {
     keys();
     touches();
     startCursor();
-    startIdle();
     startSelect();
     expose();
 }
@@ -149,6 +145,6 @@ export function startEggs() {
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
         else start();
     } catch (err) {
-        console.warn('catalog@ktlg eggs:', err); // an egg must never break a page
+        console.warn('KTLG eggs:', err); // an egg must never break a page
     }
 }

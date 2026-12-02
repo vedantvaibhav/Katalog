@@ -1,5 +1,8 @@
 // What the design system page says: the rules, the tokens, the sections. The Markdown the
-// "Copy the rules" button hands out is made from RULES, so the two never drift apart.
+// "Copy the rules" button hands out is made from RULES, NEVER and VOICE, so the page and the
+// copy never drift apart. These are the rules the owner has settled (2 Dec 2026), read off the
+// pages they reviewed: the home, Work, a case study, Get in touch, the journal, a post, the audit.
+// The same list is in CLAUDE.md ("KTLG design rules"); change both together.
 export const SECTIONS = [
     ['overview', 'Overview'],
     ['voice', 'Name and voice'],
@@ -14,69 +17,119 @@ export const SECTIONS = [
 ];
 
 export const RULES = [
-    ['Two moods, one brand', 'Day is the home: the 3D studio in its gradient, white pages over it. Night is every other page: the studio after dark, #0b0403, with the gradient glowing in from below like embers.'],
-    ['One accent', 'Orange #ff5b0f is the only colour that is not night, cream or the gradient. No purple, no neon, no second accent.'],
-    ['The studio gradient', '#1f0504 → #8f0f08 → #cc330a → #eb6312. Dark at the top, orange at the foot, never yellow. At night it is the glow from below.'],
-    ['Three faces', 'Bebas Neue in capitals for headings, the nav and buttons. Geist for everything you read. Instrument Serif italic as the mystical accent: a word or a phrase, never a paragraph. No monospace.'],
-    ['The full stop', 'A page heading ends with an orange full stop.'],
-    ['Hairline cells', 'Cells share 1px hairlines. Square corners, no drop shadows, no floating rounded cards.'],
-    ['Slow, luminous motion', 'Things rise, fade and glow; nothing bounces. Every page reads in full with motion turned off.'],
-    ['A name and one line', 'An item is a name and one line under it. No tag, title and summary stacked three deep.'],
-    ['Pictures', 'Pictures mix orange with black. Real products exactly as they are.'],
-    ['No filler', 'No decorative dates, taglines or labels in corners. Real copy only.'],
-    ['Tokens only', 'Colours come from the tokens: src/site.css for day, tailwind.config.js and src/shared/tokens.css for night.']
+    ['White pages, one studio', 'Every page but the home is white (#ffffff), ink #141414, set in Geist only. The home is the studio: one gradient (#1f0504 → #8f0f08 → #cc330a → #eb6312, dark at the top, never yellow), the garments, cream type. Orange #ff5b0f is the one accent, used sparingly.'],
+    ['Headlines', 'Geist 300, sentence case, a full stop at the end, about eight words at most. Page headline clamp(32px, 6.2vw, 104px)/0.98, -0.035em; section headline clamp(26px, 3.4vw, 56px)/1.04, -0.03em. Two lines at most at every width: measure at 1440, 1280 and 375.'],
+    ['Logo and nav', 'In the same place on every page, 18px down. Left: the K mark 26px in orange and “KTLG” in Geist 500 16px. Right: the nav stacked, Geist 16px/1.3, 7px apart, grey; the page you are on in ink with a 5px orange dot before it. On hover a 15px Lucide icon in the link’s colour, and one underline under icon and word. Order: Work, What we do, The CRO loop, Audit, Journal, Get in touch.'],
+    ['Detail pages', 'A case study, a journal post and Get in touch show only “← back” where the nav sits (← All work, ← Journal, ← Home). No nav, no Menu.'],
+    ['Where a headline starts', 'Every page’s headline starts at the logo’s left edge (the page edge: 35px at 1440 wide) and, on a standard page, at the same height (235px down at 1440×900: Work, Get in touch, Audit, Journal, What we do). A narrower column hangs from that left edge; it is never centred. A case study’s headline sits on its picture and a post’s in its header band, at the same left edge.'],
+    ['Intro', 'A 12-column grid. The headline on the left in columns 1–7; the subtext on the right in 9–12, level with the headline’s last line, 38ch at most. A headline with no subtext takes the full width. Subtext only where it earns its place: Work, the Journal and the Audit have none. 32–72px above the headline: clamp(32px, 4vw, 72px). Stacked on phones.'],
+    ['Cards', 'The picture 4:3, radius 10px, on the soft fill #f4f3f1. What it is sits on the picture as glass tags (rgba(20,20,20,.5), blur 10px, white 12px, no border). Under it the name with an arrow, and one line. No number above the name. On hover: the chromatic split (data-rgb, src/shared/rgb-hover.js), the picture leans in to 1.02 over 0.5s, the arrow turns orange. Three to a row, two on tablets, one on phones. No hover effect on a big full-width picture.'],
+    ['Reading pages', 'A case study and a post: the picture or header band full width, every word in one fixed column (1180px) that hangs from the left edge. The story on the left (17–18px/1.65, 62–68ch), a sticky column beside it (facts and a call card; or the contents). Only the back link in the top bar.'],
+    ['Buttons and links', 'The button is a near-black pill (52px, Geist 500 16px) with an orange arrow chip (38px); on hover it deepens and the chip slides 3px. A text link is “↳” and words with a thin underline that turns orange. Small labels are ink tags, 12px, no border. Chips are soft-fill pills, ink when picked.'],
+    ['Band and footer', 'Every page but Get in touch ends on the band: “Start your loop.” (or the page’s own line) centred on a field of dots (#f2f1ef, about 7% lit in orange, ink, pink, violet, blue, green, three changing every 90ms), a label, one line and the “Book a call” pill. Then the footer: dark, edge to edge, on a slight blackish gradient (#1e1e1e → #080808), the words on the left, the nav on the right, a faint sharp KTLG along the foot spaced a little open, and “A ShopOS studio” with the ShopOS wordmark bottom right. No Design system link, no Back to top. It waits under the page; near the end the scroll settles on it or back off it (not on touch screens).'],
+    ['Motion', 'Quick and quiet. Between pages, always a slide-in: the new page slides up over the old in 0.38s, snappy (page-slide.css, inline in every head). Things rise 12px over 0.4s, 40ms apart, once. A pinned scroll scene sets a target and glides to it on its own clock (time constant 0.45s). Every scene has a still for reduced motion. Anything that illustrates rather than reports says so: “An illustration, not client data”.'],
+    ['Phones', 'No sideways scroll. Headlines from 32px and still two lines. Body copy 15px or more, nothing under 12px. Everything you tap is 44px tall. “Menu” opens a full sheet of big light links; back-link pages have none. In a pinned scene the picture is above and the words below, never over each other. Fields are 18px with the right keyboard, and say what is wrong in words.'],
+    ['Tokens only', 'Colours, spacing and curves come from the tokens: src/shared/tokens.css for the React pages, src/site.css for the home and its pages. The same values in both.']
+];
+
+export const NEVER = [
+    'Toasts.',
+    'A border on a tag pill.',
+    'Blur on the wordmark.',
+    'Bebas capitals, or any second typeface, on a white page.',
+    'The paragraph on the left with the headline on the right, or the paragraph under a page headline.',
+    'A headline of three lines.',
+    'A centred column: a narrower column hangs from the left edge.',
+    'A number above a card’s name.',
+    'Playful stickers, or decorative labels and dates in corners.',
+    'A hover effect on a big full-width picture.',
+    'An orange button on the orange studio.',
+    'Telling a brand its pictures are the problem. They are the control.'
 ];
 
 export const VOICE = [
-    ['Say', 'Autonomous loops of cataloging.', 'Never', 'Creative services.'],
+    ['Say', 'Conversion rate optimisation for catalogs (CRO).', 'Never', 'Creative services.'],
+    ['Say', 'Your pictures are the control. We test variations against it; only one that beats it ships.', 'Never', 'Your catalog is bad, tired or stale, or ours is better.'],
+    ['Say', 'Control, variation, test against the control, beat the control, winner, new control.', 'Never', 'Fix, refresh, outdated, or “most brands only…”.'],
     ['Say', 'Room to grow. Next moves. What to test next.', 'Never', 'What a brand gets wrong.'],
     ['Say', 'The idea, in our own words.', 'Never', 'A framework, agency or thinker by name.'],
-    ['Say', '5,000+ SKUs a month, from the case study it belongs to.', 'Never', 'A number rounded up, or one we cannot point to.']
+    ['Say', '5,000+ SKUs a month, from the case study it belongs to.', 'Never', 'A number rounded up, or one we cannot point to.'],
+    ['Say', 'One idea a screen, in sentence case, in about eight words.', 'Never', 'A subtext that only says the headline again.']
 ];
 
-export const DAY = [
-    ['Orange', '--orange', '#ff5b0f', 'The accent: the mark, numbers, the full stop'],
-    ['Orange ink', '--orange-ink', '#e24a05', 'Orange text on white, under 20px'],
-    ['Ink', '--ink', '#141414', 'Text, primary buttons'],
-    ['Ink 2', '--ink-2', 'rgba(20,20,20,.68)', 'Body copy beside a heading, labels'],
-    ['Ink 3', '--ink-3', 'rgba(20,20,20,.44)', 'Placeholders, nav links not chosen'],
-    ['Line', '--line', '#e4e2dc', 'The hairline between cells'],
-    ['Paper', '--paper', '#f6f5f2', 'Hover fills, a field in focus'],
-    ['White', '--white', '#ffffff', 'Every day page'],
-    ['Cream', '--cream', '#f6efe6', 'Text on the studio gradient']
+// The white pages: src/shared/tokens.css (:root) and the same values on #page in src/site.css.
+export const PAGE = [
+    ['Paper', '--paper', '#ffffff', 'Every page but the home'],
+    ['Ink', '--ink', '#141414', 'Headlines, names, buttons, tags'],
+    ['Body', '--body', '#5c5c5c', 'Body copy, a line under a name'],
+    ['Quiet', '--quiet', '#8a8a8a', 'Meta, nav links not chosen, arrows at rest'],
+    ['Hair', '--hair', '#e8e8e8', 'Hairlines, the 1px grid'],
+    ['Fill', '--fill', '#f4f3f1', 'Behind pictures, soft cards, chips'],
+    ['Band', '.band', '#f2f1ef', 'The band’s field of dots'],
+    ['Orange', '--orange', '#ff5b0f', 'The mark, the arrow chip, the dot, hovers'],
+    ['Orange ink', '--orange-ink', '#e24a05', 'Small orange text on white: errors'],
+    ['Footer', '.foot', '#151515', 'The footer, edge to edge']
 ];
 
+// The night colours: only the audit's story cards and this page still use them.
 export const NIGHT = [
-    ['Night', 'night', '#0b0403', 'Every night page'],
-    ['Night 2', 'night-2', '#140806', 'A raised cell, a terminal'],
-    ['Night 3', 'night-3', '#1f0504', 'The gradient’s first stop, deepest glow'],
-    ['Cream', 'cream', '#f6efe6', 'Text on night'],
-    ['Cream 2', 'cream-2', 'rgba(246,239,230,.68)', 'Body copy, a line under a name'],
-    ['Cream 3', 'cream-3', 'rgba(246,239,230,.42)', 'Labels, nav links not chosen'],
-    ['Line dark', 'line-dark', 'rgba(246,239,230,.12)', 'The hairline between cells at night'],
-    ['Orange', 'orange', '#ff5b0f', 'The one accent'],
-    ['Orange ink', 'orange-ink', '#e24a05', 'Pressed, or orange on cream'],
+    ['Night', 'night', '#1f0504', 'The story cards’ ground, this page'],
+    ['Night 2', 'night-2', '#2b0806', 'A raised cell, a terminal'],
+    ['Cream', 'cream', '#f6efe6', 'Text on the studio and on night'],
+    ['Cream 2', 'cream-2', 'rgba(246,239,230,.68)', 'Body copy on night'],
+    ['Cream 3', 'cream-3', 'rgba(246,239,230,.42)', 'Labels on night'],
+    ['Line dark', 'line-dark', 'rgba(246,239,230,.12)', 'Hairlines on night'],
     ['Orange glow', 'orange-glow', '#ff8a3d', 'Light: shimmer, sparks, beams']
 ];
 
 export const EMBER = [['ember-1', '#1f0504'], ['ember-2', '#8f0f08'], ['ember-3', '#cc330a'], ['ember-4', '#eb6312']];
 
+// role, weight, size, class, sample px, sample weight
 export const SCALE = [
-    ['Page heading', 'Bebas Neue', 'clamp(60px, 11vw, 168px), line height 0.86', '.h-page', 'display', 64],
-    ['Section heading', 'Bebas Neue', 'clamp(28px, 4vw, 56px)', '.h-section', 'display', 40],
-    ['Name of an item', 'Bebas Neue', '28 to 46px', '.brand', 'display', 32],
-    ['Nav, buttons', 'Bebas Neue', '20 to 24px', '.brand', 'display', 24],
-    ['Accent', 'Instrument Serif italic', 'with the line it sits in', 'font-serif italic', 'serif', 30],
-    ['Lede', 'Geist', '16 to 18px, line height 1.5', 'text-lg', 'sans', 18],
-    ['Body', 'Geist', '15px', 'body', 'sans', 15],
-    ['Label', 'Geist 500', '13px, cream 3', 'text-[13px]', 'sans', 13]
+    ['Page headline.', 'Geist 300', 'clamp(32px, 6.2vw, 104px), line height 0.98, -0.035em', '.hd-xl · h1', 64, 300],
+    ['Section headline.', 'Geist 300', 'clamp(26px, 3.4vw, 56px), line height 1.04, -0.03em', '.hd-2 · h2', 40, 300],
+    ['The band’s line.', 'Geist 300', 'clamp(44px, 5.6vw, 92px), line height 1, -0.04em; 40px on phones', '.band-h', 44, 300],
+    ['A card’s name', 'Geist 400', '19px, line height 1.3 (21px on Work)', '.t-card · .name', 19, 400],
+    ['Reading copy', 'Geist 400', '17–18px, line height 1.65, #333', '.j-prose · .cs-part p', 18, 400],
+    ['Body', 'Geist 400', '15px, line height 1.55, #5c5c5c', '.t-body', 15, 400],
+    ['Nav, back link, Menu', 'Geist 400', '16px, line height 1.3', '.tb-nav · .tb-back', 16, 400],
+    ['Button', 'Geist 500', '16px in the pill; 15px in .btn', '.band-cta · .btn', 16, 500],
+    ['Meta', 'Geist 400', '13px, line height 1.4, #8a8a8a', '.t-meta', 13, 400],
+    ['Tag', 'Geist 500', '12px: the smallest text on the site', '.img-tag · .tag', 12, 500]
 ];
 
 export const CURVES = [
-    ['rise', [0.19, 1, 0.22, 1], 1.2, 'Things arriving: a page, a row, a heading, a word'],
-    ['swap', [0.65, 0, 0.35, 1], 0.55, 'A thing crossing from one place to another'],
-    ['ease', [0.2, 0.7, 0.1, 1], 0.45, 'Hovers and small changes']
+    ['ease', [0.2, 0.7, 0.1, 1], 0.45, 'Hovers, things rising in, the page arriving'],
+    ['rise', [0.19, 1, 0.22, 1], 0.6, 'The home’s hero words and its arrow chip'],
+    ['swap', [0.65, 0, 0.35, 1], 0.15, 'One view leaving for the next']
 ];
 
-export const rulesMarkdown = () => '# catalog@ktlg design rules\n\n' + RULES.map(([k, v]) => `- **${k}.** ${v}`).join('\n') +
-    '\n\n## Voice\n\n- The name is catalog@ktlg, in lower case, the @ in orange.\n' + VOICE.map((v) => `- Say: ${v[1]} Never: ${v[3]}`).join('\n') + '\n';
+export const MOTION = [
+    ['Between documents', 'A slide-in: the new page slides up from the bottom over the old in 0.38s (cubic-bezier(.16,1,.3,1)), the old sinks back 5% and dims. View transitions; src/site.css and tokens.css carry the same block.'],
+    ['The home’s sheet', 'A page comes up over the studio in 0.42s and lifts away in 0.4s; between two pages, a 0.15s swap.'],
+    ['Rise', 'Things fade up 12px over 0.4s, 40ms apart, once, as they are scrolled to. src/shared/Rise.jsx; .rise in site.css.'],
+    ['Pinned scenes', 'The wheel, the board, the weeks, what the Warehouse keeps: the scroll sets a target, the scene glides there on its own clock. Exponential ease, time constant 0.45s.'],
+    ['Hovers', 'A card’s picture to 1.02 over 0.5s; the arrow to orange in 0.2s; the pill’s chip 3px in 0.35s; a nav underline drawn from the right in 0.35s.'],
+    ['Reduced motion', 'Every pinned scene has a still. No chromatic split, no transitions. The page reads in full.'],
+    ['Touch', 'The chromatic split and the footer’s snap are for a mouse or trackpad only.']
+];
+
+// The pieces the pages are made of today: name, where it lives, the rule.
+export const PIECES = [
+    ['Top bar', 'Shell.jsx TopBar · .tb-* (site.css .top)', 'Logo left, nav right, 18px down. `back={{ href, label }}` shows only “← back”. Phones: Menu and a full sheet.'],
+    ['Intro', '.intro · .intro-h · .intro-p', 'Headline in columns 1–7, subtext in 9–12 level with its last line; alone, the headline takes the full width.'],
+    ['Glass tag', '.img-tags · .img-tag (site.css .shot .pill)', 'On a picture, 12px in from its top left. No border.'],
+    ['Card', 'PostCard · .case · [data-rgb]', 'Picture, name with an arrow, one line. Chromatic split, 1.02, orange arrow on hover.'],
+    ['Pill button', '.band-cta + .band-chip (site.css .cta-pill)', 'Near black, orange arrow chip. The one action of a view.'],
+    ['Plain buttons', '.btn · .btn-ghost', 'An ink pill, and a white one with a hairline, for actions inside a flow (the audit).'],
+    ['Text link', '.cta (site.css .link)', '“↳” and words, a thin underline that turns orange.'],
+    ['Tag and chip', '.tag · .j-chip', 'An ink label, 12px. A soft-fill pill that turns ink when picked.'],
+    ['Hairline cells', '.hairgrid · .card-fill', 'Cells sharing 1px lines; a soft-fill card with a 10px radius.'],
+    ['Band', 'Shell.jsx Band · dot-field.js', 'The page’s last line on a field of dots, and “Book a call”.'],
+    ['Footer', 'Shell.jsx Footer · .foot-card', 'Dark, edge to edge, under the page. foot-snap.js settles the scroll on it.'],
+    ['Wheel and board', 'src/loop/Wheel.jsx · Board.jsx', 'Pinned scenes that glide to where the scroll points. Words left, picture right; on phones picture above, words below.']
+];
+
+export const rulesMarkdown = () => '# KTLG design rules (2 Dec 2026)\n\n' + RULES.map(([k, v]) => `- **${k}.** ${v}`).join('\n') +
+    '\n\n## Never\n\n' + NEVER.map((n) => `- ${n}`).join('\n') +
+    '\n\n## Voice\n\n- The name is KTLG, in capitals.\n' + VOICE.map((v) => `- Say: ${v[1]} Never: ${v[3]}`).join('\n') + '\n';

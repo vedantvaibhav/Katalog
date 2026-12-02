@@ -3,9 +3,10 @@ import { CASES } from '../cases.js';
 
 export const PAGES = [
     { label: 'Studio', href: '/', hint: 'Home, the 3D studio' },
-    { label: 'The loop', href: '/loop', hint: 'How the loop runs' },
+    { label: 'The CRO loop', href: '/loop', hint: 'How it runs: one control, 300 variations, one winner, on repeat' },
     { label: 'Work', href: '/#/work', hint: 'Case studies' },
-    { label: 'Services', href: '/#/services', hint: 'What we hand you' },
+    { label: 'What we do', href: '/what-we-do', hint: 'What we hand you, and the Warehouse' },
+    { label: 'The Warehouse', href: '/what-we-do#warehouse', hint: 'Every picture and test, remembered' },
     { label: 'Audit', href: '/audit', hint: 'Audit your catalog' },
     { label: 'Journal', href: '/journal', hint: 'Notes from the studio' },
     { label: 'Get in touch', href: '/#/contact', hint: 'Start a loop' },

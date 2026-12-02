@@ -16,7 +16,7 @@ Sure the colour is the colour. Sure the shoulders will sit where they sit on the
 
 That moment of sureness is the most valuable moment in commerce, and it is made almost entirely of pictures. Not copy. Not reviews, though they help. Pictures. A product page is a promise, and the photograph is the part of the promise people actually read.
 
-This post is about how to make that promise well. It is about the quiet craft of trust: what a picture has to show for a stranger to believe it, and why getting it right is the cheapest growth lever most brands are not pulling.
+This post is about how to make that promise well. It is about the quiet craft of trust: what a picture has to show for a stranger to believe it, and why it is one of the cheapest growth levers there is to test.
 
 ## Desire opens the door. Trust walks through it.
 
@@ -76,13 +76,13 @@ Context also answers a second, softer question: "Is this for someone like me?" A
 
 ## The return that never happened
 
-Returns are the most expensive way to learn that a picture lied.
+Returns are the most expensive way to learn that a picture left a question open.
 
 Every return is a small story with the same plot. Someone believed an image, the image promised something the product did not deliver, and the gap travelled back through the post. The cost is not only shipping and restocking. It is a little less trust next time, from the person who now checks your pictures twice.
 
-We do not need to invent a number to make the point. Any brand team can look at its own return reasons and sort them into two piles: "changed my mind" and "not as pictured." The second pile is a picture problem. Fit, fabric, colour, scale. It is fixable, and it is fixed upstream, at the moment of capture, not downstream at the warehouse door.
+We do not need to invent a number to make the point. Any brand team can look at its own return reasons and sort them into two piles: "changed my mind" and "not as pictured." The second pile is where a picture variation can help. Fit, fabric, colour, scale. It is testable, and it is solved upstream, at the moment of capture, not downstream at the warehouse door.
 
-The best catalogs treat every "not as pictured" return as a brief. Which image misled? Which question did it leave unanswered? What would have to be in the frame for the next shopper to be sure?
+A good habit is to treat every "not as pictured" return as a brief. Which image left the question open? Which question did it leave unanswered? What would have to be in the frame for the next shopper to be sure?
 
 > Every "not as pictured" return is a brief for the next photograph.
 
@@ -104,7 +104,7 @@ Different categories, same promise: show me what I will actually get.
 
 ## Beautiful and honest are not opposites
 
-A common fear is that trust pictures are dull pictures. Flat light, white backgrounds, a catalog that looks like a spec sheet.
+A common fear is that trust pictures are plain pictures. Flat light, white backgrounds, a catalog that looks like a spec sheet.
 
 It does not have to be that way. The best sets carry both. Look at how a well-built product page is usually sequenced: a hero image that makes you feel something, followed by images that make you sure. The hero earns the click. The supporting images earn the purchase.
 
@@ -112,7 +112,7 @@ When we built SHEIN's catalog at volume, every SKU got five images of its own, i
 
 :::stat 5 | images for every SHEIN SKU, the garment kept exact in each
 
-Beauty brings people in. Honesty lets them stay. A catalog that can only do one of these is leaving half its job undone.
+Beauty brings people in. Honesty lets them stay. A set that does both is the variation worth testing.
 
 ## How to build a trust set
 
@@ -131,7 +131,7 @@ If you are a founder or a brand lead, here is a practical way to think about any
 Five images, five questions answered. It is not a rule carved in stone, and a strong catalog will vary the order and the mix by category. But if a product page cannot answer all five, it has room to grow.
 
 :::loop How a loop builds trust
-A catalog loop treats trust as something it can measure, not just something it hopes for. For each product, the loop generates several versions of the trust set: different angles for fit, different light for fabric, a hand in one version and a body in another for scale. It ships them as tests, side by side. It reads the signals that matter (time on the zoom image, add-to-cart, and, later, the reasons people give when they send something back) and it remembers which pictures made people sure. The next batch starts from those winners. Over time, the brand learns its own grammar of trust: which angle settles fit doubts for its trousers, which light tells the truth about its knits, which prop makes its lamps feel the right size. And every new SKU inherits all of it on day one.
+A catalog loop treats trust as something it can measure, not just something it hopes for. For each product, the loop generates several variations of the trust set: different angles for fit, different light for fabric, a hand in one version and a body in another for scale. It tests them against the current set, the control, side by side. That is conversion rate optimisation (CRO) for trust. It reads the signals that matter (time on the zoom image, add-to-cart, and, later, the reasons people give when they send something back) and it remembers which pictures made people sure. The next batch starts from those winners. Over time, the brand learns its own grammar of trust: which angle settles fit doubts for its trousers, which light tells the truth about its knits, which prop makes its lamps feel the right size. And every new SKU inherits all of it on day one.
 :::
 
 ## Trust compounds
@@ -160,11 +160,11 @@ You will likely find that your bestsellers answer more of these questions than y
 
 ## What to test next
 
-- **The honest image.** Add one neutral, true-colour image to your top twenty products and watch zoom rate and "not as pictured" returns on those SKUs.
+- **The honest image.** Add one neutral, true-colour image to your top twenty products, test the new set against the current one, and watch zoom rate and "not as pictured" returns on those SKUs.
 - **The hand.** For any accessory, beauty or electronics product, test a version of the set with a hand in frame against one without.
 - **Movement.** For trousers, dresses and outerwear, test a walking or seated image against a second static front shot.
 - **Fabric light.** Shoot one knit and one woven with raking side light for texture, and compare against flat light.
-- **Context for scale.** For home and bags, test one image with a familiar object in frame against a clean packshot.
-- **Return reasons as briefs.** Sort last quarter's returns by reason, and rebuild the image set for the five SKUs with the most "not as pictured" notes.
+- **Context for scale.** For home and bags, test one image with a familiar object in frame against the current clean packshot, the control.
+- **Return reasons as briefs.** Sort last quarter's returns by reason, and make a variation of the image set for the five SKUs with the most "not as pictured" notes, tested against the current set.
 
 Want to see where your own catalog builds trust, and where it has room to grow? [Run the free audit](/audit).

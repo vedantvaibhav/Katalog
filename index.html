@@ -3,13 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>catalog@ktlg</title>
-    <meta name="description" content="catalog@ktlg takes your product and builds it into autonomous loops of cataloging: a refresh, a new drop, or several hundred image tests at once.">
-    <meta property="og:title" content="catalog@ktlg">
-    <meta property="og:description" content="We take your product and build it into autonomous loops of cataloging.">
-    <meta name="application-name" content="catalog@ktlg">
-    <meta name="apple-mobile-web-app-title" content="catalog@ktlg">
-    <meta name="theme-color" content="#1f0504">
+    <title>KTLG</title>
+    <!-- the loading screen is a splash: once a visit. After that the home comes straight in on the page transition -->
+    <script>try { if (sessionStorage.getItem('ktlg-splash')) document.documentElement.classList.add('no-splash'); } catch (e) {}</script>
+    <meta name="description" content="KTLG is conversion rate optimisation for catalog pictures. Your pictures are the control: we make variations, test them against it with real shoppers, and keep only what beats it.">
+    <meta property="og:title" content="KTLG">
+    <meta property="og:description" content="Your catalog is the control. We test variations until one beats it.">
+    <meta name="application-name" content="KTLG">
+    <meta name="apple-mobile-web-app-title" content="KTLG">
+    <meta name="theme-color" content="#0a0a0a">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 563.14 563.95'%3E%3Cpath fill='%23ff5b0f' d='M371.46,306.69c44.23,15.85,83.45,40,115.27,73.84,44.91,47.76,70.01,110.18,75.98,175.08.29,3.11.95,5.44-.71,8.35l-210.92-.03-3.07-28.19c-24.86-161.08-130.05-254.16-291.47-267.52l-41.28-1.79.22,30.91c54.6,6.83,107.85,20.15,154.02,50.68,68.99,45.62,99.33,118.5,100.94,199.92.78,5.52.87,10.5-.03,16.01L0,563.82V.03s211.05.02,211.05.02v268.19c17.83.98,33.5-7.8,43.86-21.92,22.95-31.32,25.91-83.51,27.42-122.56.81-20.83.25-40.73-.06-61.58l-.93-61.68,12.34-.5,269.46.06c-1.99,38.75-11.41,74.99-27.11,109.7-15.16,33.5-36.94,63.01-63.51,88.03l-22.31,18.04c-28.85,21.14-60.68,36.11-95,46.77-30.07,9.35-60.25,15.22-91.62,17.32l-22.42,1.5c3.29,1.1,6.52,1.19,10.28,1.58l39.2,4.1c27.84,2.91,53.93,9.94,80.81,19.57Z'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,103 +21,74 @@
 <body class="loading">
     <!-- the mark, drawn once: the logo on the home page and the one on the pages both use it -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 563.14 563.95"><path fill="currentColor" d="M371.46,306.69c44.23,15.85,83.45,40,115.27,73.84,44.91,47.76,70.01,110.18,75.98,175.08.29,3.11.95,5.44-.71,8.35l-210.92-.03-3.07-28.19c-24.86-161.08-130.05-254.16-291.47-267.52l-41.28-1.79.22,30.91c54.6,6.83,107.85,20.15,154.02,50.68,68.99,45.62,99.33,118.5,100.94,199.92.78,5.52.87,10.5-.03,16.01L0,563.82V.03s211.05.02,211.05.02v268.19c17.83.98,33.5-7.8,43.86-21.92,22.95-31.32,25.91-83.51,27.42-122.56.81-20.83.25-40.73-.06-61.58l-.93-61.68,12.34-.5,269.46.06c-1.99,38.75-11.41,74.99-27.11,109.7-15.16,33.5-36.94,63.01-63.51,88.03l-22.31,18.04c-28.85,21.14-60.68,36.11-95,46.77-30.07,9.35-60.25,15.22-91.62,17.32l-22.42,1.5c3.29,1.1,6.52,1.19,10.28,1.58l39.2,4.1c27.84,2.91,53.93,9.94,80.81,19.57Z"/></symbol></svg>
-    <canvas id="app" aria-label="catalog@ktlg studio: three outfits in 3D. Drag to look round, scroll or pinch to zoom"></canvas>
+    <!-- the wardrobe: one studio gradient, and the rail of garments in front of it (src/wardrobe.js) -->
+    <div id="backdrop" aria-hidden="true"></div>
+    <section id="rail" aria-roledescription="carousel" aria-label="The wardrobe. Scroll sideways, drag, or use the arrow keys to see the next garment"></section>
     <div id="grain"></div>
-    <div id="overlay" aria-hidden="true"></div>
-    <div id="outfits" aria-label="Outfits"></div>
 
-    <a id="logo" class="logo" href="./" data-go="home" aria-label="catalog@ktlg, home"><svg viewBox="0 0 563.14 563.95" aria-hidden="true"><use href="#mark"/></svg><span class="word" aria-hidden="true">catalog<i>@</i>ktlg</span></a>
+    <a id="logo" class="logo" href="./" data-go="home" aria-label="KTLG, home"><svg viewBox="0 0 563.14 563.95" aria-hidden="true"><use href="#mark"/></svg><span class="name-mark" aria-hidden="true">KTLG</span></a>
 
     <nav id="nav" aria-label="Main">
-        <a class="brand" href="#/work" data-go="work"><span class="num">01</span>Work</a>
-        <a class="brand" href="/loop"><span class="num">02</span>The loop</a>
-        <a class="brand" href="/audit"><span class="num">03</span>Audit</a>
-        <a class="brand" href="/journal"><span class="num">04</span>Journal</a>
-        <a class="brand" href="#/contact" data-go="contact"><span class="num">05</span>Get in touch</a>
+        <a href="#/work" data-go="work" data-scramble><span class="lbl">Work</span></a>
+        <a href="/what-we-do" data-scramble><span class="lbl">What we do</span></a>
+        <a href="/loop" data-scramble><span class="lbl">The CRO loop</span></a>
+        <a href="/audit" data-scramble><span class="lbl">Audit</span></a>
+        <a href="/journal" data-scramble><span class="lbl">Journal</span></a>
+        <a href="#/contact" data-go="contact" data-scramble><span class="lbl">Get in touch</span></a>
     </nav>
-    <button id="menu" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span class="brand">Menu</span><i></i></button>
+    <button id="menu" type="button" aria-controls="nav" aria-expanded="false"><span>Menu</span></button>
 
     <!-- the front door: what the studio does, over the stage and never over the figure -->
+    <!-- the front door: one big line behind the garments, and the way in at the foot -->
     <div id="hero">
-        <p class="hero-line brand" data-split>We take your product and build it into <em>autonomous loops</em> of cataloging<i>.</i></p>
+        <p class="hero-line" data-split>Your catalog is the control.<br> We test variations<br> until one beats it<i>.</i></p>
         <div class="hero-cta">
-            <a class="cta-a" href="/loop" data-scramble>See the loop</a>
-            <a class="cta-b" href="/audit" data-scramble>Audit your catalog</a>
+            <a class="cta-a" href="/audit"><span class="cta-label">Audit your catalog</span><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         </div>
     </div>
 
     <main id="page">
                 <div class="scroller">
+                <div class="sheet">
+                    <!-- the pages: white, after zypsy.com (the owner's reference, 1 Dec 2026). A short
+                         paragraph on the left, the big line on the right, cards and cells below -->
                     <header class="top">
-                        <a class="logo" href="./" data-go="home" aria-label="catalog@ktlg, home"><svg viewBox="0 0 563.14 563.95" aria-hidden="true"><use href="#mark"/></svg><span class="word" aria-hidden="true">catalog<i>@</i>ktlg</span></a>
+                        <a class="logo" href="./" data-go="home" aria-label="KTLG, home"><svg viewBox="0 0 563.14 563.95" aria-hidden="true"><use href="#mark"/></svg><span class="name-mark">KTLG</span></a>
                         <nav aria-label="Pages">
-                            <a class="brand" href="#/work" data-go="work">Work</a>
-                            <a class="brand" href="/loop">The loop</a>
-                            <a class="brand" href="/audit">Audit</a>
-                            <a class="brand" href="/journal">Journal</a>
-                            <a class="brand" href="#/contact" data-go="contact">Get in touch</a>
+                            <a href="#/work" data-go="work">Work</a>
+                            <a href="/what-we-do">What we do</a>
+                            <a href="/loop">The CRO loop</a>
+                            <a href="/audit">Audit</a>
+                            <a href="/journal">Journal</a>
+                            <a href="#/contact" data-go="contact">Get in touch</a>
                         </nav>
-                        <button class="top-menu brand" type="button" aria-label="Menu" aria-controls="nav">Menu</button>
+                        <button class="top-menu" type="button" aria-label="Menu" aria-controls="nav">Menu</button>
+                        <a class="top-back" href="#/work" data-go="work"><span aria-hidden="true">&larr;</span> <span class="top-back-label">All work</span></a>
                     </header>
+
                     <section data-page="work" hidden>
-                        <div class="head rise">
-                            <h1>Work<i>.</i></h1>
-                            <a class="more" href="#/services" data-go="services">What we do <span>&rarr;</span></a>
+                        <div class="intro rise">
+                            <h1>Work that keeps<br> making itself.</h1>
                         </div>
                         <div class="rows"></div>
                     </section>
 
                     <section data-page="case" hidden></section>
 
-                    <section data-page="services" hidden>
-                        <div class="head rise">
-                            <div>
-                                <h1>What we do<i>.</i></h1>
-                                <p class="lede" data-pitch></p>
-                            </div>
-                        </div>
-                        <ol class="grid moves rise" style="--i:1" aria-label="The loop, in four moves"></ol>
-
-                        <div class="block">
-                            <h2 class="rise">What comes out</h2>
-                            <div class="grid outcomes rise" style="--i:1"></div>
-                        </div>
-
-                        <div class="block rise">
-                            <div class="grid stats">
-                                <div class="stat"><span>SKUs a month</span><b><span data-count="5000">5,000</span>+</b></div>
-                                <div class="stat"><span>Images for every SKU</span><b data-count="5">5</b></div>
-                                <div class="stat"><span>Faster to go live</span><b><span data-count="50">50</span>%</b></div>
-                                <div class="stat"><span>Studio shoot days</span><b data-count="0">0</b></div>
-                            </div>
-                            <p class="source">From our catalog work with SHEIN. <a class="more" href="#/work/shein" data-go="work/shein">Read the case study <span>&rarr;</span></a></p>
-                        </div>
-
-                        <div class="block">
-                            <h2 class="rise">The engines</h2>
-                            <div class="grid engines rise" style="--i:1"></div>
-                            <p class="source rise" style="--i:2">Work runs in batches. You edit and collaborate as it runs, and watch it all on one dashboard.</p>
-                        </div>
-
-                        <div class="block">
-                            <h2 class="rise">Brands we've worked with</h2>
-                            <div class="grid logos rise" style="--i:1"></div>
-                        </div>
-                    </section>
 
                     <section data-page="contact" hidden>
-                        <div class="ask-wrap">
+                        <div class="ask">
                             <div class="ask-left">
-                                <div class="rise">
-                                    <h1>Get in touch<i>.</i></h1>
-                                    <p class="lede">One call. We learn your brand, your catalogue and what has sold before, and come back with the first piece of work we would make for you.</p>
+                                <h1 class="rise">Get in touch.</h1>
+                                <div class="ask-brands rise" style="--i:2">
+                                    <p class="quiet">Brands we've worked with</p>
+                                    <ul class="brand-list"></ul>
                                 </div>
-                                <div class="marquee rise" style="--i:2" aria-label="Brands we've worked with"><div class="marquee-track"></div></div>
                             </div>
-                            <form class="grid fields rise" style="--i:1" novalidate>
-                                <label class="field"><span>Full name</span><input name="fullName" autocomplete="name" placeholder="Jane Doe" required></label>
-                                <label class="field"><span>Business email</span><input name="workEmail" type="email" autocomplete="email" placeholder="you@yourbrand.com" required></label>
-                                <label class="field"><span>Company name</span><input name="companyName" autocomplete="organization" placeholder="Your company" required></label>
+                            <form class="fields rise" style="--i:1" novalidate>
+                                <label class="field"><span>Full name</span><input name="fullName" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Jane Doe" required></label>
+                                <label class="field"><span>Business email</span><input name="workEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="you@yourbrand.com" required></label>
+                                <label class="field"><span>Company name</span><input name="companyName" autocomplete="organization" autocapitalize="words" enterkeyhint="next" placeholder="Your company" required></label>
                                 <div class="field"><span id="phone-label">Phone number <em>(optional)</em></span>
                                     <div class="phone">
                                         <div class="picker">
@@ -123,20 +96,55 @@
                                         <ul role="listbox" aria-label="Country code" hidden></ul>
                                         <input type="hidden" name="phoneNumberCountry" value="IN">
                                     </div>
-                                        <input name="phoneNumber" type="tel" autocomplete="tel-national" placeholder="Phone number" aria-labelledby="phone-label">
+                                        <input name="phoneNumber" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="send" placeholder="Phone number" aria-labelledby="phone-label">
                                     </div>
                                 </div>
-                                <button class="send" type="submit">Book a demo <svg width="22" height="18" viewBox="0 0 16 14" aria-hidden="true"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                                <div class="thanks brand">Thanks<i>.</i> We'll be in touch soon.</div>
+                                <button class="send" type="submit">Book a demo <span class="chip" aria-hidden="true"><svg viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+                                <div class="thanks">Thanks. We'll be in touch soon.</div>
                             </form>
                         </div>
                     </section>
+
+                    <!-- the foot of every page: the band to get in touch, on a field of dots that twinkle -->
+                    <section class="band" aria-label="Get in touch">
+                        <canvas class="band-dots" aria-hidden="true"></canvas>
+                        <div class="band-copy">
+                            <p class="band-label">Get in touch</p>
+                            <h2 class="band-line">Start your loop.</h2>
+                            <p class="band-sub">Send one product. We'll make its first variations and test them against your control.</p>
+                            <a class="cta-pill" href="#/contact" data-go="contact"><span>Book a call</span><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                        </div>
+                    </section>
+                </div>
+                    <!-- the footer: dark, under the sheet (the sheet lifts off it). The words left, the nav right, KTLG along the foot and "A ShopOS studio" with its logo bottom right -->
+                    <footer class="foot">
+                        <div class="foot-card">
+                            <div class="foot-top">
+                                <nav aria-label="Footer">
+                                    <a href="#/work" data-go="work">Work</a>
+                                    <a href="/what-we-do">What we do</a>
+                                    <a href="/loop">The CRO loop</a>
+                                    <a href="/audit">Audit</a>
+                                    <a href="/journal">Journal</a>
+                                    <a href="#/contact" data-go="contact">Get in touch</a>
+                                </nav>
+                                <div class="foot-about">
+                                    <svg viewBox="0 0 563.14 563.95" aria-hidden="true"><use href="#mark"/></svg>
+                                    <p>Conversion rate optimisation for catalog pictures.</p>
+                                    <p class="foot-small">&copy; 2026 KTLG</p>
+                                </div>
+                            </div>
+                            <div class="foot-base">
+                                <p class="foot-name" aria-hidden="true">KTLG</p>
+                                <a class="foot-studio" href="https://shopos.ai" target="_blank" rel="noopener"><span>A ShopOS studio</span><img src="/brand/shopos-wordmark.svg" alt="ShopOS" width="1116" height="261" loading="lazy" draggable="false"></a>
+                            </div>
+                        </div>
+                    </footer>
                 </div>
     </main>
 
     <div id="loader">
-        <div class="term" aria-hidden="true"><div class="prompt"><span class="typed"></span><b class="caret"></b></div><div class="flick"></div></div>
-        <div class="count" aria-live="polite"><i>0</i><i>0</i><i>0</i></div>
+        <p class="word" aria-label="KTLG, loading"><i>K</i><i>T</i><i>L</i><i>G</i></p>
         <div class="note"></div>
     </div>
 

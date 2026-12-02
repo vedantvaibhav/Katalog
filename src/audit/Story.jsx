@@ -62,7 +62,7 @@ export function Story({ r, onClose, onSave, onCopy, saveState, copyState }) {
 
     const card = cards[i];
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Your catalog, as a story">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/90 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Your catalog, as a story">
             <div
                 ref={box} tabIndex={-1}
                 onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => { held.current = false; down.current = null; }}
@@ -146,7 +146,7 @@ function makeCards(r, { onSave, onCopy, saveState, copyState, onClose }) {
                             <motion.div key={c.hex} className="flex flex-1 flex-col items-center gap-2"
                                 initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 + j * 0.12, duration: 0.9, ease: [0.19, 1, 0.22, 1] }}>
                                 <div className="w-full rounded-t-full border border-night/10" style={{ background: c.hex, height: `${120 + Math.round(c.share * 420)}px`, maxHeight: '38svh' }} />
-                                <span className="text-[11px] uppercase tabular-nums text-ink-2">{c.hex}</span>
+                                <span className="text-[12px] uppercase tabular-nums text-ink-2">{c.hex}</span>
                             </motion.div>
                         ))}
                     </div>
@@ -179,15 +179,15 @@ function makeCards(r, { onSave, onCopy, saveState, copyState, onClose }) {
             label: 'Consistency', dark: false, bg: 'bg-orange text-night',
             body: (
                 <Pad>
-                    <HalfMoon color="#0b0403" className="pointer-events-none absolute -bottom-px left-1/2 w-[120%] -translate-x-1/2 opacity-[.12]" />
+                    <HalfMoon color="#1f0504" className="pointer-events-none absolute -bottom-px left-1/2 w-[120%] -translate-x-1/2 opacity-[.12]" />
                     <Kicker>Consistency</Kicker>
                     <motion.p {...rise(0.15)} className="brand mt-2 text-[clamp(52px,15vw,84px)]">{LEVEL_WORD[r.consLead.level]}<span className="text-cream">.</span></motion.p>
                     <div className="mt-6 flex flex-col gap-4">
                         {r.cons.map((c, j) => (
                             <motion.div key={c.key} {...rise(0.3 + j * 0.15)} className="flex items-center gap-4">
                                 <svg viewBox="0 0 44 44" className="h-16 w-16 shrink-0 -rotate-90" aria-hidden="true">
-                                    <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(11,4,3,.18)" strokeWidth="5" />
-                                    <motion.circle cx="22" cy="22" r="18" fill="none" stroke="#0b0403" strokeWidth="5" strokeLinecap="round"
+                                    <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(31,5,4,.18)" strokeWidth="5" />
+                                    <motion.circle cx="22" cy="22" r="18" fill="none" stroke="#1f0504" strokeWidth="5" strokeLinecap="round"
                                         initial={{ pathLength: 0 }} animate={{ pathLength: 0.3 + c.v * 0.7 }} transition={{ delay: 0.5 + j * 0.15, duration: 1.2, ease: [0.19, 1, 0.22, 1] }} />
                                 </svg>
                                 <div>
@@ -245,9 +245,9 @@ function makeCards(r, { onSave, onCopy, saveState, copyState, onClose }) {
                     <Kicker>The loop we'd build for you</Kicker>
                     <div className="mt-6 flex flex-col gap-5">
                         {[
-                            [r.loop.refresh, 'SKUs refreshed', 'Your heroes, redone in your best look.'],
+                            [r.loop.refresh, 'Hero SKUs in the loop', 'Variations of your heroes in your best look, tested against them.'],
                             [null, `A new drop ${r.loop.cadenceWord}`, 'Each one shot in its own world, on time.'],
-                            [r.loop.tests, 'Image tests a month', 'Several hundred at once, to find exactly what converts.']
+                            [r.loop.tests, 'Variations tested a month', 'Each one against your control. Only a winner ships.']
                         ].map(([n, k, l], j) => (
                             <motion.div key={k} {...rise(0.2 + j * 0.15)}>
                                 {n != null ? <p className="brand text-[88px] leading-[.85] text-orange-ink"><NumberTicker value={n} duration={1.6} /></p> : <Burst className="mb-1 h-16 w-16" />}
@@ -268,13 +268,13 @@ function makeCards(r, { onSave, onCopy, saveState, copyState, onClose }) {
                     <Sparkles count={22} />
                     <Kicker className="relative text-cream">That's your catalog</Kicker>
                     <motion.p {...rise(0.25)} className="brand relative mt-2 text-[clamp(64px,19vw,110px)] text-cream">Let's build<br />the loop<span className="dot">.</span></motion.p>
-                    <motion.p {...rise(0.4)} className="relative mt-3 text-[16px] text-cream-2">We take your product, turn it into a goal, and run it as an autonomous cataloging loop.</motion.p>
+                    <motion.p {...rise(0.4)} className="relative mt-3 text-[16px] text-cream-2">Your pictures become the control. We test variations against it and keep only what beats it.</motion.p>
                     <motion.div {...rise(0.55)} className="relative mt-auto grid gap-2">
-                        <a href="/#/contact" className="btn min-h-[56px]">Get in touch</a>
-                        <a href="/loop" className="btn-ghost min-h-[52px] bg-night/70">See how the loop works</a>
+                        <a href="/#/contact" className="story-btn min-h-[56px]">Get in touch</a>
+                        <a href="/loop" className="story-ghost min-h-[52px]">See how the CRO loop works</a>
                         <div className="grid grid-cols-2 gap-2">
-                            <button type="button" onClick={onSave} className="btn-ghost min-h-[52px] bg-night/70 px-2 text-[20px]">{saveState || 'Save my audit'}</button>
-                            <button type="button" onClick={onCopy} className="btn-ghost min-h-[52px] bg-night/70 px-2 text-[20px]">{copyState || 'Copy summary'}</button>
+                            <button type="button" onClick={onSave} className="story-ghost min-h-[52px] !px-2 !text-[20px]">{saveState || 'Save my audit'}</button>
+                            <button type="button" onClick={onCopy} className="story-ghost min-h-[52px] !px-2 !text-[20px]">{copyState || 'Copy summary'}</button>
                         </div>
                         <button type="button" onClick={onClose} className="mt-1 text-[13px] text-cream-3 underline-offset-4 hover:text-cream hover:underline">See it all on one page</button>
                     </motion.div>

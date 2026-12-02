@@ -32,7 +32,7 @@ export function openPolaroids() {
     const layer = el('div', 'egg-pol', { 'aria-label': 'Polaroids of the work', role: 'region' });
     const trailBox = el('div', '', { 'aria-hidden': 'true' });
     layer.appendChild(trailBox);
-    const name = (f) => CASES.find((c) => c.image === `work/${f}.jpg`)?.name || 'catalog@ktlg';
+    const name = (f) => CASES.find((c) => c.image === `work/${f}.jpg`)?.name || 'KTLG';
     const src = (f) => `/work/${f}.jpg`;
 
     // the stack

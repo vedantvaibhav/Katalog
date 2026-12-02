@@ -1,6 +1,9 @@
-// /design-system: catalog@ktlg, the design system. A living reference built from the same tokens
-// and the same UI kit (src/shared/ui) the night pages use. Replaces the static page that
-// gen/build-ds.py used to write.
+// /design-system: KTLG, the design system. What it SAYS is current (2 Dec 2026): the rules, the
+// voice, the tokens, the type scale, the motion and the pieces on the pages today all come from
+// ./data.js, which mirrors CLAUDE.md's "KTLG design rules". What it LOOKS like is not: it still
+// wears the older night look and Bebas lettering inside `.ds-night`, and its "night kit"
+// (src/shared/ui) is used by no other page now. A re-skin to white is still to do; the white
+// panel in Components (`.ds-day`) shows today's pieces as they really are.
 import { useState } from 'react';
 import { Shell } from '../shared/Shell.jsx';
 import { Mark } from '../shared/Mark.jsx';
@@ -11,7 +14,7 @@ import {
     EmberBackground, GridBeams, MagneticButton, OrbitRing, Terminal, StoryProgress,
     Burst, Ring, HalfMoon, Wave, Flower
 } from '../shared/ui/index.js';
-import { RULES, VOICE, DAY, NIGHT, EMBER, SCALE, CURVES } from './data.js';
+import { RULES, NEVER, VOICE, PAGE, NIGHT, EMBER, SCALE, CURVES, MOTION, PIECES } from './data.js';
 import { Section, SideIndex, ChipIndex, useActiveSection, Swatch, CodeLine, CurveCard, TypeTester, CopyRules } from './parts.jsx';
 
 const IMPORT = (names) => `import { ${names} } from '../shared/ui/index.js';`;
@@ -22,26 +25,24 @@ const TERMINAL = [
     { cmd: 'ktlg test --all', out: 'Several hundred image tests at once. The Warehouse remembers the winner.' }
 ];
 
-function At() { return <span className="text-orange">@</span>; }
-
 function Hero() {
     return (
-        <EmberBackground className="-mt-16 flex min-h-[92svh] items-end">
+        <EmberBackground className="flex min-h-[92svh] items-end">
             <div className="wrap w-full pb-12 pt-32 md:pb-16">
-                <p className="font-serif text-[clamp(22px,3vw,34px)] italic leading-tight text-cream-2">catalog<At />ktlg, the design system</p>
+                <p className="font-serif text-[clamp(22px,3vw,34px)] italic leading-tight text-cream-2">{NAME}, the design system</p>
                 <h1 className="brand mt-3 text-[clamp(88px,min(25vw,32svh),360px)] leading-[.8] text-cream">
                     <ScrambleText text="Design" className="block" duration={1100} />
                     <span className="block"><ScrambleText text="system" duration={1300} /><span className="dot">.</span></span>
                 </h1>
                 <div className="mt-10 grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,460px)] md:items-end">
                     <div>
-                        <p className="max-w-[46ch] text-[17px] leading-relaxed text-cream-2">The colours, lettering, motion, shapes and pieces every catalog<At />ktlg page is made of. The pages read the same tokens and the same kit, so what you see here is what ships.</p>
+                        <p className="max-w-[46ch] text-[17px] leading-relaxed text-cream-2">The rules, colours, type, motion and pieces every {NAME} page is made of, as settled on 2 Dec 2026. The pages are white and set in Geist. This page still wears the older night look and is next to be redrawn: read it for what it says, not how it is dressed.</p>
                         <div className="mt-6 flex flex-wrap gap-3">
-                            <MagneticButton href="#components">See the kit</MagneticButton>
+                            <MagneticButton href="#overview">Read the rules</MagneticButton>
                             <CopyRules className="btn-ghost" />
                         </div>
                     </div>
-                    <Terminal lines={[{ cmd: 'open design-system', out: 'Tokens, type, motion, shapes, components, mark.' }]} />
+                    <Terminal lines={[{ cmd: 'open design-system', out: 'Rules, voice, tokens, type, motion, components, mark.' }]} />
                 </div>
             </div>
         </EmberBackground>
@@ -50,32 +51,42 @@ function Hero() {
 
 function Overview() {
     return (
-        <Section id="overview" n="01" title="Overview" lede="Two moods, one brand. Day is the home in its studio gradient; night is every other page, the studio after dark. The bones stay the same in both.">
+        <Section id="overview" n="01" title="Overview" lede="Every page but the home is white, set in Geist, and ends on the band and the dark footer. The home is the studio: one gradient, the garments, cream type. Thirteen rules, read off the pages the owner has shaped.">
             <ol className="hairgrid sm:grid-cols-2 xl:grid-cols-3">
                 {RULES.map(([k, v], i) => (
                     <li key={k} className="relative min-w-0 p-[var(--pad)]">
                         <p className="mono-prompt text-[12px] text-orange">{String(i + 1).padStart(2, '0')}</p>
                         <p className="brand mt-2 text-[30px] text-cream">{k}</p>
-                        <p className="mt-1 text-[14px] leading-relaxed text-cream-2">{v}</p>
+                        <p className="mt-1 text-[15px] leading-relaxed text-cream-2">{v}</p>
                     </li>
                 ))}
-                <li className="flex min-w-0 flex-col justify-end gap-3 p-[var(--pad)]">
-                    <p className="text-[14px] text-cream-2">Hand the rules to a person or an agent.</p>
-                    <CopyRules className="btn w-full px-3 text-[19px]" />
-                </li>
             </ol>
+            <div className="mt-8 hairgrid md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+                <div className="min-w-0 p-[var(--pad)]">
+                    <p className="brand text-[30px] text-cream">Never</p>
+                    <ul className="mt-2 grid gap-x-8 gap-y-1 text-[15px] leading-relaxed text-cream-2 sm:grid-cols-2">
+                        {NEVER.map((n) => <li key={n} className="flex gap-2"><span aria-hidden="true" className="text-orange">×</span><span>{n}</span></li>)}
+                    </ul>
+                </div>
+                <div className="flex min-w-0 flex-col justify-end gap-3 p-[var(--pad)]">
+                    <p className="text-[15px] text-cream-2">Hand the rules to a person or an agent.</p>
+                    <CopyRules className="btn w-full px-3" />
+                </div>
+            </div>
             <div className="mt-8 hairgrid sm:grid-cols-2">
                 {[
-                    ['src/shared/ui/', 'The kit: every component on this page, one file each'],
-                    ['tailwind.config.js', 'Night tokens: colours, faces, curves, the studio gradient'],
-                    ['src/shared/tokens.css', 'The night pages’ base, .brand, .hairgrid, .btn, the grain'],
-                    ['src/site.css', 'Day tokens and the home’s every style'],
-                    ['src/shared/copy.js', 'The name, the positioning and the four moves'],
+                    ['CLAUDE.md', 'The same rules for whoever works on the site next: “KTLG design rules”'],
+                    ['src/shared/tokens.css', 'The React pages: tokens, type, the intro, tags, buttons, the top bar, the band, the footer'],
+                    ['src/site.css', 'The home and its pages (Work, a case study, Get in touch): the same values'],
+                    ['src/shared/Shell.jsx', 'The frame of every React page: top bar (with its back option), band, footer'],
+                    ['src/shared/rgb-hover.js · dot-field.js · foot-snap.js', 'The card hover, the band’s dots, the footer’s snap'],
+                    ['src/shared/copy.js', 'The name, the nav and the positioning'],
+                    ['tailwind.config.js', 'The same colours and curves as utilities'],
                     ['public/brand/katalog-mark.svg', 'The K']
                 ].map(([f, l]) => (
                     <div key={f} className="min-w-0 p-[var(--pad)]">
                         <p className="mono-prompt break-words text-[13px] text-cream">{f}</p>
-                        <p className="mt-1 text-[14px] text-cream-3">{l}</p>
+                        <p className="mt-1 text-[15px] text-cream-3">{l}</p>
                     </div>
                 ))}
             </div>
@@ -85,30 +96,21 @@ function Overview() {
 
 function Voice() {
     return (
-        <Section id="voice" n="02" title="Name and voice" lede="Lower case, one word, the @ in orange. Set in Geist beside the mark in the top bar, in Bebas when it is the headline.">
+        <Section id="voice" n="02" title="Name and voice" lede="KTLG: Katalog without its vowels, always in capitals. Set in Geist 500 beside the mark in the top bar; large, light and faint along the foot of the footer.">
             <div className="hairgrid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <div className="flex min-w-0 flex-col justify-between gap-6 p-[var(--pad)]">
-                    <p className="break-words font-sans text-[clamp(36px,5vw,64px)] font-medium leading-none tracking-tight text-cream">catalog<At />ktlg</p>
-                    <p className="text-[14px] text-cream-3">In running text: catalog@ktlg, all lower case, never split across two lines.</p>
+                    <p className="break-words font-sans text-[clamp(36px,5vw,64px)] font-medium leading-none tracking-tight text-cream">{NAME}</p>
+                    <p className="text-[15px] text-cream-3">In running text: KTLG, in capitals.</p>
                 </div>
                 <div className="flex min-w-0 flex-col justify-between gap-6 p-[var(--pad)]">
-                    <p className="brand text-[clamp(52px,6.5vw,104px)] text-cream">catalog<At />ktlg</p>
-                    <p className="text-[14px] text-cream-3">As a headline, in Bebas capitals, as in the footer.</p>
+                    <p className="font-sans text-[clamp(52px,6.5vw,104px)] font-light leading-none tracking-[-0.05em] text-cream/30">{NAME}</p>
+                    <p className="text-[15px] text-cream-3">In the footer: Geist 300, faint and sharp. Never blurred, never in Bebas.</p>
                 </div>
             </div>
             <div className="mt-8 border border-line-dark p-[var(--pad)] md:p-10">
                 <p className="mb-4 text-[13px] text-cream-3">The positioning, from src/shared/copy.js</p>
                 <SplitReveal text={PITCH} className="max-w-[34ch] text-[clamp(22px,3.2vw,40px)] leading-[1.2] text-cream" stagger={0.025} />
             </div>
-            <ol className="mt-8 hairgrid sm:grid-cols-2 xl:grid-cols-4">
-                {LOOP.map((l) => (
-                    <li key={l.key} className="min-w-0 p-[var(--pad)]">
-                        <p className="mono-prompt text-[12px] text-orange">{l.n}</p>
-                        <p className="brand mt-2 text-[30px] text-cream">{l.title}</p>
-                        <p className="mt-1 text-[14px] text-cream-2">{l.line}</p>
-                    </li>
-                ))}
-            </ol>
             <div className="mt-8 hairgrid">
                 {VOICE.map((v) => (
                     <div key={v[1]} className="grid min-w-0 gap-3 p-[var(--pad)] sm:grid-cols-2">
@@ -117,23 +119,19 @@ function Voice() {
                     </div>
                 ))}
             </div>
-            <p className="mt-6 max-w-[60ch] text-[15px] text-cream-2">Frame everything forward: what a brand can test next, where it has room to grow. Say each idea in our own words, with the number from the case study it belongs to. <span className="font-serif text-[18px] italic text-cream">Say it once, plainly.</span></p>
+            <p className="mt-6 max-w-[60ch] text-[15px] text-cream-2">Frame everything forward: what a brand can test next, where it has room to grow. Say each idea in our own words, with the number from the case study it belongs to. One idea a screen. Say it once, plainly.</p>
         </Section>
     );
 }
 
 function Colour() {
     return (
-        <Section id="colour" n="03" title="Colour" lede="Orange, the studio gradient, and the two grounds it lights: white by day, night after dark. Click a swatch to copy its value.">
-            <h3 className="brand mb-4 text-[34px] text-cream">Night <span className="font-sans text-[14px] normal-case tracking-normal text-cream-3">tailwind.config.js</span></h3>
-            <div className="hairgrid grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
-                {NIGHT.map(([n, t, v, u]) => <Swatch key={t} name={n} token={t} value={v} use={u} />)}
+        <Section id="colour" n="03" title="Colour" lede="White, ink and three greys do nearly all the work. Orange is the one accent. The studio gradient belongs to the home. Click a swatch to copy its value.">
+            <h3 className="brand mb-4 text-[34px] text-cream">The pages <span className="font-sans text-[15px] normal-case tracking-normal text-cream-3">src/shared/tokens.css · src/site.css</span></h3>
+            <div className="grid grid-cols-2 gap-px border border-[#e8e8e8] bg-[#e8e8e8] md:grid-cols-3 xl:grid-cols-5">
+                {PAGE.map(([n, t, v, u]) => <Swatch key={t} name={n} token={t} value={v} use={u} day />)}
             </div>
-            <h3 className="brand mb-4 mt-10 text-[34px] text-cream">Day <span className="font-sans text-[14px] normal-case tracking-normal text-cream-3">src/site.css</span></h3>
-            <div className="grid grid-cols-2 gap-px border border-[#e4e2dc] bg-[#e4e2dc] md:grid-cols-3 xl:grid-cols-5">
-                {DAY.map(([n, t, v, u]) => <Swatch key={t} name={n} token={t} value={v} use={u} day />)}
-            </div>
-            <h3 className="brand mb-4 mt-10 text-[34px] text-cream">The studio <span className="font-sans text-[14px] normal-case tracking-normal text-cream-3">--studio · bg-studio · ember-1…4</span></h3>
+            <h3 className="brand mb-4 mt-10 text-[34px] text-cream">The home’s studio <span className="font-sans text-[15px] normal-case tracking-normal text-cream-3">--studio · bg-studio · ember-1…4</span></h3>
             <div className="border border-line-dark">
                 <div className="h-48 bg-studio md:h-64" />
                 <div className="grid grid-cols-4 gap-px bg-line-dark">
@@ -146,23 +144,26 @@ function Colour() {
                     ))}
                 </div>
             </div>
-            <p className="mt-4 max-w-[60ch] text-[14px] text-cream-3">Dark at the top, orange at the foot, never yellow. The same four stops are in src/stage.js, where the 3D studio draws them. At night the gradient is the glow from below.</p>
+            <p className="mt-4 max-w-[60ch] text-[15px] text-cream-3">Dark at the top, orange at the foot, never yellow, and the same behind every garment. Type on it is cream #f6efe6; the button on it is near black, never orange.</p>
+            <h3 className="brand mb-4 mt-10 text-[34px] text-cream">Night <span className="font-sans text-[15px] normal-case tracking-normal text-cream-3">the audit’s story cards and this page only</span></h3>
+            <div className="hairgrid grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+                {NIGHT.map(([n, t, v, u]) => <Swatch key={t} name={n} token={t} value={v} use={u} />)}
+            </div>
         </Section>
     );
 }
 
 function Type() {
     return (
-        <Section id="type" n="04" title="Typography" lede="A tall, narrow display face for what you read first, a quiet sans for everything after, and a serif italic for the moment of mystery.">
+        <Section id="type" n="04" title="Typography" lede="Geist, and only Geist, on every page: light (300) for headlines, regular for everything you read, medium for buttons and tags. Sentence case. A headline is two lines at most at every width.">
             <div className="hairgrid md:grid-cols-3">
-                <div className="min-w-0 p-[var(--pad)]"><p className="brand text-[120px] leading-[.85] text-cream">Aa</p><p className="brand mt-4 text-[28px] text-cream">Bebas Neue</p><p className="text-[14px] text-cream-3">400, always capitals. Headings, nav, names, buttons.</p></div>
-                <div className="min-w-0 p-[var(--pad)]"><p className="text-[120px] font-medium leading-[.85] tracking-tight text-cream">Aa</p><p className="brand mt-4 text-[28px] text-cream">Geist</p><p className="text-[14px] text-cream-3">300 to 700. Copy, labels, fields, the prompt.</p></div>
-                <div className="min-w-0 p-[var(--pad)]"><p className="font-serif text-[120px] italic leading-[.85] text-orange-glow">Aa</p><p className="brand mt-4 text-[28px] text-cream">Instrument Serif</p><p className="text-[14px] text-cream-3">Italic. A word or a phrase, never a paragraph.</p></div>
+                <div className="min-w-0 p-[var(--pad)] md:col-span-2"><p className="font-sans text-[120px] font-light leading-[.85] tracking-[-0.04em] text-cream">Aa</p><p className="mt-4 font-sans text-[24px] text-cream">Geist</p><p className="text-[15px] text-cream-3">300 headlines · 400 copy, names, nav · 500 buttons, tags, the logo’s KTLG. The only face on the pages and on the home.</p></div>
+                <div className="min-w-0 p-[var(--pad)]"><p className="brand text-[120px] leading-[.85] text-cream-3">Aa</p><p className="mt-4 font-sans text-[24px] text-cream">Bebas Neue</p><p className="text-[15px] text-cream-3">Not on the pages. Only the audit’s story cards (they are saved as pictures) and this page’s old headings. The loader flickers its K through other faces for a moment; nothing else does.</p></div>
             </div>
             <div className="mt-8 hairgrid">
-                {SCALE.map(([role, face, size, cls, f, px]) => (
-                    <div key={role} className="grid min-w-0 items-baseline gap-2 p-[var(--pad)] md:grid-cols-[minmax(0,1fr)_220px]">
-                        <p className={`min-w-0 truncate text-cream ${f === 'display' ? 'brand' : f === 'serif' ? 'font-serif italic' : ''}`} style={{ fontSize: px }}>{role}{f === 'display' && px > 36 ? <span className="dot">.</span> : null}</p>
+                {SCALE.map(([role, face, size, cls, px, weight]) => (
+                    <div key={role} className="grid min-w-0 items-baseline gap-2 p-[var(--pad)] md:grid-cols-[minmax(0,1fr)_300px]">
+                        <p className="min-w-0 truncate font-sans text-cream" style={{ fontSize: px, fontWeight: weight, letterSpacing: px > 30 ? '-0.035em' : undefined, lineHeight: 1.1 }}>{role}</p>
                         <p className="text-[13px] text-cream-3"><span className="text-cream-2">{face}</span> · {size} · <span className="mono-prompt">{cls}</span></p>
                     </div>
                 ))}
@@ -174,27 +175,19 @@ function Type() {
 }
 
 function Motion() {
-    const [k, setK] = useState(0);
     return (
-        <Section id="motion" n="05" title="Motion" lede="Slow and luminous. Things rise out of the dark, fade, and glow; nothing bounces. Every move has a still version for reduced motion.">
+        <Section id="motion" n="05" title="Motion" lede="Quick and quiet. Things rise a little and fade in; pinned scenes glide to where the scroll points; nothing bounces. Every move has a still for reduced motion.">
             <div className="hairgrid sm:grid-cols-2 lg:grid-cols-3">
                 {CURVES.map(([n, c, d, u]) => <CurveCard key={n} name={n} curve={c} dur={d} use={u} />)}
             </div>
-            <div className="mt-8 hairgrid md:grid-cols-2">
-                <div className="flex min-w-0 flex-col gap-4 p-[var(--pad)]">
-                    <p className="brand text-[30px] text-cream">The reveal</p>
-                    <SplitReveal key={k} text="Every word rises out of a hairline." className="brand text-[clamp(40px,6vw,72px)] text-cream" />
-                    <p className="text-[14px] text-cream-3">Words rise on --rise, 60ms apart, from a little blur. Headings and ledes, once, as they are scrolled to.</p>
-                    <button type="button" className="btn-ghost self-start py-2 text-[20px]" onClick={() => setK((x) => x + 1)}>Play again</button>
-                </div>
-                <div className="relative flex min-h-[260px] min-w-0 flex-col justify-between gap-4 p-[var(--pad)]">
-                    <BorderBeam duration={5} />
-                    <p className="brand text-[30px] text-cream">The beam</p>
-                    <p className="font-serif text-[clamp(28px,4vw,44px)] italic leading-tight text-cream">A light travelling the hairline, to say <span className="text-orange-glow">this one is live.</span></p>
-                    <p className="text-[14px] text-cream-3">One beam per view, on the thing that is working right now: a running loop, a batch in QC.</p>
-                </div>
-            </div>
-            <p className="mt-6 max-w-[60ch] text-[14px] text-cream-3">The home keeps its own two waves: a page coming up over the studio (wave-in) and lifting away, slightly springy, going home (wave-out, written by gen/wave-out.py). Everything else there fades.</p>
+            <dl className="mt-8 hairgrid sm:grid-cols-2">
+                {MOTION.map(([k, v]) => (
+                    <div key={k} className="min-w-0 p-[var(--pad)]">
+                        <dt className="brand text-[26px] text-cream">{k}</dt>
+                        <dd className="mt-1 text-[15px] leading-relaxed text-cream-2">{v}</dd>
+                    </div>
+                ))}
+            </dl>
         </Section>
     );
 }
@@ -208,7 +201,7 @@ const SHAPES = [
 ];
 function Shapes() {
     return (
-        <Section id="shapes" n="06" title="Shapes" lede="Five shapes, in orange or cream, as SVG in currentColor. Big, cropped by their cell, one or two to a view.">
+        <Section id="shapes" n="06" title="Shapes" lede="Five shapes from the night kit, as SVG in currentColor. Not on the white pages today: the pages carry pictures, tags and type, and no ornaments.">
             <div className="hairgrid grid-cols-2 md:grid-cols-5">
                 {SHAPES.map(([n, S, l], i) => (
                     <div key={n} className="flex min-w-0 flex-col p-[var(--pad)]">
@@ -234,7 +227,7 @@ function Demo({ name, line, imp, children, className = '', pad = true }) {
             <div className={`relative flex min-h-[220px] flex-1 flex-col justify-center overflow-hidden ${pad ? 'p-[var(--pad)]' : ''}`}>{children}</div>
             <div className="border-t border-line-dark p-[var(--pad)] pb-3">
                 <p className="brand text-[28px] text-cream">{name}</p>
-                <p className="text-[14px] text-cream-3">{line}</p>
+                <p className="text-[15px] text-cream-3">{line}</p>
             </div>
             <CodeLine code={IMPORT(imp || name)} />
         </div>
@@ -250,7 +243,37 @@ function Story() {
             <div className="mt-auto">
                 <p className="mono-prompt text-[12px] text-cream-2">{l.n} / 04</p>
                 <p className="brand mt-1 text-[48px] text-cream">{l.title}<span className="text-night">.</span></p>
-                <p className="mt-1 text-[14px] leading-snug text-cream">{l.line}</p>
+                <p className="mt-1 text-[15px] leading-snug text-cream">{l.line}</p>
+            </div>
+        </div>
+    );
+}
+
+const ARROW = <svg width="15" height="13" viewBox="0 0 16 14" aria-hidden="true"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+
+// Today's pieces, live, on white as the pages have them (.ds-day undoes the night look inside it).
+function Today() {
+    return (
+        <div className="ds-day">
+            <div className="intro">
+                <p className="intro-h hd-xl">A headline of two lines at most.</p>
+                <p className="intro-p t-body">The subtext sits on the right, level with the headline’s last line, and only where it earns its place.</p>
+            </div>
+            <div className="ds-day-row">
+                <a href="/#/work/shein" className="group block" data-rgb>
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-fill">
+                        <img src="/work/shein.jpg" alt="" loading="lazy" style={{ objectPosition: '50% 22%' }} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-ease group-hover:scale-[1.02]" />
+                        <div className="img-tags"><span className="img-tag">Catalog</span><span className="img-tag">A glass tag</span></div>
+                    </div>
+                    <p className="t-card mt-4 flex items-baseline justify-between gap-4"><span>The name, with an arrow</span><span aria-hidden="true" className="text-quiet transition-colors duration-300 group-hover:text-orange">→</span></p>
+                    <p className="t-body mt-1">One line under it. Hover for the split, the lean and the orange arrow.</p>
+                </a>
+                <div className="ds-day-bits">
+                    <div><p className="t-meta">The pill button</p><a href="/#/contact" className="band-cta">Book a call<span className="band-chip" aria-hidden="true">{ARROW}</span></a></div>
+                    <div><p className="t-meta">Plain buttons, inside a flow</p><p className="flex flex-wrap gap-2"><button type="button" className="btn">Choose pictures</button><button type="button" className="btn-ghost">Copy summary</button></p></div>
+                    <div><p className="t-meta">A text link</p><p><a href="/loop" className="cta">↳ See the CRO loop</a></p></div>
+                    <div><p className="t-meta">A tag, and chips</p><p className="flex flex-wrap items-center gap-2"><span className="tag">An illustration, not client data</span><span className="ds-chip" data-on="">All</span><span className="ds-chip">Under the hood</span></p></div>
+                </div>
             </div>
         </div>
     );
@@ -259,7 +282,19 @@ function Story() {
 function Components() {
     const chip = (t) => <span className="brand whitespace-nowrap border border-line-dark bg-night px-2 pb-0.5 pt-1 text-[15px] text-cream-2">{t}</span>;
     return (
-        <Section id="components" n="07" title="Components" lede="The kit, live. React, Tailwind and framer-motion, one file each in src/shared/ui/. Every one is safe with reduced motion.">
+        <Section id="components" n="07" title="Components" lede="First the pieces the pages are made of today, shown as they are on white. Then the older night kit, kept in src/shared/ui/, which no page uses now.">
+            <Today />
+            <dl className="mt-8 hairgrid sm:grid-cols-2 xl:grid-cols-3">
+                {PIECES.map(([k, where, v]) => (
+                    <div key={k} className="min-w-0 p-[var(--pad)]">
+                        <dt className="brand text-[26px] text-cream">{k}</dt>
+                        <dd className="mono-prompt mt-1 break-words text-[12px] text-cream-3">{where}</dd>
+                        <dd className="mt-2 text-[15px] leading-relaxed text-cream-2">{v}</dd>
+                    </div>
+                ))}
+            </dl>
+            <h3 className="brand mb-2 mt-12 text-[34px] text-cream">The night kit <span className="font-sans text-[15px] normal-case tracking-normal text-cream-3">src/shared/ui/ · not on the pages</span></h3>
+            <p className="mb-6 max-w-[60ch] text-[15px] text-cream-3">Built for the night pages that came before the white ones. Kept, and safe with reduced motion, but nothing on the site uses it except this page.</p>
             <div className="hairgrid md:grid-cols-2 xl:grid-cols-3">
                 <Demo name="ShimmerText" line="A band of ember light across the letters.">
                     <ShimmerText as="p" className="brand text-[clamp(44px,4.2vw,64px)]">Autonomous loops<span>.</span></ShimmerText>
@@ -299,7 +334,7 @@ function Components() {
                         {ENGINES.map((e) => (
                             <SpotlightCard key={e.name} className="p-4">
                                 <p className="brand text-[30px] text-cream">{e.name}</p>
-                                <p className="text-[14px] text-cream-2">{e.line}</p>
+                                <p className="text-[15px] text-cream-2">{e.line}</p>
                             </SpotlightCard>
                         ))}
                     </div>
@@ -308,7 +343,7 @@ function Components() {
                     <div className="relative border border-line-dark p-5">
                         <BorderBeam duration={4} />
                         <p className="brand text-[34px] text-cream">Quality check</p>
-                        <p className="text-[14px] text-cream-2">Two AI QC layers, then a human check.</p>
+                        <p className="text-[15px] text-cream-2">Two AI QC layers, then a human check.</p>
                     </div>
                 </Demo>
                 <Demo name="EmberBackground" line="Night, the gradient glowing from below, drifting sparks." pad={false}>
@@ -324,7 +359,7 @@ function Components() {
                 <Demo name="MagneticButton" line="Leans toward the pointer, springs back.">
                     <div className="flex flex-wrap items-center justify-center gap-4">
                         <MagneticButton href="/#/contact">Get in touch</MagneticButton>
-                        <MagneticButton className="btn-ghost" href="/loop">See the loop</MagneticButton>
+                        <MagneticButton className="btn-ghost" href="/loop">See the CRO loop</MagneticButton>
                     </div>
                 </Demo>
                 <Demo name="OrbitRing" line="Things circling a core, upright as they go.">
@@ -349,7 +384,7 @@ function Components() {
 
 function MarkSection() {
     return (
-        <Section id="mark" n="08" title="Mark" lede="The K, the owner’s, always in orange. On its own for now; the name in Bricolage Grotesque is kept for later.">
+        <Section id="mark" n="08" title="Mark" lede="The K, the owner’s, always in orange, 26px in the top bar with KTLG beside it in Geist 500 16px. It never moves or turns on hover: a band of light runs across it.">
             <div className="hairgrid md:grid-cols-3">
                 <div className="grid aspect-square min-w-0 place-items-center p-10 text-orange"><Mark className="w-1/2" title="The K mark on night" /></div>
                 <div className="grid aspect-square min-w-0 place-items-center bg-studio p-10 text-orange" style={{ background: 'linear-gradient(180deg,#1f0504 0%,#8f0f08 45%,#cc330a 80%,#eb6312 100%)' }}>
@@ -359,8 +394,8 @@ function MarkSection() {
                     <div className="relative w-[46%]">
                         <div className="absolute -inset-[30%] border border-dashed border-orange/60" />
                         <div className="absolute -inset-[30%] grid grid-cols-[30%_1fr_30%] grid-rows-[30%_1fr_30%] opacity-60">
-                            <span className="col-start-2 row-start-1 grid place-items-center text-[11px] text-cream-3">0.3</span>
-                            <span className="col-start-1 row-start-2 grid place-items-center text-[11px] text-cream-3">0.3</span>
+                            <span className="col-start-2 row-start-1 grid place-items-center text-[12px] text-cream-3">0.3</span>
+                            <span className="col-start-1 row-start-2 grid place-items-center text-[12px] text-cream-3">0.3</span>
                         </div>
                         <span className="relative block text-orange"><Mark className="w-full" title="Clear space around the K" /></span>
                     </div>
@@ -368,14 +403,14 @@ function MarkSection() {
             </div>
             <div className="hairgrid md:grid-cols-3">
                 {[
-                    ['On night', 'Orange on #0b0403: the everyday.'],
-                    ['On the gradient', 'Orange, in the dark upper part of the gradient.'],
+                    ['On a dark ground', 'Orange on the footer’s #151515, 24px. On the white pages it is the same orange, 26px.'],
+                    ['On the gradient', 'Orange, in the dark upper part of the home’s gradient.'],
                     ['Clear space', 'At least 0.3 of the mark’s height on every side.']
-                ].map(([n, l]) => <div key={n} className="min-w-0 p-[var(--pad)]"><p className="brand text-[26px] text-cream">{n}</p><p className="text-[14px] text-cream-3">{l}</p></div>)}
+                ].map(([n, l]) => <div key={n} className="min-w-0 p-[var(--pad)]"><p className="brand text-[26px] text-cream">{n}</p><p className="text-[15px] text-cream-3">{l}</p></div>)}
             </div>
             <div className="mt-8 flex flex-wrap items-end gap-6 border border-line-dark p-[var(--pad)] text-orange">
-                {[96, 64, 40, 24].map((s) => <div key={s} className="flex flex-col items-center gap-2"><span className="block" style={{ width: s, height: s }}><Mark className="block h-full w-full" title={`The K at ${s}px`} /></span><span className="mono-prompt text-[11px] text-cream-3">{s}px</span></div>)}
-                <p className="min-w-[200px] flex-1 text-[14px] text-cream-2">Never smaller than 24px. Never outlined, stretched, recoloured or set on a picture. Where the name will not fit, the mark goes alone.</p>
+                {[96, 64, 40, 24].map((s) => <div key={s} className="flex flex-col items-center gap-2"><span className="block" style={{ width: s, height: s }}><Mark className="block h-full w-full" title={`The K at ${s}px`} /></span><span className="mono-prompt text-[12px] text-cream-3">{s}px</span></div>)}
+                <p className="min-w-[200px] flex-1 text-[15px] text-cream-2">Never smaller than 24px. Never outlined, stretched, recoloured or set on a picture. Where the name will not fit, the mark goes alone.</p>
             </div>
         </Section>
     );
@@ -389,17 +424,18 @@ function Imagery() {
                 {pics.map(([f, l]) => (
                     <figure key={f} className="min-w-0">
                         <img src={`/work/${f}.jpg`} alt="" loading="lazy" className="aspect-[3/2] w-full object-cover" />
-                        <figcaption className="p-[var(--pad)] text-[14px] text-cream-2">{l}</figcaption>
+                        <figcaption className="p-[var(--pad)] text-[15px] text-cream-2">{l}</figcaption>
                     </figure>
                 ))}
             </div>
-            <ul className="mt-8 hairgrid sm:grid-cols-2">
+            <ul className="mt-8 hairgrid sm:grid-cols-2 xl:grid-cols-5">
                 {[
                     ['Orange with black', 'An orange glow, rim light or prop in a dark room. Keep orange as the light, not the whole frame.'],
                     ['Real products, exactly as they are', 'The garment or object exact: its colour, cut, label and detail as made.'],
                     ['Only real marks', 'No text or logos made in a picture, unless the brand’s own mark was in the source.'],
-                    ['Size', '3:2, at least 1600px wide. Lazy-loaded below the fold.']
-                ].map(([n, l]) => <li key={n} className="min-w-0 p-[var(--pad)]"><p className="brand text-[26px] text-cream">{n}</p><p className="text-[14px] text-cream-3">{l}</p></li>)}
+                    ['Size and crop', 'At least 1600px wide. A card crops to 4:3 with a 10px radius; a case study’s picture runs the full width. Lazy-loaded below the fold.'],
+                    ['Garments', 'The home’s garments are transparent loops; anywhere else they sit as stills on the soft fill.']
+                ].map(([n, l]) => <li key={n} className="min-w-0 p-[var(--pad)]"><p className="brand text-[26px] text-cream">{n}</p><p className="text-[15px] text-cream-3">{l}</p></li>)}
             </ul>
         </Section>
     );
@@ -410,7 +446,7 @@ function Credits() {
     return (
         <Section id="credits" n="10" title="Credits">
             <p className="max-w-[62ch] text-[17px] leading-relaxed text-cream-2">
-                The three outfits on the home page are captures by <a className={a} href="https://superspl.at/user/schindelar3d" target="_blank" rel="noopener">Christoph Schindelar</a>, used under <a className={a} href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> with their colours changed. The stage is built on the splat-fashion demo by Will Eastcott (MIT), with <a className={a} href="https://playcanvas.com" target="_blank" rel="noopener">PlayCanvas</a>.
+                The home’s garments are our own, built and rendered in Blender. The repository still carries the three captured outfits the home once showed: captures by <a className={a} href="https://superspl.at/user/schindelar3d" target="_blank" rel="noopener">Christoph Schindelar</a>, used under <a className={a} href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> with their colours changed, on a stage built on the splat-fashion demo by Will Eastcott (MIT), with <a className={a} href="https://playcanvas.com" target="_blank" rel="noopener">PlayCanvas</a>. The nav’s icons are from Lucide (ISC).
             </p>
         </Section>
     );
@@ -419,13 +455,17 @@ function Credits() {
 export default function App() {
     const active = useActiveSection();
     return (
-        <Shell current="/design-system">
-            <Hero />
-            <div className="wrap lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14">
-                <ChipIndex active={active} />
-                <SideIndex active={active} />
-                <div className="min-w-0">
-                    <Overview /><Voice /><Colour /><Type /><Motion /><Shapes /><Components /><MarkSection /><Imagery /><Credits />
+        <Shell current="/design-system" band={false}>
+            {/* the pages went white (1 Dec 2026); this reference still wears its night look inside the white
+                frame. What it says is current (data.js); a re-skin to white is still to do */}
+            <div className="ds-night">
+                <Hero />
+                <div className="wrap lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14">
+                    <ChipIndex active={active} />
+                    <SideIndex active={active} />
+                    <div className="min-w-0">
+                        <Overview /><Voice /><Colour /><Type /><Motion /><Shapes /><Components /><MarkSection /><Imagery /><Credits />
+                    </div>
                 </div>
             </div>
         </Shell>

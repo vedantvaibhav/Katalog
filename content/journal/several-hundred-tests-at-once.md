@@ -16,7 +16,7 @@ Nobody in that room is wrong to have an opinion. Taste matters. Experience matte
 
 The only people who can say which picture works are the people who see it while deciding whether to buy. And the only way to hear from them is to ask, with the pictures themselves, at a scale large enough that the answer is clear.
 
-That is what testing is. Done once, it settles a debate. Done several hundred times at once, it changes how a brand knows itself.
+That is what testing is, and it is the heart of conversion rate optimisation (CRO): variations, tested against the control. Done once, it settles a debate. Done several hundred times at once, it changes how a brand knows itself.
 
 ## Why surprise is the point
 
@@ -26,11 +26,11 @@ Run enough image tests and you will be surprised. Often. The setting you thought
 
 > The picture you love in a meeting is a guess. The picture people choose is evidence.
 
-These surprises are not failures of taste. They are the gap between what a team imagines its customers want and what its customers actually respond to. Every surprise closes a little of that gap. And a brand that closes it consistently, test after test, ends up knowing things about its customers that nobody else in its category knows.
+These surprises are not failures of taste. They are the gap between what a team imagines its customers want and what its customers actually respond to. Every surprise closes a little of that gap. And a brand that closes it consistently, test after test, ends up knowing its customers in a way no meeting could.
 
 ## The trouble with testing one at a time
 
-Most brands that test images at all test them slowly. Two versions of an ad. A new hero image against the old one. Wait a couple of weeks. Look at the numbers. Decide. Repeat.
+Image testing usually runs one test at a time. Two versions of an ad. A new hero image against the current one, the control. Wait a couple of weeks. Look at the numbers. Decide. Repeat.
 
 This is far better than not testing. But it has three limits.
 
@@ -44,7 +44,7 @@ The answer is not to test more carefully. It is to test more broadly, more often
 
 ## Step one: start with hypotheses, not images
 
-The most common mistake in image testing is to start by making lots of pictures and seeing what happens. It feels productive. It produces results that are hard to learn from, because nobody knows what the pictures were testing.
+The easiest trap in image testing is to start by making lots of pictures and seeing what happens. It feels productive. It produces results that are hard to learn from, because nobody knows what the pictures were testing.
 
 Start instead with hypotheses: specific, falsifiable guesses about what moves your customers.
 
@@ -72,7 +72,7 @@ A product image has dozens of things that could change. For testing, it helps to
 - **People:** none, one, a group; who they are.
 - **Sequence:** which image comes first, and in what order the rest follow.
 
-The discipline is to change one variable at a time within a test, and hold everything else steady. If a new image changes the setting, the light and the crop all at once and performs better, you know it is better but not why. If only the light changes, you know exactly what made the difference.
+The discipline is to change one variable at a time within a test, and hold everything else steady. If a variation changes the setting, the light and the crop all at once and beats the control, you know it is better but not why. If only the light changes, you know exactly what made the difference.
 
 That is how a test turns into a lesson rather than a lucky winner.
 
@@ -82,7 +82,7 @@ That is how a test turns into a lesson rather than a lucky winner.
 
 Here is where scale comes in. Instead of one test with two images, build batches: many tests running at once, each testing a single variable across many products.
 
-A batch might look like this. Take every SKU in a range. For each, make four versions that differ only in setting: plain studio, home interior, city street, outdoors. That is one hypothesis (setting matters) tested across the whole range at once. Now add another batch on the same range testing light. Another testing crop. Another testing people.
+A batch might look like this. Take every SKU in a range. For each, make four variations that differ only in setting: plain studio, home interior, city street, outdoors, each tested against the picture live today, the control. That is one hypothesis (setting matters) tested across the whole range at once. Now add another batch on the same range testing light. Another testing crop. Another testing people.
 
 Very quickly, the number of tests running in parallel reaches the hundreds. And because each batch tests one variable across many products, the patterns that emerge are robust. A setting that wins on one product might be chance. A setting that wins on nearly every product in the range is a finding.
 
@@ -97,7 +97,7 @@ A few rules keep batches clean:
 **Run across the range.** The power of a batch is breadth. Testing across many products tells you about your brand, not just one SKU.
 
 :::loop
-A catalog loop runs testing as a standing habit. It takes a range, a list of hypotheses and one variable per batch, then generates every version with the product held exact and passes each through two AI checks and a human one. It runs hundreds of tests in parallel across product pages, marketplaces and ads, reads the results range by range, and writes each finding (warm light lifts the premium range, groups lift festive wear, close texture earns saves) into The Warehouse. The next batch of new products is made from those findings first, and tests the next question.
+A catalog loop runs testing as a standing habit. It takes a range, a list of hypotheses and one variable per batch, then generates every variation with the product held exact and passes each through two AI checks and a human one. It runs hundreds of tests against the control in parallel across product pages, marketplaces and ads, reads the results range by range, and writes each finding (warm light lifts the premium range, groups lift festive wear, close texture earns saves) into The Warehouse. The next batch of new products is made from those findings first, and tests the next question.
 :::
 
 ## Step four: read the results well
@@ -124,9 +124,9 @@ When a result contradicts what everyone believed, resist the urge to explain it 
 
 ## Step five: remember every win
 
-This is the step that most testing skips, and it is the one that turns testing from an activity into an advantage.
+This is the step that's easiest to skip, and it is the one that turns testing from an activity into an advantage.
 
-In most organisations, test results live in a slide deck, a spreadsheet, an email thread, or the memory of whoever ran the test. Then that person moves on, the deck is lost, and a year later someone runs the same test again without knowing it was ever run.
+Test results often live in a slide deck, a spreadsheet, an email thread, or the memory of whoever ran the test. Then that person moves on, the deck is lost, and a year later someone runs the same test again without knowing it was ever run.
 
 Learning that is not remembered is learning that has to be bought twice.
 
@@ -144,9 +144,9 @@ Brands that move from occasional tests to several hundred at once tend to notice
 
 **Creative gets braver.** Testing makes it safe to try things. A bold setting, an unusual crop, a surprising palette: these are risky as the only image, and cheap as one of many. Some of the bravest images turn out to be the best performers.
 
-**Knowledge compounds.** Each batch starts from what the last one learned. The first round of tests teaches the basics. The tenth round is refining things no competitor has thought to ask.
+**Knowledge compounds.** Each batch starts from what the last one learned. The first round of tests teaches the basics. The tenth round is refining questions specific to your brand.
 
-**The catalog stays alive.** Because testing means constantly making new versions, the catalog never sits still. Winners go live, new challengers are made, the next question is asked.
+**The catalog keeps moving.** Because testing means constantly making new variations, the catalog never sits still. Winners go live and become the new control, new variations are made, the next question is asked.
 
 ## A note for non-fashion brands
 

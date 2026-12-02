@@ -4,7 +4,7 @@
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
 
-const STOPS = [[0, '#0b0403'], [0.38, '#1f0504'], [0.66, '#8f0f08'], [0.86, '#cc330a'], [1, '#eb6312']];
+const STOPS = [[0, '#1f0504'], [0.38, '#1f0504'], [0.66, '#8f0f08'], [0.86, '#cc330a'], [1, '#eb6312']];
 
 export function EmberBackground({ className = '', density = 1, intensity = 1, children }) {
     const wrap = useRef(null);
@@ -37,7 +37,7 @@ export function EmberBackground({ className = '', density = 1, intensity = 1, ch
             if (reduced) draw(0, 0);
         };
         const glow = (t) => {
-            ctx.fillStyle = '#0b0403';
+            ctx.fillStyle = '#1f0504';
             ctx.fillRect(0, 0, w, h);
             const g = ctx.createLinearGradient(0, 0, 0, h);
             STOPS.forEach(([o, c]) => g.addColorStop(o, c));
@@ -55,7 +55,7 @@ export function EmberBackground({ className = '', density = 1, intensity = 1, ch
             });
             // the night sinking back in at the top
             const top = ctx.createLinearGradient(0, 0, 0, h * 0.55);
-            top.addColorStop(0, 'rgba(11,4,3,.95)'); top.addColorStop(1, 'rgba(11,4,3,0)');
+            top.addColorStop(0, 'rgba(31,5,4,.95)'); top.addColorStop(1, 'rgba(31,5,4,0)');
             ctx.fillStyle = top; ctx.fillRect(0, 0, w, h);
         };
         const draw = (t, dt) => {

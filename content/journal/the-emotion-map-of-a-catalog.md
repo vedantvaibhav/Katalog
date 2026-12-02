@@ -14,7 +14,7 @@ In the first, they are folded on a white surface, lit evenly from above, every r
 
 Same product. Same price. Same fabric, same fit, same stitching. And yet you already know which one you would rather own. Not because the second tells you more. It tells you less, if anything. It is because the second one made you *feel* something, and the feeling arrived before you had time to think.
 
-That is the whole game. Every picture in a catalog creates a feeling, whether the team behind it chose that feeling or not. The brands that grow are the ones that choose.
+That is the whole game. Every picture in a catalog creates a feeling, whether the team behind it chose that feeling or not. Choosing it on purpose is where growth starts.
 
 This piece is a map. Eight feelings a catalog can create, the levers that create them, and a simple way to pick the right one before anyone picks up a camera or opens a prompt.
 
@@ -22,7 +22,7 @@ This piece is a map. Eight feelings a catalog can create, the levers that create
 
 When a person looks at a product image, the first response is not a judgement. It is a sensation: warmth, ease, longing, curiosity, reassurance. Judgement comes after, and it is shaped by the sensation that came before. A person who feels calm looking at a picture reads the price as fair. A person who feels nothing reads the same price as a question.
 
-This is why catalogs that are technically perfect can still sit still. They answer every rational question beautifully and leave the heart untouched. Once a product clears the basic bar (it looks good, it is fairly priced, it seems well made) it is the emotional pull that separates the page people scroll past from the page people return to, share, and buy from.
+This is why a technically perfect catalog makes such a good control: it answers every rational question beautifully. The variation worth testing is the one that also reaches the heart. Once a product clears the basic bar (it looks good, it is fairly priced, it seems well made) it is the emotional pull that separates the page people scroll past from the page people return to, share, and buy from.
 
 > People do not buy the product in the picture. They buy the feeling of being in it.
 
@@ -189,21 +189,21 @@ That short brief does more work than pages of moodboards, because everyone who t
 
 ### Step 5: Make more than one, and let people choose
 
-Even with a clear feeling, nobody knows in advance exactly which version will move people most. So make several. Same feeling, different settings of the levers. Then put them in front of real customers and watch.
+Even with a clear feeling, nobody knows in advance exactly which version will move people most. So make several. Same feeling, different settings of the levers. Then put them in front of real customers as variations against the current picture, the control, and watch. That is conversion rate optimisation (CRO), starting from a feeling.
 
 :::loop
-A catalog loop starts every batch with a feeling, not a frame. For each SKU it takes the chosen emotion and generates variants across the six levers (a warmer light, a tighter crop, a busier setting, a stiller pose) while keeping the product exact. It runs them where people actually shop, reads which feelings turn into clicks, saves and sales, and records the winning lever settings in The Warehouse, so the next product in the same family starts from what already works.
+A catalog loop starts every batch with a feeling, not a frame. For each SKU it takes the chosen emotion and generates variations across the six levers (a warmer light, a tighter crop, a busier setting, a stiller pose) while keeping the product exact. It tests them against the current picture, the control, where people actually shop, reads which feelings turn into clicks, saves and sales, and records the winning lever settings in The Warehouse, so the next product in the same family starts from what already works.
 :::
 
 ## A map for the whole catalog
 
 Once you start naming feelings image by image, a bigger picture appears: the emotional shape of the entire catalog.
 
-Lay out your top fifty product images and tag each one with its feeling. Most brands discover two things.
+Lay out your top fifty product images and tag each one with its feeling. Two things usually show up.
 
-First, the catalog is lopsided. Almost everything sits in trust or in neutral, because those are the defaults of clean product photography. Desire, wonder and belonging are rare. That is not a flaw. It is room to grow.
+First, the catalog leans one way. Almost everything sits in trust or in neutral, because those are the defaults of clean product photography. Desire, wonder and belonging are rare. That is not a flaw. It is room to grow.
 
-Second, the feelings do not always match the products. A party dress shot for trust. A sofa shot for joy when it should be calm. A premium watch shot like a spare part. Each mismatch is a small leak of value, and each one is easy to fix once you can see it.
+Second, the feelings do not always match the products. A party dress shot for trust. A sofa shot for joy when it should be calm. A premium watch shot plainly. Each mismatch is a variation waiting to be tested, and easy to spot once you can see the map.
 
 A healthy catalog has a backbone and an accent. The backbone is the brand's core feeling, the one that runs through most images and makes the catalog recognisable. The accents are the other feelings, used on purpose for particular products, collections and moments. A home brand might run on calm with accents of joy for a summer range and wonder for a hero piece. A streetwear brand might run on belonging with accents of desire and surprise.
 
@@ -211,17 +211,17 @@ A healthy catalog has a backbone and an accent. The backbone is the brand's core
 
 ## Why this matters more at volume
 
-It is easy to choose feelings carefully for one campaign. It is much harder for hundreds of SKUs a month. At volume, the temptation is to fall back on a template: the same light, the same pose, the same white background, for everything. It is efficient. It is also emotionally flat.
+It is easy to choose feelings carefully for one campaign. It is much harder for hundreds of SKUs a month. At volume, the temptation is to fall back on a template: the same light, the same pose, the same white background, for everything. It is efficient, and it makes a steady control. Variations that carry a feeling are what to test against it.
 
-The brands that keep their catalogs feeling alive at scale are the ones that turn the emotion map into a system. The feeling is chosen per product family. The levers are set per feeling. The results are measured per variant. And the learnings are kept, so every new batch starts from a smarter place than the last.
+Keeping feeling in a catalog at scale means turning the emotion map into a system. The feeling is chosen per product family. The levers are set per feeling. The results are measured per variation, against the control. And the learnings are kept, so every new batch starts from a smarter place than the last.
 
-That is the difference between a catalog that informs and a catalog that moves people. Not more budget. More intention, applied consistently.
+That is how a catalog that informs becomes one that moves people too. Not more budget. More intention, applied consistently.
 
 ## What to test next
 
-- **Name the feeling.** Tag your top fifty product images with one of the eight feelings. Look for the lopsided spots and the mismatches.
-- **One lever at a time.** Take a single SKU and make four versions that change only the light. See which feeling, and which version, earns more clicks.
-- **Setting specificity.** Swap a generic setting for a specific moment ("a kitchen" to "a kitchen at seven in the morning") on three products and compare.
+- **Name the feeling.** Tag your top fifty product images with one of the eight feelings. Look for where it leans one way, and for the mismatches.
+- **One lever at a time.** Take a single SKU and make four variations that change only the light. Test them against the current picture and see which feeling, and which variation, earns more clicks.
+- **Setting specificity.** On three products, test a specific moment ("a kitchen at seven in the morning") against the current setting ("a kitchen") and compare.
 - **The accent image.** Add one surprising image to an otherwise consistent collection grid and watch whether people stay longer on the page.
 - **Brief by feeling.** For your next shoot or batch, write the one-word feeling and the six levers before anything else. Compare how many usable images come back.
 

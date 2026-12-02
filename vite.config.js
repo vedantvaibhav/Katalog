@@ -1,15 +1,37 @@
-// The site: the home (the 3D studio, vanilla), and the React pages built for catalog@ktlg:
-// the loop, the audit, the journal and the design system. Each is its own HTML entry.
+// The site: the home (the 3D studio, vanilla), and the React pages built for KTLG:
+// the loop (with CRO), what we do (with the Warehouse), the audit, the journal and the design system.
+// Each is its own HTML entry; /cro and /warehouse are small pages that forward to their new homes.
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
 
 const r = (p) => resolve(import.meta.dirname, p);
-const ROUTES = ['design-system', 'loop', 'audit', 'journal'];
+const ROUTES = ['design-system', 'loop', 'what-we-do', 'cro', 'warehouse', 'audit', 'journal'];
 
 export default defineConfig({
     plugins: [react(), {
-        // /loop, /audit, /journal, /design-system without .html on the dev server (Vercel's cleanUrls does it live)
+        // the slide between pages: its styles and its small script go inline in every page's <head>, so
+        // they are there for the first frame (src/shared/page-slide.css, page-slide.head.js)
+        name: 'page-slide',
+        transformIndexHtml() {
+            return [
+                { tag: 'style', attrs: { 'data-page-slide': '' }, children: readFileSync(r('src/shared/page-slide.css'), 'utf8'), injectTo: 'head-prepend' },
+                { tag: 'script', attrs: { 'data-page-slide': '' }, children: readFileSync(r('src/shared/page-slide.head.js'), 'utf8'), injectTo: 'head-prepend' }
+            ];
+        }
+    }, {
+        // the React pages' entry script holds the first frame until the page is there (blocking="render"
+        // in each .html). The build rewrites that tag and drops the attribute, so it goes back on here
+        name: 'hold-first-frame',
+        transformIndexHtml: {
+            order: 'post',
+            handler: (html) => (html.includes('id="root"')
+                ? html.replace(/<script type="module"(?![^>]*blocking=)([^>]*\ssrc=)/g, '<script type="module" blocking="render"$1')
+                : html)
+        }
+    }, {
+        // /loop, /what-we-do, /audit, /journal, /design-system (and the forwarding /cro, /warehouse) without .html on the dev server (Vercel's cleanUrls does it live)
         name: 'clean-routes',
         configureServer(server) {
             server.middlewares.use((req, _res, next) => {
@@ -25,6 +47,9 @@ export default defineConfig({
                 main: r('index.html'),
                 design: r('design-system.html'),
                 loop: r('loop.html'),
+                whatwedo: r('what-we-do.html'),
+                cro: r('cro.html'),
+                warehouse: r('warehouse.html'),
                 audit: r('audit.html'),
                 journal: r('journal.html')
             }

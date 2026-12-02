@@ -166,6 +166,6 @@ export function summaryText(r) {
     return `My catalog feels like ${r.today.toUpperCase()}: ${FEELING_LINE[r.today]}.\n` +
         `Palette: ${r.mood.name} (${r.palette.map((p) => p.hex).join(' ')}).\n` +
         `Heading towards: ${r.answers.feeling}.\n\nThree directions:\n${d}\n\n` +
-        `The loop: a refresh of ${r.loop.refresh} hero SKUs, a new drop ${r.loop.cadenceWord}, and ${r.loop.tests} image tests a month to find what converts.\n` +
-        `Read in my browser by catalog@ktlg. ${location.origin}/audit`;
+        `The loop: ${r.loop.refresh} hero SKUs in it, a new drop ${r.loop.cadenceWord}, and ${r.loop.tests} variations a month tested against my control.\n` +
+        `Read in my browser by KTLG. ${location.origin}/audit`;
 }
