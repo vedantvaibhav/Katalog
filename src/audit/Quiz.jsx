@@ -35,16 +35,16 @@ export function Quiz({ answers, setAnswers, onDone, onBack }) {
     });
 
     return (
-        <section className="wrap relative flex min-h-[calc(100svh-72px)] flex-col pb-8 pt-2" aria-label="Six questions">
+        <section className="wrap relative flex min-h-[calc(100svh-72px)] flex-col pb-8 pt-6" aria-label="Six questions">
             <div className="flex gap-1" aria-hidden="true">
                 {QUESTIONS.map((x, j) => (
-                    <span key={x.key} className="h-[3px] flex-1 overflow-hidden bg-cream/15">
-                        <motion.span className="block h-full bg-orange" initial={false} animate={{ scaleX: j < i || answers[x.key] ? 1 : j === i ? 0.35 : 0 }} style={{ transformOrigin: 'left' }} transition={{ duration: 0.5 }} />
+                    <span key={x.key} className="h-[2px] flex-1 overflow-hidden rounded-full bg-hair">
+                        <motion.span className="block h-full bg-ink" initial={false} animate={{ scaleX: j < i || answers[x.key] ? 1 : j === i ? 0.35 : 0 }} style={{ transformOrigin: 'left' }} transition={{ duration: 0.3 }} />
                     </span>
                 ))}
             </div>
-            <div className="mt-4 flex items-center justify-between text-cream-3">
-                <button type="button" onClick={() => go(i - 1)} className="brand min-h-[44px] pr-4 text-[22px] hover:text-orange">← Back</button>
+            <div className="mt-3 flex items-center justify-between text-[14px] text-quiet">
+                <button type="button" onClick={() => go(i - 1)} className="min-h-[44px] pr-4 transition-colors hover:text-ink">← Back</button>
                 <span className="tabular-nums" aria-live="polite">{i + 1} / {QUESTIONS.length}</span>
             </div>
 
@@ -52,17 +52,15 @@ export function Quiz({ answers, setAnswers, onDone, onBack }) {
                 <AnimatePresence mode="popLayout" custom={dir} initial={false}>
                     <motion.div
                         key={q.key} custom={dir}
-                        initial={reduce ? { opacity: 0 } : { x: dir * 60, opacity: 0 }}
+                        initial={reduce ? { opacity: 0 } : { x: dir * 24, opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
-                        exit={reduce ? { opacity: 0 } : { x: dir * -60, opacity: 0 }}
-                        transition={{ duration: 0.45, ease: [0.19, 1, 0.22, 1] }}
+                        exit={reduce ? { opacity: 0 } : { x: dir * -24, opacity: 0 }}
+                        transition={{ duration: 0.35, ease: [0.2, 0.7, 0.1, 1] }}
                         drag={reduce ? false : 'x'} dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25}
                         onDragEnd={(_, info) => { if (info.offset.x < -70 && answers[q.key]) go(i + 1); else if (info.offset.x > 70) go(i - 1); }}
                         className="flex h-full flex-col"
                     >
-                        <h2 ref={head} tabIndex={-1} className="brand mt-4 text-[clamp(52px,14vw,120px)] text-cream outline-none">
-                            {q.q.replace(/\?$/, '')}<span className="dot">?</span>
-                        </h2>
+                        <h2 ref={head} tabIndex={-1} className="hd-xl mt-8 max-w-[18ch] outline-none">{q.q}</h2>
                         <div role="radiogroup" aria-label={q.q} className={`mt-8 grid gap-2 ${q.options.length > 4 ? 'grid-cols-2 md:grid-cols-3' : q.options.length === 3 ? 'grid-cols-1 md:grid-cols-3' : 'grid-cols-2 md:grid-cols-4'}`}>
                             {q.options.map((opt, n) => {
                                 const on = answers[q.key] === opt;
@@ -70,15 +68,15 @@ export function Quiz({ answers, setAnswers, onDone, onBack }) {
                                     <motion.button
                                         type="button" role="radio" aria-checked={on} key={opt} onClick={() => pick(opt)}
                                         whileTap={{ scale: 0.96 }}
-                                        className={`group relative flex min-h-[84px] items-end justify-between overflow-hidden border p-4 text-left transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange md:min-h-[120px] ${on ? 'border-orange bg-orange text-night' : 'border-line-dark bg-night-2/60 text-cream hover:border-orange/70'}`}
+                                        className={`group relative flex min-h-[84px] items-end justify-between overflow-hidden rounded-[10px] p-4 text-left transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange md:min-h-[120px] md:p-5 ${on ? 'bg-ink text-white' : 'bg-fill text-ink hover:bg-fill-2'}`}
                                     >
-                                        <span className="brand text-[30px] md:text-[40px]">{opt}</span>
-                                        <span className={`hidden text-[12px] tabular-nums md:inline ${on ? 'text-night/70' : 'text-cream-3'}`} aria-hidden="true">{n + 1}</span>
+                                        <span className="text-[19px] tracking-[-0.01em] md:text-[22px]">{opt}</span>
+                                        <span className={`hidden text-[12px] tabular-nums md:inline ${on ? 'text-white/60' : 'text-quiet'}`} aria-hidden="true">{n + 1}</span>
                                     </motion.button>
                                 );
                             })}
                         </div>
-                        <p className="mt-auto pt-6 text-[13px] text-cream-3">Tap to answer. Swipe or use the arrow keys to move between questions.</p>
+                        <p className="t-meta mt-auto pt-6">Tap to answer. Swipe or use the arrow keys to move between questions.</p>
                     </motion.div>
                 </AnimatePresence>
             </div>

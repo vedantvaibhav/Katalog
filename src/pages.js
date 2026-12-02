@@ -1,26 +1,31 @@
-// The pages: Work, a case study, What we do (the 'services' route) and Get in touch. They share one white sheet. It comes
-// up over the home page on a wave; that is the only move with any travel in it. Between two
-// pages the old one fades out and the new one fades in, and going home the sheet lifts away on a
-// springier wave.
+// The pages: Work, a case study and Get in touch (What we do is its own page now). They share
+// one white sheet: the headline on the left with a short paragraph under it (the owner always
+// wants the main text on the left), cards and cells below, the band (on a field of dots)
+// and the footer card at the foot. The sheet comes up over the home page quickly; between two
+// pages the old one fades out and the new one fades in; going home the sheet drops away.
 //
-// Work's rows and each case study's page are made from src/cases.js, and the brands' logos from
-// src/brands.js. The rest is in index.html, one <section data-page> each. A link with data-go="work" (or "home", or "work/shein") goes
-// there, and the address keeps up (#/work/shein), so any page can be linked to and reloaded.
+// Work's cards and each case study's page are made from src/cases.js. The rest is in
+// index.html, one <section data-page> each. A link with data-go="work" (or "home", or
+// "work/shein") goes there, and the address keeps up
+// (#/work/shein), so any page can be linked to. The journal is its own page again (/journal).
 
-import { BRANDS, DRIFTING } from './brands.js';
+import { BRANDS } from './brands.js';
 import { CASES, bySlug } from './cases.js';
-import { ENGINES, LOOP } from './shared/copy.js';
+import { mountDotField } from './shared/dot-field.js';
+import { addNavIcons } from './shared/nav-icons.js';
+import { startRgbHover } from './shared/rgb-hover.js';
+import { footSnap } from './shared/foot-snap.js';
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
 
 /** How long a page takes to fade out before the next fades in: `.scroller` in site.css. */
-const SWAP = 300;
+const SWAP = 150;
 /** How long the sheet takes to lift away, going home: `wave-out` in site.css. */
-const LEAVE = 1150;
+const LEAVE = 400;
 /** How long the sheet takes to come up over the home page: `wave-in` in site.css. */
-const WAVE = 1350;
+const WAVE = 420;
 /** How long what is in view on a page reached from another stays plain: until it has been seen. */
-const PLAIN = 600;
+const PLAIN = 400;
 
 /** The country codes the phone field offers: India first, then by name. */
 const COUNTRIES = [
@@ -37,27 +42,69 @@ const COUNTRIES = [
     ['US', 'United States', '+1'], ['VN', 'Vietnam', '+84']
 ];
 
+/** The eight logos under Get in touch's heading: files in src/brands.js (public/brands/<file>.png). */
+const CONTACT_BRANDS = ['shein', 'celio', 'van-heusen', 'calvin-klein', 'tommy-hilfiger', 'gap', 'myntra', 'ajio'];
+
+/**
+ * Get in touch's logo cells change now and then (the owner, 2 Dec 2026: "at some point some block
+ * would change to a different logo"): every 1.4 to 3.6 s, one cell (never the one that just changed)
+ * swaps its logo for a brand not on show, from all of src/brands.js. Uneven on purpose: the wait
+ * and the cell are both random. Only while the grid is on screen and the tab is in view; not with
+ * reduced motion. The new logo is loaded before the old one leaves, so a cell is never empty.
+ */
+/** A brand's logo for a cell. Every logo gets about the same area (--s is the square root of its
+ *  width over its height), so a long wordmark and a square mark weigh the same. */
+const brandLogo = ([file, name, w, h], cls = '', lazy = false) =>
+    `<img${cls ? ` class="${cls}"` : ''} src="/brands/${file}.png" alt="${name}" width="${w}" height="${h}" style="--s:${Math.sqrt(w / h).toFixed(3)}"${lazy ? ' loading="lazy"' : ''} draggable="false">`;
+
+function startBrandSwap(list) {
+    if (REDUCED.matches) return;
+    const logo = (brand, cls = '') => brandLogo(brand, cls);
+    let timer = 0, visible = false, last = -1;
+    const shown = () => [...list.querySelectorAll('li > img:not(.leaving)')].map(i => i.getAttribute('src'));
+    const tick = async () => {
+        timer = 0;
+        const cells = [...list.children];
+        if (!cells.length) return;
+        let i;
+        do i = Math.floor(Math.random() * cells.length); while (cells.length > 1 && i === last);
+        last = i;
+        const on = shown();
+        const pool = BRANDS.filter(b => !on.includes(`/brands/${b[0]}.png`));
+        const next = pool[Math.floor(Math.random() * pool.length)];
+        if (next) {
+            const pre = new Image(); pre.src = `/brands/${next[0]}.png`;
+            try { await pre.decode(); } catch { /* shown anyway */ }
+            const cell = cells[i], old = cell.querySelector('img:not(.leaving)');
+            old?.classList.add('leaving');
+            setTimeout(() => {
+                old?.remove();
+                cell.insertAdjacentHTML('beforeend', logo(next, 'arriving'));
+            }, 260);
+        }
+        schedule();
+    };
+    const schedule = () => {
+        clearTimeout(timer); timer = 0;
+        if (visible && !document.hidden) timer = setTimeout(tick, 1400 + Math.random() * 2200);
+    };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }).observe(list);
+    document.addEventListener('visibilitychange', schedule);
+}
+
+/** What a required field on Get in touch says when it is left empty. */
+const MISSING = { fullName: 'Add your name', workEmail: 'Add your email', companyName: 'Add your company' };
+
 const esc = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const arrow = (w, h, stroke) => `<svg width="${w}" height="${h}" viewBox="0 0 16 14" aria-hidden="true"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const ARROW = arrow(34, 30, 1.4);
-const GO = arrow(22, 18, 1.6);
 
 /** The pieces a case study's card and its page share. */
-const tags = (c) => `<span class="tags">${c.tags.map(t => `<span>${esc(t)}</span>`).join('')}</span>`;
+const tags = (c) => `<span class="tags">${c.tags.map(t => `<span class="pill">${esc(t)}</span>`).join('')}</span>`;
+const LINK_ARROW = '<span aria-hidden="true">&#8627;</span>';
 const shot = (c, lazy) => `<img src="${c.image}" alt="${esc(c.alt)}" style="object-position:${c.pos}"${lazy ? ' loading="lazy"' : ''}>`;
 const link = (c) => `href="#/work/${c.slug}" data-go="work/${c.slug}"`;
 /** The page a route belongs under in the nav: 'work/shein' is under 'work'. */
 const top = (route) => route.split('/')[0];
 
-/** The brands, for Services' grid and for the two halves of the line that drifts past on Get in touch. */
-const logoGrid = () => BRANDS.map(([file, name]) => `<span><img src="brands/${file}.png" alt="${esc(name)}" loading="lazy"></span>`).join('');
-const logoDrift = () => {
-    // these carry their size, so the line is its full length before the pictures arrive
-    const logo = ([file, name, w, h], hidden) => `<span><img src="brands/${file}.png" alt="${hidden ? '' : esc(name)}" width="${w}" height="${h}" loading="lazy"></span>`;
-    const set = (hidden) => `<div class="marquee-set"${hidden ? ' aria-hidden="true"' : ''}>${DRIFTING.map(file => logo(BRANDS.find(b => b[0] === file), hidden)).join('')}</div>`;
-    // twice over: the line moves along by one set and starts again, so the two must be the same
-    return set(false) + set(true);
-};
 
 
 // ---- number tickers -------------------------------------------------------------------------
@@ -87,65 +134,47 @@ const runTick = (node) => {
     requestAnimationFrame(step);
 };
 
-// ---- what we do ------------------------------------------------------------------------------
-/** A small drawing for each of the loop's four moves, each with a motion of its own (site.css). */
-const GLYPHS = {
-    product: '<svg viewBox="0 0 40 40" aria-hidden="true"><rect class="g-box" x="9" y="9" width="22" height="22"/><circle class="g-dot" cx="20" cy="20" r="2.4"/></svg>',
-    goal: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="8"/><circle class="g-pulse" cx="20" cy="20" r="3"/></svg>',
-    loops: '<svg viewBox="0 0 40 40" aria-hidden="true"><g class="g-spin"><path d="M31 20a11 11 0 1 1-3.2-7.8"/><path d="M28.6 6.6l-.8 5.6-5.6-.8"/></g></svg>',
-    outcomes: '<svg viewBox="0 0 40 40" aria-hidden="true"><rect class="g-bar" x="8" y="10" width="6" height="22"/><rect class="g-bar" x="17" y="10" width="6" height="22"/><rect class="g-bar" x="26" y="10" width="6" height="22"/></svg>'
-};
-const movesHtml = () => LOOP.map((m, i) => `
-    <li class="move" style="--k:${i}">
-        <span class="move-top"><b class="move-n">${esc(m.n)}</b><span class="glyph">${GLYPHS[m.key] ?? ''}</span></span>
-        <span class="name brand">${esc(m.title)}</span>
-        <span class="line">${esc(m.line)}</span>
-    </li>`).join('');
-const OUTCOMES = [
-    ['Refresh', 'The catalog you already have, seen again: new settings, new styling, the product exactly as it is.'],
-    ['New drop', 'A new line catalogued as it lands, on-model and in place, with no shoot calendar to wait on.'],
-    ['Several hundred tests at once', 'Hundreds of image tests run side by side, to find precisely which imagery makes your brand convert best.']
-];
-const outcomesHtml = () => OUTCOMES.map(([name, line]) => `<div><span class="name brand">${esc(name)}</span><span class="line">${esc(line)}</span></div>`).join('');
-const enginesHtml = () => [...ENGINES.map(e => [e.name, e.line]), ['Two AI QC layers + a human', 'Every image passes two layers of AI quality checks, then a person, before it reaches you.']]
-    .map(([name, line], i) => `<div class="engine"><span class="engine-k">${String(i + 1).padStart(2, '0')}</span><span class="name brand">${esc(name)}</span><span class="line">${esc(line)}</span></div>`).join('');
-
-/** Work's rows: the picture on the left; on the right its name, its number under it, two sentences,
- * what the work was, and "Read the case study" across the foot. */
+/** Work's cards: the picture with what the work was laid on it as glass pills, the name, one line
+ * (no number: the owner found the title said enough). */
 const workRows = () => CASES.map((c, i) => `
-    <a class="case rise" style="--i:${Math.min(i, 2)}" ${link(c)}>
-        <span class="shot">${shot(c, i > 1)}</span>
-        <span class="info">
-            <span class="body">
-                <span class="name brand">${esc(c.name)}</span>
-                <span class="metric"${tickAttrs(c.stat)}>${esc(ticked(c.stat))}</span>
-                <span class="intro">${esc(c.intro)}</span>
-                ${tags(c)}
-            </span>
-            <span class="go">Read the case study ${GO}</span>
-        </span>
+    <a class="case rise" style="--i:${i % 3}" ${link(c)}>
+        <span class="shot">${shot(c, i > 2)}${tags(c)}</span>
+        <span class="name"><span>${esc(c.name)}</span><span class="arr" aria-hidden="true">&rarr;</span></span>
+        <span class="line">${esc(c.title)}</span>
     </a>`).join('');
 
-/** A case study's own page. */
+/** A case study's own page, after Ramp's customer stories (the owner's reference): the picture
+ * full width with the headline and three numbers on it; then the story in a reading column on the
+ * left and the facts in a sticky column on the right; then the next case study. The top bar shows
+ * only the way back (site.css: body.on-case). */
 const casePage = (c) => {
     const next = CASES[(CASES.indexOf(c) + 1) % CASES.length];
+    const stat = ([n, what]) => `<div class="cs-stat"><b${tickAttrs(n)}>${esc(ticked(n))}</b><span>${esc(what)}</span></div>`;
     return `
-    <a class="back rise" href="#/work" data-go="work"><span>&larr;</span> All work</a>
-    <div class="head rise">
-        <div><h1>${esc(c.name)}<i>.</i></h1><p class="lede">${esc(c.title)}</p></div>
-        ${tags(c)}
+    <div class="cs-hero rise">
+        ${shot(c, false)}
+        <div class="cs-hero-copy">
+            <p class="cs-brand">${esc(c.name)}</p>
+            <h1>${esc(c.title)}</h1>
+            <div class="cs-stats">${c.stats.slice(0, 3).map(stat).join('')}</div>
+        </div>
     </div>
-    <div class="grid facts rise" style="--i:1">${c.facts.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
-    <div class="hero-shot rise" style="--i:2">${shot(c, false)}</div>
-    <div class="grid stats4 rise" style="--n:${c.stats.length}">${c.stats.map(([n, what]) => `<div class="stat"><span>${esc(what)}</span><b${tickAttrs(n)}>${esc(ticked(n))}</b></div>`).join('')}</div>
-    <div class="block split rise"><h2>The brief</h2><p>${esc(c.intro)} ${esc(c.challenge)}</p></div>
-    <div class="block split rise"><h2>What we did</h2><div class="grid did">${c.did.map(([name, line]) => `<div><span class="name brand">${esc(name)}</span><span class="line">${esc(line)}</span></div>`).join('')}</div></div>
-    <div class="block split rise"><h2>The result</h2><p>${esc(c.result)}</p></div>
+    <div class="cs-body">
+        <article class="cs-main">
+            <p class="cs-lead rise">${esc(c.intro)}</p>
+            <section class="cs-part rise"><p class="cs-label">The brief</p><h2>What had to change</h2><p>${esc(c.challenge)}</p></section>
+            <section class="cs-part rise"><p class="cs-label">What we did</p><h2>How the loop was built</h2><div class="did">${c.did.map(([name, line]) => `<div><span class="name">${esc(name)}</span><span class="line">${esc(line)}</span></div>`).join('')}</div></section>
+            <section class="cs-part rise"><p class="cs-label">The result</p><h2>What came out</h2><p>${esc(c.result)}</p>${c.stats[3] ? `<div class="cs-more">${stat(c.stats[3])}</div>` : ''}</section>
+        </article>
+        <aside class="cs-side">
+            <dl class="cs-facts">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>The work</dt><dd>${tags(c)}</dd></div></dl>
+            <div class="cs-cta"><p>Want this for your brand?</p><a class="cta-pill" href="#/contact" data-go="contact"><span>Book a call</span><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+        </aside>
+    </div>
     <a class="block next rise" ${link(next)}>
         <span class="shot">${shot(next, true)}</span>
-        <span class="info"><span class="line">Next case study</span><span class="name brand">${esc(next.name)}</span><span class="more">Read the case study <span>&rarr;</span></span></span>
-    </a>
-    <a class="block cta rise" href="#/contact" data-go="contact"><span class="brand">Want this for your brand?</span>${ARROW}</a>`;
+        <span class="info"><span class="quiet">Next case study</span><span class="name">${esc(next.name)}</span><span class="link">${LINK_ARROW} Read the case study</span></span>
+    </a>`;
 };
 
 /**
@@ -244,20 +273,27 @@ const hero = () => {
     for (const el of root.querySelectorAll('[data-split]')) split(el);
     root.style.setProperty('--words', String(w));
 
-    // scramble: the letters run through the studio's glyphs and settle from left to right
+    // scramble (the design system's ScrambleText): on hover the letters run through the studio's
+    // glyphs and settle from left to right. Only the label scrambles, not the number beside it
     const GLYPH = 'KTLG@#/_<>01*+';
     for (const a of root.querySelectorAll('[data-scramble]')) {
-        const text = a.textContent;
+        const label = a.querySelector('.lbl') || a;
+        const text = label.textContent;
         a.setAttribute('aria-label', text);
         let frame = 0;
         const run = () => {
             if (REDUCED.matches) return;
             cancelAnimationFrame(frame);
             const started = performance.now();
+            let last = 0;
             const step = (now) => {
-                const t = (now - started) / 420;
-                a.textContent = [...text].map((ch, i) => (ch === ' ' || i / text.length < t ? ch : GLYPH[(Math.random() * GLYPH.length) | 0])).join('');
-                if (t < 1) frame = requestAnimationFrame(step); else a.textContent = text;
+                const t = (now - started) / 520;
+                // a new glyph every 45 ms, not every frame, so it reads as letters, not noise
+                if (now - last > 45 || t >= 1) {
+                    last = now;
+                    label.textContent = [...text].map((ch, i) => (ch === ' ' || i / text.length < t * 1.15 - 0.1 ? ch : GLYPH[(Math.random() * GLYPH.length) | 0])).join('');
+                }
+                if (t < 1) frame = requestAnimationFrame(step); else label.textContent = text;
             };
             frame = requestAnimationFrame(step);
         };
@@ -269,125 +305,8 @@ const hero = () => {
     setInterval(() => document.body.classList.toggle('in-show', Boolean(window.demo?.director?.active)), 500);
 };
 
-// ---- the pictures on hover: an RGB split and a ripple, in WebGL --------------------------------
-/**
- * One small WebGL canvas, laid over whichever picture the pointer is on (a Work row, a case
- * study's big picture, the next case study). It draws the same picture, cropped as the page crops
- * it, split into its red, green and blue by how fast the pointer moves, with a faint ripple
- * round the pointer. It fades in on enter, out on leave, and stops drawing when it is out.
- * Not on touch screens and not with reduced motion: there the picture is simply the picture.
- */
-const hoverFx = () => {
-    if (REDUCED.matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const canvas = document.createElement('canvas');
-    canvas.className = 'fx-canvas';
-    canvas.setAttribute('aria-hidden', 'true');
-    const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: false });
-    if (!gl) return;
-    const shader = (type, src) => {
-        const sh = gl.createShader(type);
-        gl.shaderSource(sh, src);
-        gl.compileShader(sh);
-        return sh;
-    };
-    const program = gl.createProgram();
-    gl.attachShader(program, shader(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
-    gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `precision mediump float;
-varying vec2 v;uniform sampler2D t;uniform vec2 res,img,pos,mouse,vel;uniform float strength,time,zoom;
-vec2 cover(vec2 uv){float ra=res.x/res.y,ri=img.x/img.y;vec2 s=ra>ri?vec2(1.,ri/ra):vec2(ra/ri,1.);return clamp((1.-s)*pos+uv*s,0.,1.);}
-void main(){
-  vec2 uv=(v-.5)/zoom+.5;
-  vec2 d=uv-mouse;d.x*=res.x/res.y;float dist=length(d);
-  vec2 dir=dist>.0001?d/dist:vec2(0.);dir.x*=res.y/res.x;
-  uv+=dir*sin(dist*34.-time*5.)*exp(-dist*5.)*.005*strength;
-  vec2 shift=(vel*.5+vec2(.0025,.001))*strength;
-  float r=texture2D(t,cover(uv+shift)).r;float g=texture2D(t,cover(uv)).g;float b=texture2D(t,cover(uv-shift)).b;
-  gl_FragColor=vec4(r,g,b,1.);
-}`));
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
-    gl.useProgram(program);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(program, 'p');
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const u = Object.fromEntries(['t', 'res', 'img', 'pos', 'mouse', 'vel', 'strength', 'time', 'zoom'].map(n => [n, gl.getUniformLocation(program, n)]));
-    const textures = new Map();
-    const texture = (img) => {
-        if (textures.has(img.currentSrc || img.src)) return textures.get(img.currentSrc || img.src);
-        const tex = gl.createTexture();
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        for (const [k, val] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, val);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-        textures.set(img.currentSrc || img.src, tex);
-        return tex;
-    };
-    const position = (img) => {
-        const [x = '50%', y = '50%'] = (img.style.objectPosition || '50% 50%').split(/\s+/);
-        return [parseFloat(x) / 100, parseFloat(y) / 100];
-    };
-
-    let shot = null, img = null, frame = 0, strength = 0, target = 0;
-    const mouse = [0.5, 0.5], aim = [0.5, 0.5], vel = [0, 0];
-    const started = performance.now();
-    const draw = (now) => {
-        frame = 0;
-        if (!shot) return;
-        strength += (target - strength) * 0.12;
-        const nx = mouse[0] + (aim[0] - mouse[0]) * 0.18, ny = mouse[1] + (aim[1] - mouse[1]) * 0.18;
-        vel[0] = vel[0] * 0.86 + (nx - mouse[0]) * 0.5;
-        vel[1] = vel[1] * 0.86 + (ny - mouse[1]) * 0.5;
-        mouse[0] = nx; mouse[1] = ny;
-        const dpr = Math.min(1.5, devicePixelRatio || 1);
-        const w = Math.round(shot.clientWidth * dpr), h = Math.round(shot.clientHeight * dpr);
-        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-        gl.viewport(0, 0, w, h);
-        const zoom = new DOMMatrixReadOnly(getComputedStyle(img).transform === 'none' ? undefined : getComputedStyle(img).transform).a || 1;
-        gl.uniform2f(u.res, w, h);
-        gl.uniform2f(u.img, img.naturalWidth, img.naturalHeight);
-        gl.uniform2f(u.pos, ...position(img));
-        gl.uniform2f(u.mouse, mouse[0], mouse[1]);
-        gl.uniform2f(u.vel, Math.max(-0.012, Math.min(0.012, vel[0])), Math.max(-0.012, Math.min(0.012, vel[1])));
-        gl.uniform1f(u.strength, strength);
-        gl.uniform1f(u.time, (now - started) / 1000);
-        gl.uniform1f(u.zoom, zoom);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        canvas.style.opacity = String(Math.min(1, strength * 1.4));
-        if (target === 0 && strength < 0.02) { canvas.remove(); shot = null; return; }
-        frame = requestAnimationFrame(draw);
-    };
-    const SHOTS = '.case .shot, .next .shot, .hero-shot';
-    const hostOf = (el) => el?.closest?.('.case, .next, .hero-shot');
-    document.addEventListener('pointerover', (e) => {
-        const host = hostOf(e.target);
-        if (!host) return;
-        const s = host.matches('.hero-shot') ? host : host.querySelector(SHOTS);
-        const picture = s?.querySelector('img');
-        if (!picture?.complete || !picture.naturalWidth) return;
-        if (s !== shot) {
-            shot = s; img = picture; strength = 0;
-            vel[0] = vel[1] = 0;
-            gl.bindTexture(gl.TEXTURE_2D, texture(picture));
-            shot.append(canvas);
-        }
-        target = 1;
-        if (!frame) frame = requestAnimationFrame(draw);
-    });
-    document.addEventListener('pointerout', (e) => {
-        const host = hostOf(e.target);
-        if (host && !host.contains(/** @type {Node} */ (e.relatedTarget))) target = 0;
-    });
-    document.addEventListener('pointermove', (e) => {
-        if (!shot) return;
-        const r = shot.getBoundingClientRect();
-        aim[0] = (e.clientX - r.left) / r.width;
-        aim[1] = (e.clientY - r.top) / r.height;
-    }, { passive: true });
-};
-
 export class Pages {
-    /** Where we are: 'work', 'services', 'contact', 'work/<slug>', or null on the home page. */
+    /** Where we are: 'work', 'contact', 'work/<slug>', or null on the home page. */
     current = null;
 
     /** Called with true once a page covers the home page, and false as it starts to leave. */
@@ -398,13 +317,24 @@ export class Pages {
         this.scroller = document.querySelector('#page .scroller');
         this.sections = new Map([...document.querySelectorAll('#page section[data-page]')].map(s => [s.dataset.page, s]));
         this.sections.get('work').querySelector('.rows').innerHTML = workRows();
-        const services = this.sections.get('services');
-        services.querySelector('.logos').innerHTML = logoGrid();
-        services.querySelector('.moves').innerHTML = movesHtml();
-        services.querySelector('.outcomes').innerHTML = outcomesHtml();
-        services.querySelector('.engines').innerHTML = enginesHtml();
-        services.querySelector('[data-pitch]').textContent = 'We take your product and build it into autonomous loops of cataloging. Four moves, then outcomes you can see.';
-        this.sections.get('contact').querySelector('.marquee-track').innerHTML = logoDrift();
+        // the chromatic split on every card picture (src/shared/rgb-hover.js)
+        startRgbHover();
+        // Get in touch: a few of the brands we have worked with, as logos in soft-fill cells under the
+        // heading (the owner found the list of all 42 names too much: "you've just named a bunch of things")
+        const brandList = document.querySelector('#page .brand-list');
+        if (brandList) {
+            brandList.innerHTML = CONTACT_BRANDS.map(file => BRANDS.find(b => b[0] === file)).filter(Boolean)
+                .map(b => `<li>${brandLogo(b, '', true)}</li>`).join('');
+            startBrandSwap(brandList);
+        }
+        // near the end of a page the scroll settles on the footer, or back off it
+        footSnap(this.scroller, () => document.querySelector('#page .foot'));
+        // a small line icon beside each nav link, drawn in on hover
+        addNavIcons(document.querySelectorAll('#nav a, #page .top nav a'));
+        // the field of dots behind the band at the foot of every page
+        const dots = document.querySelector('#page .band-dots');
+        if (dots) mountDotField(dots);
+        // back to the top, from the footer
 
         // the menu: on phones (and on a page's top bar in a narrow window) the nav as a full-screen sheet
         this.menuButton = document.getElementById('menu');
@@ -433,7 +363,6 @@ export class Pages {
         this.scroller.addEventListener('scroll', () => this._progress(), { passive: true });
 
         hero();
-        hoverFx();
         window.addEventListener('hashchange', () => this.go(this._fromAddress()));
 
         // things on a page rise in as they are scrolled to, one after another
@@ -442,7 +371,6 @@ export class Pages {
                 if (!entry.isIntersecting) continue;
                 entry.target.classList.add('seen');
                 this.seen.unobserve(entry.target);
-                for (const n of entry.target.querySelectorAll('[data-count]')) this._count(n);
                 for (const n of entry.target.querySelectorAll('[data-tick]')) runTick(n);
             }
             // A thing waits 48px below its place (`.rise` in site.css) and is measured there. With
@@ -452,12 +380,37 @@ export class Pages {
 
         // the form goes nowhere yet: it thanks the sender and stops there
         for (const form of document.querySelectorAll('#page form')) {
+            // a field left empty or filled in wrong says so under itself, in words (the browser's own
+            // bubbles are off: `novalidate`), and stops saying it as soon as it is typed in
+            const say = (input, text) => {
+                const field = input.closest('.field');
+                let note = field.querySelector('.err');
+                if (!note) {
+                    note = document.createElement('span');
+                    note.className = 'err';
+                    note.id = `err-${input.name}`;
+                    note.setAttribute('aria-live', 'polite');
+                    field.append(note);
+                    input.setAttribute('aria-describedby', note.id);
+                }
+                note.textContent = text;
+                field.classList.toggle('bad', Boolean(text));
+                if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+            };
+            form.addEventListener('input', (e) => {
+                const input = /** @type {HTMLInputElement} */ (e.target);
+                if (input.closest?.('.field.bad')) say(input, '');
+            });
             form.addEventListener('submit', (e) => {
                 e.preventDefault();
-                if (!form.checkValidity()) {
-                    form.querySelector(':invalid')?.focus();
-                    return;
+                let first = null;
+                for (const input of form.querySelectorAll('input[required]')) {
+                    const v = input.validity;
+                    const text = v.valid ? '' : v.valueMissing ? MISSING[input.name] ?? 'Fill this in' : 'Check the email, like you@yourbrand.com';
+                    say(input, text);
+                    if (text) first ??= input;
                 }
+                if (first) { first.focus(); return; }
                 form.classList.add('sent');
             });
         }
@@ -494,11 +447,13 @@ export class Pages {
 
     _fromAddress() {
         const route = location.hash.replace(/^#\/?/, '');
+        // What we do is its own page now (/what-we-do, with the Warehouse inside it)
+        if (route === 'services') { location.replace('/what-we-do'); return 'home'; }
         return this._valid(route) ? route : 'home';
     }
 
     /**
-     * @param {string} route - 'work', 'services', 'contact', 'work/<slug>' or 'home'.
+     * @param {string} route - 'work', 'contact', 'work/<slug>' or 'home'.
      * @param {boolean} [instant] - Without the sheet, as when the address opens on a page.
      */
     go(route, instant = false) {
@@ -556,23 +511,26 @@ export class Pages {
                 this.seen.unobserve(item);
                 this.seen.observe(item);
             }
-            section.querySelector('form')?.classList.remove('sent');
+            const form = section.querySelector('form');
+            form?.classList.remove('sent');
+            for (const field of form?.querySelectorAll('.field.bad') ?? []) { field.classList.remove('bad'); field.querySelector('.err').textContent = ''; }
         }
         this.scroller.scrollTop = 0;
         this.body.classList.toggle('on-case', name === 'case');
+        this.body.classList.toggle('on-contact', name === 'contact');
+        // the way back in the top bar: to Work from a case study, home from Get in touch
+        const back = document.querySelector('#page .top-back');
+        if (back) {
+            const home = name === 'contact';
+            back.dataset.go = home ? 'home' : 'work';
+            back.setAttribute('href', home ? './' : '#/work');
+            back.querySelector('.top-back-label').textContent = home ? 'Home' : 'All work';
+        }
+        for (const item of this.scroller.querySelectorAll('.band, .foot')) {
+            item.classList.remove('seen');
+            this.seen.unobserve(item);
+            this.seen.observe(item);
+        }
         this._progress();
-    }
-
-    /** Count a number up to what it says, when it is first seen. */
-    _count(node) {
-        const end = Number(node.dataset.count);
-        const started = performance.now();
-        const step = (now) => {
-            const t = Math.min(1, (now - started) / 1400);
-            const eased = 1 - (1 - t) ** 4;
-            node.textContent = Math.round(end * eased).toLocaleString('en-US');
-            if (t < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
     }
 }

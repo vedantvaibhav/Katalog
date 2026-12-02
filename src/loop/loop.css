@@ -1,13 +1,208 @@
-/* The loop page's own bits: Lenis, the goal slider, the scroll-lit pitch. */
+/* /loop's own styles: Lenis, the wheel's words and its six scenes, the held board (1 → 3 → 300 →
+   1) with its count and line under it, the platforms row, and the proof's cells. White, after
+   src/shared/tokens.css; orange is the one accent (the board's count, one thing in a scene).
+   Corners keep to the rules: 10px (pictures, soft cards), 999px (pills), 50% (round things), 6px
+   (thumbnails); a tile on the board's grid is square, as the canvas draws them. */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
 
-.loop-range { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; cursor: pointer; }
-.loop-range::-webkit-slider-runnable-track { height: 1px; background: rgba(246,239,230,.25); }
-.loop-range::-moz-range-track { height: 1px; background: rgba(246,239,230,.25); }
-.loop-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; background: #ff5b0f; box-shadow: 0 0 0 6px rgba(255,91,15,.18), 0 0 22px rgba(255,91,15,.8); }
-.loop-range::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: #ff5b0f; box-shadow: 0 0 0 6px rgba(255,91,15,.18), 0 0 22px rgba(255,91,15,.8); }
-.loop-range:focus-visible { outline: 1px solid #ff5b0f; outline-offset: 4px; }
-.btn:disabled { cursor: default; }
+/* ---- the wheel's words (Wheel.jsx) ----
+   The opening words sit in the middle of the ring at every width, so they are small (16px and
+   15px: no smaller than body copy). Wheel.jsx puts them at the ring's middle and keeps them no
+   wider than its inside; in a ring too small for all of them (a very low window) the line under
+   the headline is left out. A stage's line is 24px on phones so the longest of the six stays on
+   two lines at 360px wide. */
+.lp-wheel-centre { position: absolute; left: 50%; top: 50%; width: min(300px, 50vw); transform: translate(-50%, -50%); text-align: center; pointer-events: none; }
+.lp-wheel-centre.is-tight .lp-wheel-p { display: none; }
+/* the page's name over the opening words (the owner, 2 Dec 2026: the loop is "The CRO loop") */
+.lp-wheel-k { margin-bottom: 8px; font: 500 13px/1 Geist, sans-serif; letter-spacing: 0.01em; color: var(--orange-ink); }
+.lp-still-k { margin-bottom: 12px; color: var(--orange-ink); font-weight: 500; }
+.lp-wheel-h { font: 500 16px/1.3 Geist, sans-serif; color: var(--ink); text-wrap: balance; }
+.lp-wheel-p { margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--body); text-wrap: balance; }
+.lp-wheel-line { margin-top: 12px; font: 300 clamp(28px, 2.9vw, 44px)/1.08 Geist, sans-serif; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+@media (max-width: 759px) { .lp-wheel-line { font-size: 24px; } }
+
+/* a stage's words, and a cut's under the board: keyed, so each new one fades up */
+.lp-swap { animation: lp-swap .32s var(--ease) both; }
+@keyframes lp-swap { from { opacity: 0; transform: translateY(10px); } }
+
+/* a circle of the wheel: a round window on its scene */
+.lp-dot { overflow: hidden; border-radius: 50%; background: var(--fill); }
+.lp-dot-still { position: relative; width: 200px; height: 200px; }
+
+/* ---- the wheel's scenes (Scenes.jsx): a 400 x 400 drawing, scaled to its circle. At rest each
+   is a still of its end; `.is-live` on the circle (the one in place) runs its loop, which starts
+   and ends on that still ---- */
+.sc { position: absolute; left: 0; top: 0; width: 400px; height: 400px; transform-origin: 0 0; pointer-events: none; font-family: Geist, sans-serif; color: var(--ink); }
+.sc div, .sc p, .sc i, .sc span, .sc svg { position: absolute; margin: 0; }
+.sc-pic { border-radius: 6px; background-color: #e6e4e0; background-size: cover; background-position: center; }
+
+/* 1 send: the product, a frame round it, a scan line across it */
+.sc1-card { left: 116px; top: 95px; width: 168px; height: 210px; border-radius: 10px; }
+.sc1-frame { left: 98px; top: 77px; width: 204px; height: 246px; }
+.sc1-scan { left: 104px; top: 89px; width: 192px; height: 2px; border-radius: 999px; background: var(--orange); transform: translateY(84px); }
+.is-live .sc1-card { animation: sc1-card 7s var(--ease) infinite; }
+.is-live .sc1-frame { animation: sc1-frame 7s var(--ease) infinite; }
+.is-live .sc1-scan { animation: sc1-scan 7s ease-in-out infinite; }
+@keyframes sc1-card { 0%, 3% { opacity: 1; transform: none; } 7% { opacity: 0; transform: translateY(14px); } 7.01% { opacity: 0; transform: translateY(-90px); } 19%, 100% { opacity: 1; transform: none; } }
+@keyframes sc1-frame { 0%, 2% { opacity: 1; transform: none; } 6%, 17% { opacity: 0; transform: scale(1.08); } 25%, 100% { opacity: 1; transform: none; } }
+@keyframes sc1-scan { 0% { opacity: 1; transform: translateY(84px); } 4%, 23% { opacity: 0; transform: translateY(4px); } 27% { opacity: 1; transform: translateY(4px); } 52% { opacity: 1; transform: translateY(218px); } 80% { opacity: 1; transform: translateY(4px); } 100% { opacity: 1; transform: translateY(84px); } }
+
+/* 2 goal: a two-way switch */
+.sc2-box { left: 68px; top: 118px; width: 264px; height: 164px; border-radius: 10px; background: #fff; }
+.sc2-pill { left: 8px; top: 8px; width: 248px; height: 72px; border-radius: 999px; background: var(--ink); }
+.sc2-pill i { right: 24px; top: 31px; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
+.sc2-row { left: 32px; height: 72px; font-size: 26px; line-height: 72px; letter-spacing: -0.01em; white-space: nowrap; }
+.sc2-a { top: 8px; color: #fff; }
+.sc2-b { top: 84px; color: var(--quiet); }
+.is-live .sc2-pill { animation: sc2-pill 6.5s var(--swap) infinite; }
+.is-live .sc2-a { animation: sc2-a 6.5s var(--swap) infinite; }
+.is-live .sc2-b { animation: sc2-b 6.5s var(--swap) infinite; }
+@keyframes sc2-pill { 0%, 9% { transform: none; } 17%, 33% { transform: translateY(76px); } 43%, 100% { transform: none; } }
+@keyframes sc2-a { 0%, 9% { color: #fff; } 17%, 33% { color: var(--quiet); } 43%, 100% { color: #fff; } }
+@keyframes sc2-b { 0%, 9% { color: var(--quiet); } 17%, 33% { color: #fff; } 43%, 100% { color: var(--quiet); } }
+
+/* 3 make: one picture, then nine */
+.sc3-src { z-index: 2; }
+.is-live .sc3-tile { animation: sc3-tile 6.5s var(--ease) infinite; }
+.is-live .sc3-src { animation: sc3-src 6.5s var(--swap) infinite; }
+@keyframes sc3-tile { 0%, 2% { opacity: 1; transform: none; } 6%, 21% { opacity: 0; transform: scale(.6); } 27%, 100% { opacity: 1; transform: none; } }
+@keyframes sc3-src { 0%, 5% { transform: none; } 13%, 20% { transform: scale(2.25); } 29%, 100% { transform: none; } }
+
+/* 4 check: a picture off the pile, three ticks: AI, AI, a person (the orange one) */
+.sc4-card { left: 60px; top: 112px; width: 136px; height: 170px; border-radius: 10px; overflow: hidden; z-index: 2; }
+.sc4-back { left: 68px; top: 102px; width: 120px; height: 150px; border-radius: 10px; background: #fff; opacity: .9; }
+.sc4-back2 { left: 76px; top: 93px; width: 104px; height: 130px; opacity: .55; }
+.sc4-next { inset: 0; border-radius: 0; opacity: 0; }
+/* (the labels are 22px so they are still 12px in the smallest circle that plays, on a 360px phone) */
+.sc4-row { left: 210px; width: 138px; height: 46px; border-radius: 999px; background: #fff; padding-left: 18px; font-size: 22px; line-height: 46px; }
+.sc4-r1 { top: 120px; }
+.sc4-r2 { top: 176px; }
+.sc4-r3 { top: 232px; }
+.sc4-row span { right: 8px; top: 8px; width: 30px; height: 30px; border-radius: 50%; background-color: var(--ink); }
+.sc4-r3 span { background-color: var(--orange); }
+.sc4-row svg { left: 0; top: 0; width: 30px; height: 30px; }
+.sc4-row path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.is-live .sc4-r1 span { animation: sc4-t1 6s var(--ease) infinite; }
+.is-live .sc4-r2 span { animation: sc4-t2 6s var(--ease) infinite; }
+.is-live .sc4-r3 span { animation: sc4-t3 6s var(--ease) infinite; }
+.is-live .sc4-r1 path { animation: sc4-c1 6s var(--ease) infinite; }
+.is-live .sc4-r2 path { animation: sc4-c2 6s var(--ease) infinite; }
+.is-live .sc4-r3 path { animation: sc4-c3 6s var(--ease) infinite; }
+.is-live .sc4-n1 { animation: sc4-n1 18s linear infinite; }
+.is-live .sc4-n2 { animation: sc4-n2 18s linear infinite; }
+@keyframes sc4-t1 { 0%, 2% { background-color: var(--ink); transform: none; } 6%, 14% { background-color: #dddbd7; transform: scale(.86); } 19% { background-color: var(--ink); transform: scale(1.14); } 24%, 100% { background-color: var(--ink); transform: none; } }
+@keyframes sc4-t2 { 0%, 2% { background-color: var(--ink); transform: none; } 6%, 27% { background-color: #dddbd7; transform: scale(.86); } 32% { background-color: var(--ink); transform: scale(1.14); } 37%, 100% { background-color: var(--ink); transform: none; } }
+@keyframes sc4-t3 { 0%, 2% { background-color: var(--orange); transform: none; } 6%, 42% { background-color: #dddbd7; transform: scale(.86); } 47% { background-color: var(--orange); transform: scale(1.14); } 52%, 100% { background-color: var(--orange); transform: none; } }
+@keyframes sc4-c1 { 0%, 2% { stroke-dashoffset: 0; } 5%, 15% { stroke-dashoffset: 1; } 22%, 100% { stroke-dashoffset: 0; } }
+@keyframes sc4-c2 { 0%, 2% { stroke-dashoffset: 0; } 5%, 28% { stroke-dashoffset: 1; } 35%, 100% { stroke-dashoffset: 0; } }
+@keyframes sc4-c3 { 0%, 2% { stroke-dashoffset: 0; } 5%, 43% { stroke-dashoffset: 1; } 50%, 100% { stroke-dashoffset: 0; } }
+@keyframes sc4-n1 { 0%, 33.3% { opacity: 0; } 34.8%, 66.6% { opacity: 1; } 68.1%, 100% { opacity: 0; } }
+@keyframes sc4-n2 { 0%, 66.6% { opacity: 0; } 68.1%, 98.5% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 5 live: three pictures and their bars; one pulls ahead */
+.sc5-live { left: 154px; top: 48px; width: 92px; height: 34px; border-radius: 999px; background: #fff; padding-left: 35px; font-size: 22px; line-height: 34px; }
+.sc5-live i { left: 15px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
+.sc5-bar { bottom: 174px; width: 76px; border-radius: 6px; background-color: #fff; }
+.sc5-b1 { left: 70px; height: 58px; }
+.sc5-b2 { left: 162px; height: 128px; background-color: var(--orange); }
+.sc5-b3 { left: 254px; height: 82px; }
+.is-live .sc5-live i { animation: sc5-dot 1.3s ease-in-out infinite alternate; }
+.is-live .sc5-b1, .is-live .sc5-b3 { animation: sc5-lose 6.5s var(--ease) infinite; }
+.is-live .sc5-b2 { animation: sc5-win 6.5s var(--ease) infinite; }
+@keyframes sc5-dot { from { opacity: 1; } to { opacity: .25; } }
+@keyframes sc5-lose { 0%, 3% { clip-path: inset(0 0 0 0 round 6px); } 8%, 12% { clip-path: inset(92% 0 0 0 round 6px); } 30% { clip-path: inset(40% 0 0 0 round 6px); } 52%, 100% { clip-path: inset(0 0 0 0 round 6px); } }
+@keyframes sc5-win { 0%, 3% { clip-path: inset(0 0 0 0 round 6px); background-color: var(--orange); } 8%, 12% { clip-path: inset(96% 0 0 0 round 6px); background-color: #fff; } 30% { clip-path: inset(72% 0 0 0 round 6px); background-color: #fff; } 36% { clip-path: inset(66% 0 0 0 round 6px); background-color: #fff; } 54%, 100% { clip-path: inset(0 0 0 0 round 6px); background-color: var(--orange); } }
+
+/* 6 again: the winner filed on the shelf, inside the loop arrow */
+.sc6-ring { left: 0; top: 0; width: 400px; height: 400px; transform-origin: 200px 200px; animation: sc6-turn 16s linear infinite paused; }
+.is-live .sc6-ring { animation-play-state: running; }
+.sc6-shelf { left: 103px; width: 194px; height: 3px; border-radius: 999px; background: rgba(20, 20, 20, .16); }
+.sc6-kept { opacity: .45; }
+.sc6-win { z-index: 2; }
+/* the winner has left its shelf for the board (hand.js) */
+.is-given .sc6-win { visibility: hidden; }
+.sc6-win i { right: -5px; top: -5px; width: 13px; height: 13px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 2.5px var(--fill); }
+.is-live .sc6-win { animation: sc6-win 7s var(--swap) infinite; }
+.is-live .sc6-win i { animation: sc6-dot 7s var(--ease) infinite; }
+@keyframes sc6-turn { to { transform: rotate(360deg); } }
+@keyframes sc6-win { 0%, 2% { opacity: 1; transform: none; } 5% { opacity: 0; transform: none; } 5.01% { opacity: 0; transform: translate(-69px, -52px) scale(2.3); } 10%, 19% { opacity: 1; transform: translate(-69px, -52px) scale(2.3); } 31%, 100% { opacity: 1; transform: none; } }
+@keyframes sc6-dot { 0%, 2% { transform: none; } 5%, 31% { transform: scale(0); } 36% { transform: scale(1.35); } 41%, 100% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) { .sc *, .sc6-ring { animation: none !important; } }
+
+/* ---- the headline over the board: close under the wheel's scene. On phones it is a little
+   smaller than a page headline so it stays on two lines ---- */
+.lp-after-wheel { padding-top: clamp(28px, 3.2vw, 56px); }
+@media (max-width: 479px) { .lp-compete-h { font-size: clamp(27px, 7.6vw, 32px); } }
+
+/* ---- the board, held: the board on top, its count and line under it, both on one width. The
+   words have a fixed height (--lp-words) and the board takes what is left of the screen, so the
+   two never meet. `.lp-fit` carries the numbers; the platforms row under the scene uses the same
+   width. Nothing is clipped: the control comes down into the board from the wheel above it ---- */
+.lp-fit { --lp-pad: clamp(24px, 4.5svh, 56px); --lp-words: 104px; --lp-gap: 26px; --lp-ratio: 5 / 3; }
+.lp-stack, .lp-plat { width: min(100%, calc((100svh - 2 * var(--lp-pad) - var(--lp-words) - var(--lp-gap)) * var(--lp-ratio))); margin-left: auto; margin-right: auto; }
+.lp-stack { container-type: inline-size; }
+.lp-held { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; padding: var(--lp-pad) var(--edge); max-width: 1560px; margin: 0 auto; pointer-events: none; }
+/* the board: 300 tiles of about 4:5 on one canvas (painter.js): 25 x 12, and 20 x 15 on phones */
+.lp-board { position: relative; width: 100%; aspect-ratio: 5 / 3; }
+.lp-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lp-seed { position: absolute; left: 0; top: 0; z-index: 3; overflow: hidden; background-color: var(--fill); background-repeat: no-repeat; will-change: transform; }
+.lp-ctrl { z-index: 5; }
+.lp-win { z-index: 4; }
+/* the words: the count and one line beside it, on one baseline; both sized from the board's width
+   (cqw), so the line stays on one line at every desktop width */
+.lp-words { margin-top: var(--lp-gap); height: var(--lp-words); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(16px, 3cqw, 40px); align-items: baseline; align-content: end; }
+.lp-count { width: 1.76em; font: 300 clamp(56px, 10cqw, 104px)/.8 Geist, sans-serif; letter-spacing: -0.045em; color: var(--orange); font-variant-numeric: tabular-nums; }
+.lp-words-swap { min-width: 0; }
+.lp-held-h { font: 300 clamp(22px, 3.7cqw, 40px)/1.08 Geist, sans-serif; letter-spacing: -0.03em; color: var(--ink); }
+
+/* the still (reduced motion): the board, then the six steps as cells */
+.lp-after-h { margin-top: clamp(40px, 4.4vw, 64px); }
+.lp-still { display: grid; gap: 24px; justify-items: start; }
+.lp-still .lp-board { max-width: 1100px; }
+.lp-cuts { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lp-count-sm { font: 300 40px/1 Geist, sans-serif; letter-spacing: -0.03em; color: var(--orange); font-variant-numeric: tabular-nums; }
+@media (min-width: 760px) { .lp-cuts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---- tested where you sell: one quiet row under the board, on the board's width. Where the
+   screen is taller than the board and its words need (phones, a narrow tall window), the held
+   scene has white left over under the words: the row moves up into it (--lp-over is half of what
+   is left over), so it always sits just under the words ---- */
+.lp-plat-wrap { --lp-over: calc((100svh - 2 * var(--lp-pad) - (min(100vw, 1560px) - 2 * var(--edge)) / (var(--lp-ratio)) - var(--lp-gap) - var(--lp-words)) / 2);
+    position: relative; z-index: 1; padding: 0 var(--edge); max-width: 1560px; margin: calc(10px - max(0px, var(--lp-over))) auto 0; }
+/* under the still board (reduced motion) it is a plain row on the page's width */
+.lp-plat-wrap.is-still { margin-top: 28px; }
+.is-still .lp-plat { width: 100%; }
+.lp-plat { display: flex; flex-wrap: wrap; align-items: center; gap: 14px clamp(20px, 2.4vw, 36px); }
+.lp-plat-label { font-size: 13px; line-height: 1.4; color: var(--quiet); }
+.lp-plat-list { display: flex; flex-wrap: wrap; align-items: center; gap: 14px clamp(16px, 1.7vw, 26px); margin: 0; padding: 0; list-style: none; }
+.lp-plat-item { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; line-height: 1; color: rgba(20, 20, 20, .7); transition: color .2s var(--ease); }
+.lp-plat-item:hover { color: var(--ink); }
+.lp-plat-item svg { flex: none; width: 22px; height: 22px; fill: currentColor; }
+
+/* ---- the proof: stats as hairline cells ---- */
+.lp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lp-stats > :last-child { grid-column: span 2; }
+.lp-stat { padding: clamp(20px, 1.8vw, 28px); }
+.lp-stat-n { display: block; font: 300 clamp(44px, 4.2vw, 68px)/1 Geist, sans-serif; letter-spacing: -0.035em; color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (min-width: 1024px) {
+    .lp-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .lp-stats > :last-child { grid-column: auto; }
+}
+
+/* ---- phones: the nearly square board; the count, then the line under it ---- */
+@media (max-width: 759px) {
+    .lp-fit { --lp-pad: 20px; --lp-words: 124px; --lp-gap: 18px; --lp-ratio: 80 / 75; }
+    .lp-board { aspect-ratio: 80 / 75; }
+    .lp-words { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+    .lp-count { width: auto; font-size: 56px; }
+    .lp-words-swap { margin-top: 12px; }
+    .lp-held-h { font-size: 26px; text-wrap: balance; }
+    .lp-plat-label { flex-basis: 100%; }
+}
+
+/* under an intro: the same on /what-we-do (kept here rather than as a Tailwind utility: the dev server's Tailwind only knows the classes its content list had when it started) */
+.lp-mt-12 { margin-top: clamp(40px, 4.4vw, 64px); }

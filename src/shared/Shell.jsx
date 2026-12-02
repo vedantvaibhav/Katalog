@@ -1,36 +1,73 @@
-// The frame every React page sits in: the top bar (scrolls with its page, as on the home's pages),
-// the page, the footer. Pages pass `current` so the nav shows where you are, in cream, not orange.
-import { useEffect, useState } from 'react';
+// The frame every React page sits in, white after zypsy.com: the top bar (scrolls with its page),
+// the page and the band on one white sheet, and the footer card held underneath it. Pages
+// pass `current` (a NAV href) so the nav marks where you are: ink with a small orange dot before it.
+import { useEffect, useRef, useState } from 'react';
 import { Mark } from './Mark.jsx';
 import { NAV, NAME } from './copy.js';
+import { NAV_ICONS } from './nav-icons.js';
+import { startRgbHover } from './rgb-hover.js';
+import { footSnap } from './foot-snap.js';
 
-export function TopBar({ current }) {
-    const [open, setOpen] = useState(false);
-    useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; }, [open]);
+// the footer's list: the nav (CRO and the Warehouse are in it now, after What we do)
+const FOOT_NAV = NAV;
+import { mountDotField } from './dot-field.js';
+
+// The top bar sits exactly where the home's does (src/site.css `.top`, `.logo`): the logo's top and
+// the nav's top 18px down, the mark 26px, KTLG 16px, the nav 16px/1.3. Styles: `.tb-*` in tokens.css.
+function Logo() {
     return (
-        <header className="relative z-40">
-            <div className="wrap flex items-center justify-between py-4">
-                <a href="/" className="flex items-center gap-3 text-orange" aria-label={`${NAME}, home`}>
-                    <Mark className="h-8 w-8" />
-                    <span className="font-sans text-[15px] tracking-tight text-cream-2"><span className="text-cream">catalog</span><span className="text-orange">@</span>ktlg</span>
-                </a>
-                <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
-                    {NAV.slice(1).map((l) => (
-                        <a key={l.href} href={l.href} className={`brand text-[24px] transition-colors ${current === l.href ? 'text-cream' : 'text-cream-3 hover:text-orange'}`}>{l.label}</a>
-                    ))}
-                </nav>
-                <button className="brand text-[24px] text-cream md:hidden" onClick={() => setOpen(true)} aria-label="Menu">Menu</button>
-            </div>
+        <a href="/" className="tb-logo" aria-label={`${NAME}, home`}>
+            <Mark className="tb-mark" />
+            <span className="tb-name">{NAME}</span>
+        </a>
+    );
+}
+
+// `back` ({ href, label, onClick? }): in the nav's place, only a way back ("← Journal"), at every
+// width (it replaces Menu on phones). A journal post uses it; every other page keeps the nav.
+function BackLink({ href, label, onClick }) {
+    return (
+        <a href={href} onClick={onClick} className="tb-back"><span aria-hidden="true">←</span> {label}</a>
+    );
+}
+
+export function TopBar({ current, back }) {
+    const [open, setOpen] = useState(false);
+    useEffect(() => {
+        document.body.style.overflow = open ? 'hidden' : '';
+        if (!open) return;
+        const k = (e) => e.key === 'Escape' && setOpen(false);
+        addEventListener('keydown', k);
+        return () => removeEventListener('keydown', k);
+    }, [open]);
+    return (
+        back ? (
+            <header className="tb">
+                <Logo />
+                <BackLink {...back} />
+            </header>
+        ) : <header className="tb">
+            <Logo />
+            <nav className="tb-nav" aria-label="Main">
+                {NAV.map((l) => (
+                    <a key={l.href} href={l.href} aria-current={current === l.href ? 'page' : undefined}>
+                        {NAV_ICONS[l.label] && <span className="nav-ic-wrap" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NAV_ICONS[l.label] }} />}
+                        {l.label}
+                    </a>
+                ))}
+            </nav>
+            <button type="button" className="tb-menu" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="menu">Menu</button>
             {open && (
-                <div className="fixed inset-0 z-50 flex flex-col bg-night/95 backdrop-blur-xl">
-                    <div className="wrap flex items-center justify-between py-4">
-                        <span className="text-orange"><Mark className="h-8 w-8" /></span>
-                        <button className="brand text-[24px] text-cream" onClick={() => setOpen(false)}>Close</button>
+                <div id="menu" className="fixed inset-0 z-50 flex flex-col bg-paper" role="dialog" aria-modal="true" aria-label="Menu">
+                    <div className="tb">
+                        <Logo />
+                        <button type="button" className="tb-menu" onClick={() => setOpen(false)} autoFocus>Close</button>
                     </div>
-                    <nav className="wrap mt-8 flex flex-col gap-2" aria-label="Menu">
+                    <nav className="mt-10 flex w-full flex-col px-[var(--edge)]" aria-label="Menu">
                         {NAV.map((l) => (
-                            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="brand flex items-baseline gap-3 text-[56px] text-cream">
-                                <span className="font-sans text-[13px] text-orange">{l.num}</span>{l.label}
+                            <a key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={current === l.href ? 'page' : undefined}
+                                className={`flex items-center gap-3 border-b border-hair py-3 text-[44px] font-light leading-[1.05] tracking-[-0.03em] ${current === l.href ? 'text-ink' : 'text-quiet'}`}>
+                                {current === l.href && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-orange" />}{l.label}
                             </a>
                         ))}
                     </nav>
@@ -40,29 +77,75 @@ export function TopBar({ current }) {
     );
 }
 
-export function Footer() {
+// The band each page ends on, before the footer: the loop drawn in ASCII (src/shared/dot-field.js)
+// turning slowly behind one line and a pill. The home's pages build the same thing in src/site.css.
+export function Band({ title = 'Start your loop.' }) {
+    const field = useRef(null);
+    useEffect(() => {
+        if (!field.current) return;
+        const stop = mountDotField(field.current);
+        return stop;
+    }, []);
     return (
-        <footer className="relative mt-[var(--gap)] overflow-hidden border-t border-line-dark">
-            <div className="wrap grid gap-8 py-12 md:grid-cols-[1fr_auto]">
-                <div>
-                    <p className="brand text-[clamp(56px,12vw,200px)] text-cream">catalog<span className="text-orange">@</span>ktlg</p>
-                    <p className="mt-4 max-w-md text-cream-2">Autonomous cataloging loops for brands that live on their pictures. A ShopOS studio.</p>
+        <section className="band" aria-labelledby="band-h">
+            <canvas ref={field} className="band-dots" aria-hidden="true" />
+            <div className="band-copy">
+                <p className="band-label">Get in touch</p>
+                <h2 id="band-h" className="band-h">{title}</h2>
+                <p className="band-line">Send one product. We'll make its first variations and test them against your control.</p>
+                <a href="/#/contact" className="band-cta">Book a call<span className="band-chip" aria-hidden="true"><svg width="15" height="13" viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span></a>
+            </div>
+        </section>
+    );
+}
+
+// The footer: dark, edge to edge (the owner's reference was only a starting point, 2 Dec 2026): all
+// the words on the left, the nav on the right, a faint KTLG along its foot, "A ShopOS studio" with the
+// ShopOS wordmark bottom right (the Design system link and the to-top button went: the owner, 2 Dec 2026). Held underneath the
+// page (sticky at the foot, z 0), which lifts off it at the end (`.sheet` above it is z 1 and opaque).
+export function Footer({ current }) {
+    return (
+        <footer className="foot">
+            <div className="foot-card">
+                <div className="foot-top">
+                    <nav aria-label="Footer" className="foot-nav">
+                        <ul>
+                            {FOOT_NAV.map((l) => <li key={l.href}><a href={l.href} aria-current={current === l.href ? 'page' : undefined}>{l.label}</a></li>)}
+                        </ul>
+                    </nav>
+                    <div className="foot-info">
+                        <Mark className="foot-mark" />
+                        <p className="foot-line">Conversion rate optimisation for catalog pictures.</p>
+                        <p className="foot-copy">© 2026 {NAME}</p>
+                    </div>
                 </div>
-                <nav className="flex flex-col gap-1 md:items-end" aria-label="Footer">
-                    {NAV.map((l) => <a key={l.href} href={l.href} className="brand text-[24px] text-cream-3 hover:text-orange">{l.label}</a>)}
-                    <a href="/design-system" className="brand text-[24px] text-cream-3 hover:text-orange">Design system</a>
-                </nav>
+                <div className="foot-base">
+                    <p className="foot-word" aria-hidden="true">{NAME}</p>
+                    <a className="foot-studio" href="https://shopos.ai" target="_blank" rel="noopener">
+                        <span>A ShopOS studio</span>
+                        <img src="/brand/shopos-wordmark.svg" alt="ShopOS" width="1116" height="261" loading="lazy" draggable="false" />
+                    </a>
+                </div>
             </div>
         </footer>
     );
 }
 
-export function Shell({ current, children }) {
+// `band`: the band's headline (default "Start your loop."), or false for none.
+// `back`: { href, label, onClick? } shows only a back link in the top bar instead of the nav.
+export function Shell({ current, band, back, children }) {
+    // the chromatic split on every card picture, page-wide (src/shared/rgb-hover.js)
+    useEffect(() => startRgbHover(), []);
+    // near the end of the page the scroll settles on the footer, or back off it (src/shared/foot-snap.js)
+    useEffect(() => footSnap(window, () => document.querySelector('footer.foot')), []);
     return (
-        <div className="grain relative min-h-screen">
-            <TopBar current={current} />
-            <main>{children}</main>
-            <Footer />
+        <div className="relative min-h-screen bg-paper">
+            <div className="sheet">
+                <TopBar current={current} back={back} />
+                <main>{children}</main>
+                {band !== false && <Band title={band || undefined} />}
+            </div>
+            <Footer current={current} />
         </div>
     );
 }

@@ -44,11 +44,3 @@ export const BRANDS = [
     ['landmark-group', "Landmark Group", 449, 99],
     ['aditya-birla-lifestyle-brands', "Aditya Birla Lifestyle Brands", 156, 152]
 ];
-
-/** The bigger names, which also drift past on Get in touch, in the order they pass. */
-export const DRIFTING = [
-    'shein', 'celio', 'van-heusen', 'calvin-klein', 'tommy-hilfiger', 'gap', 'armani-exchange', 'myntra',
-    'ajio', 'derby-jeans', 'lifestyle', 'max', 'nautica', 'lee-cooper', 'french-connection', 'libas',
-    'blackberrys', 'giva', 'wakefit', 'amazon-basics', 'nothing-phone', 'cred', 'the-bear-house', 'one8',
-    'agilitas', '6th-street', 'hamleys', 'mothercare'
-];

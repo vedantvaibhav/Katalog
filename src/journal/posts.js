@@ -1,11 +1,22 @@
 // The journal's posts: every content/journal/<slug>.md (files starting with "_" are drafts and
 // left out of a production build), with their front matter parsed here and their bodies rendered
-// with marked. Two blocks of our own sit in the markdown:
+// with marked. Fenced code gets a language label, a copy button and light colouring (highlight.js,
+// a few rules of our own); tables scroll inside their own box. Two blocks of our own sit in the
+// markdown:
 //   :::loop [title]        a highlighted callout card, closed by a line with ::: alone
 //   ...
 //   :::
 //   :::stat value | label  a big number tile (consecutive ones share a row)
 import { marked } from 'marked';
+import { highlight, langLabel } from './highlight.js';
+
+// A post can sit in a series (front matter `series: "Under the hood"`). Posts without one are the
+// first ten, filed as DEFAULT_SERIES. SERIES lists every series that has posts, in this order.
+export const DEFAULT_SERIES = 'Brands and pictures';
+const SERIES_ORDER = ['Conversion factory', 'Under the hood', DEFAULT_SERIES];
+
+// A post with no cover wears one of the home's garments (the rail's first frames, on the soft fill).
+const GARMENTS = ['trench', 'satin-dress', 'bomber', 'maxi-dress', 'puffer-gloss', 'wide-pants', 'swirl-dress', 'hood-puffer'];
 
 export const EMOTIONS = ['Joy', 'Trust', 'Desire', 'Calm', 'Wonder', 'Belonging', 'Anticipation', 'Surprise'];
 
@@ -90,6 +101,14 @@ function renderBody(body) {
         const t = /title="([^"]*)"/.exec(img) || /alt="([^"]*)"/.exec(img);
         return `<figure class="j-figure">${img.replace('<img ', '<img loading="lazy" decoding="async" ')}${t && t[1] ? `<figcaption>${t[1]}</figcaption>` : ''}</figure>`;
     });
+    // fenced code: a labelled block with a copy button; marked has escaped the code, so undo that
+    // before colouring (highlight escapes again). The button is wired in Post.jsx.
+    html = html.replace(/<pre><code(?: class="language-([^"]*)")?>([\s\S]*?)<\/code><\/pre>/g, (_, lang, code) => {
+        const raw = code.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\n$/, '');
+        return `<div class="j-code"><div class="j-code-bar"><span class="j-code-lang">${esc(langLabel(lang))}</span><button type="button" class="j-copy" data-copy>Copy</button></div><pre tabindex="0"><code>${highlight(raw, lang)}</code></pre></div>`;
+    });
+    // tables scroll inside their own box, never the page
+    html = html.replace(/<table>/g, '<div class="j-table" tabindex="0" role="region" aria-label="Table"><table>').replace(/<\/table>/g, '</table></div>');
     // section ids for the table of contents
     const toc = [];
     const seen = {};
@@ -125,6 +144,7 @@ function load() {
         const emotion = EMOTIONS.find((e) => e.toLowerCase() === String(data.emotion || '').toLowerCase()) || 'Wonder';
         posts.push({
             slug: slugify(data.slug || name.replace(/^_/, '')),
+            series: String(data.series || '').trim() || DEFAULT_SERIES,
             title: data.title || name,
             dek: data.dek || '',
             emotion,
@@ -137,13 +157,29 @@ function load() {
     }
     // drafts last, so a real post is always the featured one
     posts.sort((a, b) => (a.draft - b.draft) || (a.order - b.order) || a.title.localeCompare(b.title));
+    // each post's place in its own series, counted from the first
+    const bySeries = {};
+    for (const p of posts) if (!p.draft) (bySeries[p.series] ||= []).push(p);
+    for (const list of Object.values(bySeries)) list.forEach((p, i) => { p.part = i + 1; p.parts = list.length; });
+    // the nth post without a cover gets the nth garment, so neighbours differ
+    posts.filter((p) => !p.cover).forEach((p, i) => { p.garment = `/wardrobe/${GARMENTS[i % GARMENTS.length]}.webp`; });
     return posts;
 }
 
 export const POSTS = load();
+export const SERIES = [
+    ...SERIES_ORDER.filter((s) => POSTS.some((p) => p.series === s)),
+    ...[...new Set(POSTS.map((p) => p.series))].filter((s) => !SERIES_ORDER.includes(s))
+];
+export const seriesSlug = (s) => slugify(s);
+export const seriesFromSlug = (slug) => SERIES.find((s) => seriesSlug(s) === slug) || null;
 export const findPost = (slug) => POSTS.find((p) => p.slug === slug);
+/** The next read: the next part of the same series, or its first part after the last. */
 export function nextPost(slug) {
-    if (POSTS.length < 2) return null;
-    const i = POSTS.findIndex((p) => p.slug === slug);
-    return POSTS[(i + 1) % POSTS.length];
+    const post = findPost(slug);
+    if (!post) return null;
+    const list = POSTS.filter((p) => p.series === post.series && p.draft === post.draft);
+    if (list.length < 2) return null;
+    const i = list.findIndex((p) => p.slug === slug);
+    return list[(i + 1) % list.length];
 }

@@ -61,13 +61,16 @@ export function Wave({ className = '', color = '#ff5b0f', amp = 10, n = 3 }) {
     return <svg viewBox="0 0 100 60" preserveAspectRatio="none" className={className} aria-hidden="true"><path d={d} fill={color} /></svg>;
 }
 
-// Radial emotion map: six spokes, today's shape, and the feeling wanted glowing.
-export function EmotionMap({ scores, want, size = 300, animateIn = true }) {
+// Radial emotion map: six spokes, today's shape, and the feeling wanted glowing. `tone`: 'dark'
+// on the story cards, 'light' on the white page (Geist labels, ink hairlines).
+export function EmotionMap({ scores, want, size = 300, animateIn = true, tone = 'dark' }) {
+    const light = tone === 'light';
+    const hair = light ? 'rgba(20,20,20,.12)' : 'rgba(246,239,230,.14)';
     const reduce = useReducedMotion();
     const [t, setT] = useState(animateIn && !reduce ? 0 : 1);
     useEffect(() => {
         if (!animateIn || reduce) return;
-        const c = animate(0, 1, { duration: 1.6, ease: [0.19, 1, 0.22, 1], onUpdate: setT });
+        const c = animate(0, 1, { duration: light ? 0.6 : 1.6, ease: light ? [0.2, 0.7, 0.1, 1] : [0.19, 1, 0.22, 1], onUpdate: setT });
         return () => c.stop();
     }, []);
     const R = 40, cx = 50, cy = 50;
@@ -81,13 +84,15 @@ export function EmotionMap({ scores, want, size = 300, animateIn = true }) {
                 <radialGradient id="em-fill" cx="50%" cy="50%" r="50%"><stop offset="0%" stopColor="#ff8a3d" stopOpacity=".9" /><stop offset="100%" stopColor="#cc330a" stopOpacity=".55" /></radialGradient>
                 <radialGradient id="em-want"><stop offset="0%" stopColor="#ffb07a" /><stop offset="100%" stopColor="#ff5b0f" stopOpacity="0" /></radialGradient>
             </defs>
-            {[0.25, 0.5, 0.75, 1].map((k) => <circle key={k} cx={cx} cy={cy} r={R * k} fill="none" stroke="rgba(246,239,230,.14)" strokeWidth=".35" />)}
-            {FEELINGS.map((f, i) => { const [x, y] = pt(i, R); return <line key={f} x1={cx} y1={cy} x2={x} y2={y} stroke="rgba(246,239,230,.14)" strokeWidth=".35" />; })}
+            {[0.25, 0.5, 0.75, 1].map((k) => <circle key={k} cx={cx} cy={cy} r={R * k} fill="none" stroke={hair} strokeWidth=".35" />)}
+            {FEELINGS.map((f, i) => { const [x, y] = pt(i, R); return <line key={f} x1={cx} y1={cy} x2={x} y2={y} stroke={hair} strokeWidth=".35" />; })}
             <circle cx={wx} cy={wy} r={9} fill="url(#em-want)" opacity={0.9} />
-            <polygon points={poly} fill="url(#em-fill)" stroke="#ff5b0f" strokeWidth=".8" strokeLinejoin="round" />
+            <polygon points={poly} fill="url(#em-fill)" fillOpacity={light ? 0.75 : 1} stroke="#ff5b0f" strokeWidth=".8" strokeLinejoin="round" />
             {FEELINGS.map((f, i) => {
                 const [x, y] = pt(i, R + 8.5);
-                return <text key={f} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontFamily="Bebas Neue, sans-serif" fontSize="6.4" fill={f === want ? '#ff8a3d' : 'rgba(246,239,230,.75)'} letterSpacing=".2">{f.toUpperCase()}</text>;
+                return light
+                    ? <text key={f} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontFamily="Geist, sans-serif" fontSize="4.6" fill={f === want ? '#141414' : '#8a8a8a'} fontWeight={f === want ? 500 : 400}>{f}</text>
+                    : <text key={f} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontFamily="Bebas Neue, sans-serif" fontSize="6.4" fill={f === want ? '#ff8a3d' : 'rgba(246,239,230,.75)'} letterSpacing=".2">{f.toUpperCase()}</text>;
             })}
         </svg>
     );

@@ -11,7 +11,8 @@ import { Story } from './Story.jsx';
 import { hex } from './analyze.js';
 import { emotionScores, topFeelings, paletteMood, rankPictures, consistencyLines, directions, loopSize, summaryText, RECIPE, FEELINGS, FEELING_LINE, LEVEL_WORD } from './profile.js';
 import { savePNG } from './exportCard.js';
-import { EmotionMap, Burst, Sparkles } from './ui.jsx';
+import { EmotionMap } from './ui.jsx';
+import { Rise } from '../shared/Rise.jsx';
 
 function buildResult(items, agg, answers) {
     const scores = emotionScores(agg);
@@ -65,9 +66,9 @@ export default function App() {
     const restart = () => { images.forEach((im) => im.local && URL.revokeObjectURL(im.src)); setImages([]); setAnswers({}); setResult(null); setPhase('intro'); };
 
     return (
-        <Shell current="/audit">
+        <Shell current="/audit" band={phase === 'quiz' || phase === 'scan' ? false : undefined}>
             <AnimatePresence mode="wait">
-                <motion.div key={phase} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
+                <motion.div key={phase} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
                     {phase === 'intro' && <Intro images={images} setImages={setImages} onStart={(imgs) => { setImages(imgs); setPhase('quiz'); }} />}
                     {phase === 'quiz' && <Quiz answers={answers} setAnswers={setAnswers} onBack={() => setPhase('intro')} onDone={(a) => { if (a) setAnswers(a); setPhase('scan'); }} />}
                     {phase === 'scan' && <Scan images={images} onDone={(items, agg) => { setResult(buildResult(items, agg, answers)); setPhase('story'); }} />}
@@ -86,76 +87,102 @@ export default function App() {
 // The whole result on one page, under the story: for desktop, for scrolling back, for screen readers.
 function Summary({ r, onReplay, onRestart, onSave, onCopy, saveState, copyState }) {
     const want = r.answers.feeling;
+    const level = (v) => LEVEL_WORD[v > 0.78 ? 'signature' : v > 0.58 ? 'steady' : v > 0.38 ? 'free' : 'open'];
     return (
-        <section className="wrap relative pb-[var(--gap)] pt-6">
-            <Burst className="pointer-events-none absolute -right-16 top-0 h-56 w-56 opacity-[.12] md:h-96 md:w-96" />
-            <p className="brand relative text-[26px] text-cream-2">Your catalog feels like</p>
-            <h1 className="h-page relative"><span className="shimmer">{r.today}</span><span className="dot">.</span></h1>
-            <p className="relative mt-3 font-serif text-[28px] italic text-cream">{FEELING_LINE[r.today]}</p>
+        <div className="wrap relative pt-[clamp(32px,4vw,72px)]">
+            <div className="intro">
+                <Rise className="intro-h" now>
+                    <p className="t-meta mb-3">Your catalog feels like</p>
+                    <h1 className="hd-xl">{r.today}.</h1>
+                </Rise>
+                <Rise as="p" className="intro-p t-body" now i={1}>{FEELING_LINE[r.today]}</Rise>
+            </div>
 
-            <div className="hairgrid relative mt-8 md:grid-cols-2">
-                <div className="flex flex-col items-center p-5">
-                    <EmotionMap scores={r.scores} want={want} size={320} />
-                    <p className="mt-2 text-center text-[13px] text-cream-3">Your emotion map. The glow is where you want to be: {want.toLowerCase()}.</p>
-                </div>
-                <div className="flex flex-col p-5">
-                    <p className="h-section">{r.mood.name}<span className="dot">.</span></p>
-                    <p className="mt-1 text-cream-2">{r.mood.words.join(', ')}</p>
-                    <div className="mt-4 flex h-28 overflow-hidden border border-line-dark">
-                        {r.palette.map((c) => <div key={c.hex} className="flex flex-1 items-end p-1 text-[10px] uppercase" style={{ background: c.hex, flexGrow: 0.4 + c.share * 3 }}><span className="bg-night/70 px-1 text-cream">{c.hex}</span></div>)}
+            <div className="mt-14 grid gap-3 md:grid-cols-2">
+                <Rise className="card-fill flex flex-col items-center p-6">
+                    <EmotionMap scores={r.scores} want={want} size={320} tone="light" />
+                    <p className="t-meta mt-2 text-center">Your emotion map. The dot is where you want to be: {want.toLowerCase()}.</p>
+                </Rise>
+                <Rise i={1} className="card-fill flex flex-col p-6">
+                    <span className="tag self-start">Palette</span>
+                    <p className="hd-2 mt-6">{r.mood.name}</p>
+                    <p className="t-body mt-1">{r.mood.words.join(', ')}</p>
+                    <div className="mt-5 flex h-28 overflow-hidden rounded-[10px]">
+                        {r.palette.map((c) => <div key={c.hex} className="au-swatch" style={{ background: c.hex, flexGrow: 0.4 + c.share * 3 }}><span className="au-hex">{c.hex}</span></div>)}
                     </div>
-                    <div className="mt-5 grid gap-3">
-                        {r.cons.map((c) => <p key={c.key} className="text-[14px] text-cream-2"><span className="brand mr-2 text-[22px] text-cream">{c.key}</span>{LEVEL_WORD[c.v > 0.78 ? 'signature' : c.v > 0.58 ? 'steady' : c.v > 0.38 ? 'free' : 'open']}. {c.line}</p>)}
+                    {/* on a phone the swatches are too narrow for their values at 12px: listed under the bar instead */}
+                    <p className="au-hexes" aria-hidden="true">{r.palette.map((c) => <span key={c.hex}><i style={{ background: c.hex }} />{c.hex}</span>)}</p>
+                    <div className="mt-6 grid gap-3">
+                        {r.cons.map((c) => <p key={c.key} className="t-body"><span className="mr-2 text-ink">{c.key}</span>{level(c.v)}. {c.line}</p>)}
+                    </div>
+                </Rise>
+            </div>
+
+            <section className="section">
+                <Rise as="h2" className="hd-2">Your strongest pictures</Rise>
+                <div className="mt-8 grid grid-cols-3 gap-[clamp(8px,1.6vw,24px)]">
+                    {r.top.map((t, j) => (
+                        <Rise as="figure" key={t.i} i={j}>
+                            <img src={r.items[t.i].src} alt={`Strong picture ${j + 1}`} className="aspect-[4/5] w-full rounded-[10px] bg-fill object-cover" />
+                            <figcaption className="mt-3">
+                                <span className="tag">{j + 1}</span>
+                                <p className="t-meta mt-2">{t.why.join(' · ')}</p>
+                            </figcaption>
+                        </Rise>
+                    ))}
+                </div>
+            </section>
+
+            <section className="section">
+                <div className="intro">
+                    <Rise as="h2" className="intro-h hd-2">Three directions from here</Rise>
+                    <Rise as="p" i={1} className="intro-p t-body">Accelerate what you're currently doing. Try something new. Launch something with a different look.</Rise>
+                </div>
+                <div className="mt-10 grid gap-x-[clamp(12px,1.6vw,24px)] gap-y-8 md:grid-cols-3">
+                    {r.directions.map((d, j) => (
+                        <Rise key={d.key} i={j} className="hair-t pt-5">
+                            <span className="tag">{d.key}</span>
+                            <p className="t-card mt-4">{d.title}</p>
+                            <p className="t-body mt-1">{d.line}</p>
+                            <p className="au-test mt-3"><span className="text-ink">Test: </span>{d.test}</p>
+                        </Rise>
+                    ))}
+                </div>
+            </section>
+
+            <section className="section">
+                <Rise as="h2" className="hd-2">The loop we'd build for you</Rise>
+                <div className="mt-8 grid grid-cols-1 gap-[6px] sm:grid-cols-3">
+                    {[[r.loop.refresh.toLocaleString('en-US'), 'hero SKUs, each with variations tested against it'], ['1', `new drop ${r.loop.cadenceWord}, each in its own world`], [r.loop.tests, 'variations tested a month against your control']].map(([n, l], j) => (
+                        <Rise key={l} i={j} className="card-fill p-6">
+                            <p className="text-[clamp(44px,5vw,72px)] font-light leading-none tracking-[-0.035em] text-ink">{n}</p>
+                            <p className="t-body mt-3">{l}</p>
+                        </Rise>
+                    ))}
+                </div>
+                <p className="t-meta mt-3">Our estimate, from your answers.</p>
+            </section>
+
+            <section className="section">
+                <div className="intro">
+                    <Rise className="intro-p">
+                        <p className="t-meta">Read in your browser. Your pictures never left your device.</p>
+                        <div className="mt-4 flex flex-col items-start gap-2">
+                            <button type="button" onClick={onReplay} className="cta">↳ Play the story again</button>
+                            <button type="button" onClick={onRestart} className="cta">↳ Read another set of pictures</button>
+                        </div>
+                    </Rise>
+                    <div className="intro-h">
+                        <Rise as="h2" className="hd-xl">Let's build the loop.</Rise>
+                        <Rise i={1} className="mt-8 flex flex-wrap gap-2">
+                            <a href="/#/contact" className="btn">Get in touch</a>
+                            <a href="/loop" className="btn-ghost">See how the CRO loop works</a>
+                            <button type="button" onClick={onSave} className="btn-ghost">{saveState || 'Save my audit'}</button>
+                            <button type="button" onClick={onCopy} className="btn-ghost">{copyState || 'Copy summary'}</button>
+                        </Rise>
                     </div>
                 </div>
-            </div>
-
-            <h2 className="h-section relative mt-[var(--gap)]">Your strongest pictures<span className="dot">.</span></h2>
-            <div className="hairgrid mt-4 grid-cols-3">
-                {r.top.map((t, j) => (
-                    <figure key={t.i} className="relative">
-                        <img src={r.items[t.i].src} alt={`Strong picture ${j + 1}`} className="aspect-[4/5] w-full object-cover" />
-                        <figcaption className="p-2 text-[12px] text-cream-2 md:p-3 md:text-[14px]"><span className="brand mr-1 text-[22px] text-orange">{j + 1}</span>{t.why.join(' · ')}</figcaption>
-                    </figure>
-                ))}
-            </div>
-
-            <h2 className="h-section mt-[var(--gap)]">Three directions from here<span className="dot">.</span></h2>
-            <p className="mt-2 text-cream-2">Accelerate what you're currently doing. Try something new. Launch something with a different look.</p>
-            <div className="hairgrid mt-4 md:grid-cols-3">
-                {r.directions.map((d) => (
-                    <div key={d.key} className="p-5">
-                        <p className="brand text-[36px] text-cream"><span className="mr-2 text-orange">{d.key}</span>{d.title}</p>
-                        <p className="mt-1 text-cream">{d.line}</p>
-                        <p className="mt-3 text-[14px] text-cream-2"><span className="font-semibold text-cream">Test: </span>{d.test}</p>
-                    </div>
-                ))}
-            </div>
-
-            <h2 className="h-section mt-[var(--gap)]">The loop we'd build for you<span className="dot">.</span></h2>
-            <div className="hairgrid mt-4 grid-cols-1 sm:grid-cols-3">
-                <div className="p-5"><p className="brand text-[64px] text-orange">{r.loop.refresh.toLocaleString('en-US')}</p><p className="text-cream-2">SKUs refreshed in your best look</p></div>
-                <div className="p-5"><p className="brand text-[64px] text-orange">1</p><p className="text-cream-2">new drop {r.loop.cadenceWord}, each in its own world</p></div>
-                <div className="p-5"><p className="brand text-[64px] text-orange">{r.loop.tests}</p><p className="text-cream-2">image tests a month, to find what converts</p></div>
-            </div>
-            <p className="mt-2 text-[12px] text-cream-3">Our estimate, from your answers.</p>
-
-            <div className="beam relative mt-[var(--gap)] overflow-hidden border border-line-dark bg-night-2 p-6 md:p-10">
-                <div className="embers" />
-                <Sparkles count={18} />
-                <p className="h-section relative">Let's build the loop<span className="dot">.</span></p>
-                <div className="relative mt-5 flex flex-wrap gap-2">
-                    <a href="/#/contact" className="btn min-h-[52px]">Get in touch</a>
-                    <a href="/loop" className="btn-ghost min-h-[52px]">See how the loop works</a>
-                    <button type="button" onClick={onSave} className="btn-ghost min-h-[52px]">{saveState || 'Save my audit'}</button>
-                    <button type="button" onClick={onCopy} className="btn-ghost min-h-[52px]">{copyState || 'Copy summary'}</button>
-                </div>
-                <div className="relative mt-5 flex flex-wrap gap-5 text-[14px] text-cream-3">
-                    <button type="button" onClick={onReplay} className="underline-offset-4 hover:text-cream hover:underline">Play the story again</button>
-                    <button type="button" onClick={onRestart} className="underline-offset-4 hover:text-cream hover:underline">Read another set of pictures</button>
-                </div>
-                <p className="relative mt-4 text-[12px] text-cream-3">Read in your browser. Your pictures never left your device.</p>
-            </div>
-        </section>
+            </section>
+        </div>
     );
 }

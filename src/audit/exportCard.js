@@ -77,7 +77,7 @@ export async function drawSummary(r) {
 
     // loop
     ctx.fillStyle = '#f6efe6'; ctx.font = '400 32px Geist';
-    wrap(ctx, `The loop: ${r.loop.refresh} SKUs refreshed, a new drop ${r.loop.cadenceWord}, ${r.loop.tests} image tests a month.`, X, 1690, W - 2 * X, 42);
+    wrap(ctx, `The loop: ${r.loop.refresh} hero SKUs, a new drop ${r.loop.cadenceWord}, ${r.loop.tests} variations a month against the control.`, X, 1690, W - 2 * X, 42);
 
     // foot: mark and name
     ctx.save(); ctx.translate(X, H - 128); ctx.scale(70 / 563, 70 / 563); ctx.fillStyle = '#ff5b0f'; ctx.fill(new Path2D(MARK_PATH)); ctx.restore();

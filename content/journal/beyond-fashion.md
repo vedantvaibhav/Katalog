@@ -38,7 +38,7 @@ That is why beauty imagery is so hard to get right. It has to be precise and ten
 
 **Tenderness** lives in the ritual. A hand pressing product into a cheek. Morning light on a bathroom shelf. A face with real texture, not airbrushed into plastic. Beauty that feels achievable builds more trust than beauty that feels impossible.
 
-A skincare brand that shows only bottles on marble is selling a product. A skincare brand that shows the moment of use, the calm, the care, the glance in the mirror, is selling a feeling. The second one gets remembered.
+Bottles on marble sell the product. The moment of use, the calm, the care, the glance in the mirror, sells a feeling. Test one against the other and see which your shoppers remember.
 
 > Beauty is precise and tender at once: the swatch for the truth, the ritual for the feeling.
 
@@ -76,7 +76,7 @@ The imagery that works in electronics usually balances three things:
 
 **Use in the world.** The person on a train lost in music. The creator editing late at night. The runner checking pace mid-stride. These pictures sell what the product lets you do, which is what people are really buying.
 
-The mistake to avoid in electronics is drowning the product in its own darkness: moody black-on-black renders that look dramatic and show nothing. Drama is welcome. So is detail. The best electronics catalogs give both.
+One thing worth testing in electronics is how much darkness the product can carry: moody black-on-black renders look dramatic, and a variation with more light on the detail may show more. Drama is welcome. So is detail. The pictures to aim for give both.
 
 ## Food sells comfort
 
@@ -94,7 +94,7 @@ Food imagery carries that through:
 
 **Hands and people.** A hand reaching for a slice. A family passing a bowl. Food is social, and pictures that show sharing carry warmth.
 
-A food brand that shows only the pack is asking people to imagine the taste. A food brand that shows the moment is giving them the taste in advance.
+A pack shot asks people to imagine the taste. A picture of the moment gives them the taste in advance. Both are worth testing as the lead image.
 
 ## Toys sell wonder
 
@@ -116,7 +116,7 @@ Toy imagery that works speaks to both:
 
 Here is what ties all of this together. Under each category, the machinery is the same.
 
-Take the product. Decide the outcome: more sales, more eyeballs, a launch, a refresh. Decide the feeling the category runs on. Then make many pictures, test them, keep what works, and remember why.
+Take the product. Decide the outcome: more sales, more eyeballs, a launch, a new control. Decide the feeling the category runs on. Then make many variations, test them against the control, keep what wins, and remember why.
 
 What changes is the brief the loop works to. For beauty, the loop is hunting for the swatch that convinces and the ritual that moves. For home, the room that becomes a sanctuary. For electronics, the hand that proves size and the scene that proves mastery. For food, the moment that makes the mouth water. For toys, the face that lights up.
 
@@ -155,7 +155,7 @@ Whatever you sell, try this with your top ten products:
 ## What to test next
 
 - **Name the feeling.** For each category you sell, write the one-word feeling and brief your next batch around it.
-- **The moment versus the object.** Test a moment-of-use image against a clean packshot as the lead image on a marketplace tile.
+- **The moment versus the object.** Test a moment-of-use image against the clean packshot, the control, as the lead image on a marketplace tile.
 - **Hands for scale.** In electronics, beauty and accessories, test a hand-in-frame image against one without.
 - **Room variety.** In home, test one product in two very different rooms and see which audience each one wins.
 - **Swatch range.** In beauty, test swatches across a wider range of skin tones and watch conversion by audience.

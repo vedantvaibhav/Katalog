@@ -1,58 +1,38 @@
-// /loop: how catalog@ktlg turns one product into unlimited autonomous cataloging loops.
-// Hero (orbit) → the pitch, lit word by word → the four moves, pinned → a loop simulator →
-// proof → close.
-import { useRef, useState } from 'react';
-import { MotionConfig, motion, useScroll, useTransform } from 'framer-motion';
+// /loop, "The CRO loop": the whole story once, flowing (the owner, 2 Dec 2026: "the loop and CRO
+// merge into one"; /cro now forwards here), in the order the owner dictated the same day and
+// trimmed after seeing it. White, KTLG's house style; the two held scenes glide on their own clock
+// (time constant 0.45 s).
+//   the wheel (held, Wheel.jsx): the ring round the opening words, all of it on screen on landing
+//     → the six stages, each circle playing its stage (Scenes.jsx)
+//     → the winner leaves the last scene's shelf and goes down into the board (hand.js)
+//   → "One control. Three hundred variations."
+//   → the board (held, Board.jsx: the board on top, the count and one line under it):
+//     1 control → 3 variations → 300 → 40 → 8 → 1 winner, the grid blurring away behind it
+//   → tested where you sell (one small row of platform glyphs, platforms.js)
+//   → proof (one headline, five numbers) → the band → the footer.
+// The words keep to the owner's positioning: your pictures are the control, we test variations
+// against it, a variation ships only if it beats it (never: your catalog is bad, tired, worse).
+// Gone: the Warehouse line, the three channel cards, the weeks scene, the six routines, the human
+// check's own section, "Then it runs again.", the two case cards, the closing pair of buttons and
+// the "An illustration, not client data" tags (the owner asked for those off this page).
+import { MotionConfig } from 'framer-motion';
 import { Shell } from '../shared/Shell.jsx';
-import { PITCH, ENGINES } from '../shared/copy.js';
-import { Hero } from './Hero.jsx';
-import { Moves } from './Moves.jsx';
-import { Simulator } from './Simulator.jsx';
-import { Proof, Close } from './End.jsx';
-import { CursorGlow, useLenis } from './fx.jsx';
+import { Wheel } from './Wheel.jsx';
+import { Board } from './Board.jsx';
+import { Compete, Platforms, Proof } from './Sections.jsx';
+import { useLenis } from './fx.jsx';
 import './loop.css';
-
-function Word({ w, i, n, p }) {
-    const o = useTransform(p, [i / n, (i + 1) / n], [0.14, 1]);
-    const accent = /sales|eyeballs|loops|outcomes|refresh|drop|hundred|convert/i.test(w);
-    return <motion.span style={{ opacity: o }} className={accent ? 'text-orange' : undefined}>{w} </motion.span>;
-}
-
-function Pitch() {
-    const ref = useRef(null);
-    const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 55%'] });
-    const words = PITCH.split(' ');
-    return (
-        <section ref={ref} className="wrap relative py-[var(--gap)]" aria-label="What we do">
-            <p className="sr-only">{PITCH}</p>
-            <p aria-hidden="true" className="brand max-w-[22ch] text-[clamp(40px,10.5vw,112px)] leading-[.9] md:max-w-[26ch]">
-                {words.map((w, i) => <Word key={i} w={w} i={i} n={words.length} p={scrollYProgress} />)}
-            </p>
-            <div className="hairgrid mt-10 sm:grid-cols-2">
-                {ENGINES.map((e) => (
-                    <div key={e.name} className="p-5 md:p-6">
-                        <p className="brand text-[32px] text-cream md:text-[40px]">{e.name}</p>
-                        <p className="mt-1 text-[14px] text-cream-2">{e.line}</p>
-                    </div>
-                ))}
-            </div>
-        </section>
-    );
-}
 
 export default function App() {
     useLenis();
-    const [goal, setGoal] = useState(0.3);
     return (
         <MotionConfig reducedMotion="user">
-            <Shell current="/loop">
-                <CursorGlow />
-                <Hero />
-                <Pitch />
-                <Moves goal={goal} setGoal={setGoal} />
-                <Simulator goal={goal} />
+            <Shell current="/loop" band="Put it on repeat.">
+                <Wheel />
+                <Compete />
+                <Board />
+                <Platforms />
                 <Proof />
-                <Close />
             </Shell>
         </MotionConfig>
     );

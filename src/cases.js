@@ -20,12 +20,12 @@ export const CASES = [
         image: 'work/shein.jpg',
         alt: 'A model in an orange tee and white headphones, in a red-to-orange studio',
         stat: '5,000+ SKUs a month',
-        title: '5,000+ SKUs catalogued a month, without a studio day.',
+        title: '5,000+ SKUs a month, with no studio days.',
         intro: 'New styles land on SHEIN every week, not every season. We catalogue more than 5,000 SKUs a month to keep up, five images each, and not one of them is a template.',
         tags: ['Catalog'],
         facts: [['Category', 'Fast fashion'], ['Engagement', 'Catalog, at volume'], ['Images', 'Five per SKU'], ['Shoot days', 'None']],
         stats: [['5,000+', 'SKUs catalogued a month'], ['5', 'images for every SKU, none reused'], ['88%', 'fewer attempts to reach a usable image than a year ago'], ['50%', 'faster from new style to live']],
-        challenge: 'At SHEIN\'s pace the trouble is volume, sameness and surprise all at once. Every SKU needs five pictures of its own, a studio needs more people and more days for every new style, and the number of styles can jump in a month.',
+        challenge: 'At SHEIN\'s pace the brief is volume, variety and speed all at once. Every SKU needs five pictures of its own, a studio needs more people and more days for every new style, and the number of styles can jump in a month.',
         did: [
             ['Studio in, catalog out', 'Every SKU that comes in gets five images of its own, to SHEIN\'s website standard.'],
             ['A real place, not a backdrop', 'Plain studio shots become real settings, with natural poses and styling to match the place.'],
@@ -41,12 +41,12 @@ export const CASES = [
         image: 'work/celio.jpg',
         alt: 'The Celio campaign: six women in denim and grey against a black wall with an orange glow',
         stat: 'India and Europe',
-        title: 'Catalog, marketplace, social and 3D films, from one team.',
+        title: 'Catalog to 3D film, all from one team.',
         intro: 'Celio, the French men\'s fashion label, needed to move faster in India without losing its look. We took over the whole chain: catalog, marketplace pages, social, campaigns and 3D film.',
         tags: ['Catalog', 'Social', '3D film'],
         facts: [['Category', 'Men\'s fashion'], ['Markets', 'India and Europe'], ['Engagement', 'Catalog and marketing'], ['Channels', 'Seven']],
         stats: [['7', 'kinds of work, from catalog to anamorphic film'], ['1', 'team, in place of a string of vendors'], ['2', 'markets: India and Europe']],
-        challenge: 'A French label selling in India needs pictures that carry its heritage and still feel local. Shoots spread across many vendors meant weeks of delay, a high cost for every picture and slow rounds of feedback.',
+        challenge: 'A French label selling in India needs pictures that carry its heritage and still feel local. With shoots spread across many vendors, every picture took weeks, cost more and waited on rounds of feedback.',
         did: [
             ['Catalog', 'Product photos with the same light, framing and finish across the range.'],
             ['Marketplace pages', 'Lifestyle pictures made for how people shop on Amazon and Flipkart.'],
@@ -88,7 +88,7 @@ export const CASES = [
         tags: ['Catalog', 'Film', 'AI search'],
         facts: [['Category', 'Menswear, D2C'], ['Region', 'India'], ['Output', '2,000+ images, 30 films'], ['Cycle', '10 days, from 14']],
         stats: [['114%', 'better return on ad spend'], ['40%', 'lower content costs'], ['2,000+', 'images and 30 launch films'], ['#1', 'of nine rivals in AI search']],
-        challenge: 'Derby ran two studio shoots a month with two vendors and still fell behind. A shoot took two weeks from brief to post, creatives aged before they ran, and the brand did not appear in AI search at all.',
+        challenge: 'Derby ran two studio shoots a month with two vendors. A shoot took two weeks from brief to post, so ads reached the feed weeks after they were planned, and AI search was a channel still to win.',
         did: [
             ['No more shoot calendar', 'Over 2,000 images and 30 collection films, with no studio booked.'],
             ['Six steps become four', 'Brief, generate, approve, publish: booking and shooting are gone.'],
@@ -109,13 +109,13 @@ export const CASES = [
         tags: ['AI search'],
         facts: [['Category', 'Men\'s ethnic wear'], ['City', 'Bengaluru'], ['Age', '12 years'], ['Engagement', 'Three months']],
         stats: [['17/18', 'buyer prompts that name the brand, from 0'], ['6/6', 'rival prompts won back'], ['104 → 67', 'gaps left to close'], ['1 → 14', 'prompts answered on Perplexity']],
-        challenge: 'The brand had 140,000 Instagram followers and strong SEO. When shoppers asked an AI about men\'s ethnic wear, it did not appear once, and a younger rival answered six of the eight top questions.',
+        challenge: 'The brand had 140,000 Instagram followers and strong SEO. AI search was the next channel: when shoppers asked an AI about men\'s ethnic wear, a younger rival answered six of the eight top questions.',
         did: [
             ['Month one: the groundwork', '18 buyer questions tested across four AI engines; schema and sitemap fixed. 7 of 18 by the end.'],
             ['Month two: taking ground', '18 new articles and community posts. 13 of 18, with four rival prompts won back.'],
             ['Month three: the leader', '19 more articles and guides, and citations from niche authorities. 17 of 18.']
         ],
-        result: 'From invisible to the category\'s default answer in 90 days, on Perplexity, Claude, ChatGPT and Gemini.'
+        result: 'From no answers to the category\'s default answer in 90 days, on Perplexity, Claude, ChatGPT and Gemini.'
     },
     {
         slug: 'sneakers',
@@ -144,7 +144,7 @@ export const CASES = [
         image: 'work/crafeed.jpg',
         alt: 'Consumer products on orange plinths beside phones showing their ads, in a red-to-orange studio',
         stat: '5.2 average ROAS',
-        title: 'The creative behind a 120-brand performance studio.',
+        title: 'The creative behind a 120-brand studio.',
         intro: 'Crafeed runs paid media for more than 120 brands, from oral care to coffee. We make the creative its campaigns test and scale.',
         tags: ['Performance creative'],
         facts: [['Category', 'Performance marketing'], ['Clients', '120+ brands'], ['Ad spend', '30M+'], ['Channels', 'Social, search, marketplaces']],

@@ -14,7 +14,7 @@ You do not see everything at once. You see one thing first: a table near the doo
 
 That is merchandising. In a physical store it is an old, respected craft. Online, it is often treated as a sorting problem: which products go on page one, ordered by stock or by sales or by date added.
 
-But a collection page is a shop. A product page is a fitting room. A grid is a window display. And every one of them tells a story whether or not anyone wrote it. The question is only whether it is a good one.
+But a collection page is a shop. A product page is a fitting room. A grid is a window display. And every one of them tells a story whether or not anyone wrote it. The question is which story works best, and that is something you can test.
 
 ## The grid is a sentence
 
@@ -32,7 +32,7 @@ When the sentence is clear, people feel it without being able to explain it. The
 
 Of everything on a collection page, nothing matters more than the first image. It is the first word of the sentence, the window display, the opening shot of the film. It sets the mood for everything that follows.
 
-If the first image is a clean product on white, the page reads as inventory. If it is a person in a place, mid-moment, the page reads as a world. If it is a dramatic detail, the page reads as craft. The same twenty products underneath will be judged differently depending on which of these comes first.
+If the first image is a clean product on white, the page reads as information. If it is a person in a place, mid-moment, the page reads as a world. If it is a dramatic detail, the page reads as craft. The same twenty products underneath will be judged differently depending on which of these comes first.
 
 Three questions help choose it:
 
@@ -86,7 +86,7 @@ These are the things that change from SKU to SKU and give the catalog life:
 
 When the grammar holds and the vocabulary moves, a catalog has what every good story has: a consistent voice saying different things.
 
-> Keep the light. Change the place. That is how a catalog stays itself and stays alive.
+> Keep the light. Change the place. That is how a catalog stays itself and keeps moving.
 
 ## Rhythm on the grid
 
@@ -101,7 +101,7 @@ Once each image has a job, the grid itself can be paced. A few patterns that cre
 **End on an invitation.** The last row people see before they leave the page should feel like an opening, not a stop. A lifestyle image that suggests a next collection, a next room, a next season.
 
 :::loop
-A catalog loop reads the collection page as one story. It keeps the brand's grammar fixed (light, palette, the exact product) and varies the vocabulary across every SKU so no two neighbours look alike. Then it tests the order itself: which first image holds attention, which sequence of five lifts add-to-cart, which grid rhythm keeps people scrolling. Every arrangement that wins is stored in The Warehouse, so the next collection is merchandised from evidence rather than habit.
+A catalog loop reads the collection page as one story. It keeps the brand's grammar fixed (light, palette, the exact product) and varies the vocabulary across every SKU so no two neighbours look alike. Then it tests the order itself against the current page, the control: which first image holds attention, which sequence of five lifts add-to-cart, which grid rhythm keeps people scrolling. Every arrangement that wins is stored in The Warehouse, so the next collection is merchandised from evidence rather than habit.
 :::
 
 ## Belonging lives in the arrangement
@@ -130,14 +130,14 @@ Seen this way, merchandising is not a sorting problem. It is editing. And like a
 
 You do not need to rebuild a catalog to begin. Start with one collection page and one product page, and treat them as stories.
 
-Write, in one sentence, what the collection page should make someone feel. Choose the first image to create that feeling. Look at the grid and find the flat spots, the runs of three or four images that look the same. Interrupt them. On the product page, give each of the five images a job and check that no two images are doing the same one.
+Write, in one sentence, what the collection page should make someone feel. Choose the first image to create that feeling. Look at the grid and find the runs of three or four images that look the same. Test a variation that interrupts them. On the product page, give each of the five images a job and check that no two images are doing the same one.
 
-Then measure. Watch how far people scroll, how long they stay, how often they move from the grid into a product page. Merchandising feels like taste. It is also something you can test.
+Then measure. Watch how far people scroll, how long they stay, how often they move from the grid into a product page. Merchandising feels like taste. It is also something you can test: the current page is the control, and each new order is a variation.
 
 ## What to test next
 
-- **The opener.** Swap the first image on your top collection page for the image that best carries the collection's feeling, even if it is not the bestseller.
-- **The sequence of five.** Rebuild the image set on three product pages so each picture has a distinct job: hero, world, detail, angle, moment.
+- **The opener.** On your top collection page, test the image that best carries the collection's feeling as the first image, against the current opener, the control, even if it is not the bestseller.
+- **The sequence of five.** On three product pages, make a variation of the image set where each picture has a distinct job (hero, world, detail, angle, moment), and test it against the current set.
 - **Break the run.** Find the longest stretch of near-identical images on a grid and insert one interrupting image. Watch scroll depth.
 - **Group by story.** Place items that are styled or used together side by side and see whether people view more products per visit.
 - **Fixed and free.** Write down your brand's grammar (light, palette, framing) and its vocabulary (setting, pose, crop, people). Check your last batch against both.

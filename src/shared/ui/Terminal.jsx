@@ -1,11 +1,11 @@
-// Terminal: the studio's prompt, catalog@ktlg:~$, typing its commands one after another, each
+// Terminal: the studio's prompt, ktlg:~$, typing its commands one after another, each
 // answered by a line in cream. Starts when scrolled to. Reduced motion: everything shown at once.
 import { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
 
 const CSS = `@keyframes ui-caret{50%{opacity:0}}.ui-caret{animation:ui-caret 1s steps(1) infinite}`;
 
-export function Terminal({ lines = [], prompt = 'catalog@ktlg:~$', speed = 38, className = '', title = 'catalog@ktlg', loop = false }) {
+export function Terminal({ lines = [], prompt = 'ktlg:~$', speed = 38, className = '', title = 'KTLG', loop = false }) {
     const ref = useRef(null);
     const inView = useInView(ref, { once: true, amount: 0.4 });
     const reduced = useReducedMotion();

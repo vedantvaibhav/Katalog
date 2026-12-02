@@ -1,6 +1,6 @@
 ---
 title: "The catalog is the campaign"
-dek: "Why the pictures on a product page now do the work a launch film used to do, and what it takes to keep them fresh."
+dek: "Why the pictures on a product page now do the work a launch film used to do, and what it takes to keep testing them."
 slug: the-catalog-is-the-campaign
 emotion: Desire
 order: 99
@@ -53,7 +53,7 @@ Once pictures are cheap to make, the interesting question is which ones work. A 
 
 1. Pick one outcome to move.
 2. Make many honest variations of the same product.
-3. Keep what wins, and start the next batch from it.
+3. Test them against the control, keep a variation only if it beats it, and start the next batch from the winner.
 
 ## The catalog is the campaign
 

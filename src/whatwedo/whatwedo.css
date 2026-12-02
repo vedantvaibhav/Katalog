@@ -1,0 +1,220 @@
+/* /what-we-do: the page's own pieces, on the white pages' tokens (src/shared/tokens.css). Plain CSS.
+   wd-*: the hero, what you get and its three pictures, the bridge, the brands (Get.jsx, Visuals.jsx);
+   wh-*, ws-*, tr-*: the Warehouse chapter and its one pinned story (Warehouse.jsx, Story.jsx).
+   The garments are transparent stills, so each sits on a soft-fill (#f4f3f1) rounded cell.
+   Radii: 10px on every picture and card, 999px on pills and bars, a circle for dots and round buttons. */
+
+/* Lenis (as on /loop) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+.wh-dot { display: inline-block; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+
+/* ---- The opening: one headline, alone, and the pill ---- */
+.wd-hero { padding-top: clamp(32px, 4vw, 72px); }
+.wd-pill { margin-top: 30px; }
+
+/* ---- What you get: no headline, a small label; three rows, the words left and a picture right ---- */
+.wd-get { padding-top: clamp(48px, 5.4vw, 88px); }
+.wd-get-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; }
+.wd-rows { margin: 0; padding: 0; list-style: none; }
+.wd-row { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 16px; padding-bottom: 44px; }
+.wd-row:last-child { padding-bottom: 0; }
+.wd-row-words { order: 2; }
+.wd-row-name { font: 300 clamp(24px, 2.3vw, 34px)/1.12 Geist, sans-serif; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+.wd-row-line { margin-top: 8px; max-width: 40ch; }
+@media (min-width: 900px) {
+    .wd-row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 1.6vw, 24px); align-items: start; border-top: 1px solid var(--hair); padding: 18px 0 clamp(40px, 4.4vw, 64px); }
+    .wd-row-words { order: 0; grid-column: 1 / span 4; }
+    .wd-row .wd-vis { grid-column: 6 / -1; }
+    .wd-row-line { margin-top: 12px; }
+}
+
+/* a picture's box: the card's picture (radius 10px on the soft fill), wider than 4:3 so it reads */
+.wd-vis { position: relative; order: 1; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 10px; background: var(--fill); }
+@media (min-width: 600px) { .wd-vis { aspect-ratio: 16 / 9; } }
+/* one look off the catalog sheet (Visuals.jsx `Look`): the sheet, far wider than its box, moved so the look fills it */
+.wd-look { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: inherit; }
+.wd-look > i { position: absolute; left: 50%; top: 50%; aspect-ratio: 1116 / 2000; background: url(/work/catalog.jpg) 0 0 / 100% 100% no-repeat; }
+
+/* 1. hundreds of variations, one winner: the control among a tight wall of variations of it, the winner large and ringed */
+.wd-wall { --cols: 9; --g: 3px; position: absolute; left: 10px; right: 10px; top: 50%; transform: translateY(-50%);
+    display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-flow: dense; gap: var(--g); }
+.wd-tile { position: relative; aspect-ratio: 3 / 5; border-radius: 10px; overflow: hidden; background: #e9e7e3; opacity: 0; }
+.wd-var:nth-child(n + 26) { display: none; }      /* phones: nine across, four rows */
+.wd-control, .wd-win { aspect-ratio: auto; z-index: 1; }
+.wd-control { grid-column: 2 / span 2; grid-row: 2 / span 2; }
+.wd-win { grid-column: 6 / span 3; grid-row: 2 / span 3; }
+.wd-control .img-tags { left: 4px; top: 4px; }
+.wd-control .img-tag { padding: 4px 6px 3px; }
+.wd-win .img-tags { left: 8px; top: 8px; opacity: 0; }
+@media (min-width: 600px) {
+    .wd-wall { --cols: 15; --g: 4px; left: 14px; right: 14px; }
+    .wd-var:nth-child(n + 26) { display: block; }
+    .wd-control { grid-column: 3 / span 3; grid-row: 2 / span 3; }
+    .wd-win { grid-column: 10 / span 3; }
+    .wd-control .img-tags { left: 8px; top: 8px; }
+    .wd-control .img-tag { padding: 7px 11px 6px; }
+}
+/* in view: the control first, the variations tile by tile, then they step back as the ring lands on the winner. The control never dims */
+.wd-tests.is-in .wd-control { animation: wd-fade .5s var(--ease) both; }
+.wd-tests.is-in .wd-var { animation: wd-tile 2.3s var(--ease) both; }
+.wd-tests.is-in .wd-win { animation: wd-win 2.3s var(--ease) both; }
+.wd-tests.is-in .wd-win .img-tags { animation: wd-fade .4s var(--ease) 1.9s both; }
+@keyframes wd-tile { 0% { opacity: 0; transform: scale(.9); } 18% { opacity: 1; transform: none; } 60% { opacity: 1; } 100% { opacity: .4; } }
+@keyframes wd-win {
+    0% { opacity: 0; transform: scale(.94); box-shadow: 0 0 0 0 var(--orange), 0 0 0 rgba(255, 91, 15, 0); }
+    18% { opacity: 1; transform: none; }
+    60% { box-shadow: 0 0 0 0 var(--orange), 0 0 0 rgba(255, 91, 15, 0); }
+    100% { opacity: 1; box-shadow: 0 0 0 3px var(--orange), 0 14px 40px rgba(255, 91, 15, .32); }
+}
+@keyframes wd-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* 2. a new control, on a schedule: the control, an arrow, the variation that beat it as the new control, the next rounds waiting behind it */
+.wd-round { display: flex; align-items: center; justify-content: center; gap: 2%; }
+.wd-frame { position: relative; aspect-ratio: 5 / 9; border-radius: 10px; overflow: hidden; background: #e9e7e3; }
+.wd-then { position: relative; flex: 0 0 32%; }
+.wd-arrow { flex: 0 0 8%; color: var(--ink); }
+.wd-arrow svg { display: block; width: 100%; height: auto; overflow: visible; }
+.wd-now { position: relative; flex: 0 0 50%; display: flex; align-items: center; }
+.wd-now .wd-frame { flex: 0 0 64%; z-index: 3; box-shadow: 0 0 0 2px var(--fill); }
+.wd-now .wd-next { margin-left: -46%; z-index: 2; transform-origin: 100% 50%; }
+.wd-now .wd-next + .wd-next { z-index: 1; }
+.wd-then .img-tags, .wd-now .img-tags { left: 8px; top: 8px; z-index: 4; }
+@media (min-width: 600px) {
+    .wd-round { gap: 2.5%; }
+    .wd-then { flex-basis: 26%; }
+    .wd-arrow { flex-basis: 6%; }
+    .wd-now { flex-basis: 42%; }
+    .wd-now .wd-frame { flex-basis: 61.9%; }
+    .wd-now .wd-next { margin-left: -42.86%; }
+}
+.wd-then, .wd-arrow, .wd-now .wd-frame, .wd-now .img-tags { opacity: 0; transition: opacity .6s var(--ease), transform .9s var(--rise); }
+.wd-arrow { transform: scaleX(.3); transform-origin: left center; transition-delay: .25s; }
+.wd-now .wd-frame { transform: translateX(-28px); transition-delay: .45s; }
+.wd-now .wd-next { transform: translateX(-40%) scale(.9); transition-delay: .8s; }
+.wd-now .wd-next + .wd-next { transition-delay: .95s; }
+.wd-now .img-tags { transition-delay: .7s; }
+.wd-round.is-in :is(.wd-then, .wd-arrow, .wd-now .wd-frame, .wd-now .img-tags) { opacity: 1; transform: none; }
+.wd-round.is-in .wd-now .wd-next { opacity: .72; transform: scale(.92); }
+.wd-round.is-in .wd-now .wd-next + .wd-next { opacity: .45; transform: scale(.84); }
+
+/* 3. ready before launch day: the new SKU on the soft fill, its first control and its variations fanned out like a hand of cards */
+.wd-sku { position: absolute; left: 3%; top: 9%; bottom: 9%; width: 31%; }
+.wd-sku img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.wd-fan-card { position: absolute; left: var(--x); top: 50%; width: 19%; aspect-ratio: 4 / 5; margin: -11.875% 0 0 -9.5%; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(20, 20, 20, .1); transform-origin: 50% 130%; opacity: 0; transform: translateX(var(--from)) scale(.6);
+    transition: opacity .5s var(--ease), transform .95s var(--rise); }
+.wd-fan-card img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; }
+.wd-launch.is-in .wd-fan-card { opacity: 1; transform: translateY(var(--y)) rotate(var(--r)); }
+.wd-ready { position: absolute; right: 12px; bottom: 12px; z-index: 6; opacity: 0; transition: opacity .5s var(--ease) .95s; }
+.wd-launch.is-in .wd-ready { opacity: 1; }
+
+/* ---- The bridge: one quiet hairline row that ties the three to the Warehouse ---- */
+.wd-bridge { margin-top: clamp(64px, 7vw, 112px); }
+.wd-bridge-line { display: flex; align-items: baseline; gap: 10px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); padding: 18px 0;
+    font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
+.wd-bridge-line .wh-dot { transform: translateY(-3px); }
+
+/* ---- The brands: small logos in soft-fill cells ---- */
+.wd-logos { margin-top: clamp(40px, 4.4vw, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 640px) { .wd-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } }
+@media (min-width: 1000px) { .wd-logos { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+.wd-logos li { display: grid; place-items: center; height: clamp(72px, 6.6vw, 108px); border-radius: 10px; background: var(--fill); }
+.wd-logos img { width: auto; height: auto; max-width: 56%; max-height: 34%; object-fit: contain; transition: transform .3s var(--ease); }
+.wd-logos li:hover img { transform: scale(1.06); }
+
+/* ---- The Warehouse chapter: its headline, then one pinned story ---- */
+/* the address lands on the wrapper, so the headline sits where a page's would */
+.wh-chapter { padding-top: clamp(32px, 4vw, 72px); }
+
+/* the story: pinned, stepped. The page's columns, held to the 1560px page on wide screens */
+.ws { position: relative; margin-top: clamp(16px, 2vw, 32px); }
+.ws-pin { --l: max(var(--edge), calc((100vw - 1560px) / 2 + var(--edge))); --w: calc(min(100vw, 1560px) - 2 * var(--edge));
+    position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.ws-box { position: absolute; left: calc(var(--l) + var(--w) * 5.5 / 12); right: var(--l); top: 10svh; bottom: 10svh; }
+/* the shelf (steps 1 and 5) and the trait chips over it */
+.ws-shelf { position: absolute; inset: 0; z-index: 1; }
+.ws-shelf ul { margin: 0; padding: 0; list-style: none; }
+/* six chips, three to a row */
+.ws-chips { position: absolute; top: 0; right: 0; max-width: 470px; display: flex; flex-wrap: wrap; gap: 8px; }
+.ws-cell { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.ws-pic { position: absolute; inset: 0; border-radius: 10px; background: var(--fill); overflow: hidden;
+    transition: opacity .45s var(--ease), filter .45s var(--ease), box-shadow .45s var(--ease); }
+.ws-pic img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; user-select: none; transition: transform .6s var(--ease); }
+.ws-cell .img-tags { left: 8px; top: 8px; flex-direction: column; align-items: flex-start; transition: opacity .45s var(--ease); }
+.ws-cell.is-dim .ws-pic { opacity: .32; filter: grayscale(1); }
+.ws-cell.is-dim .img-tags { opacity: .35; }
+.ws-cell.is-lit .ws-pic { box-shadow: 0 0 0 1.5px var(--ink); }
+.ws-cell.is-lit .ws-pic img { transform: scale(1.04); }
+.ws-trait-tag { animation: ws-in .3s var(--ease) both; }
+@keyframes ws-in { from { opacity: 0; transform: translateY(4px); } }
+/* the chips, as the journal's series chips: no ring; a deeper fill on hover (and when its garment is under the pointer), ink when on */
+.tr-chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 13px; border-radius: 999px; background: var(--fill); color: var(--ink);
+    font: 500 14px/1 Geist, sans-serif; transition: background-color .3s var(--ease), color .3s var(--ease); }
+.tr-icon { width: 17px; height: 17px; flex: none; color: var(--quiet); transition: color .3s var(--ease); }
+.tr-chip:hover, .tr-chip.is-owned { background: #e4e3df; }
+.tr-chip.is-on, .tr-chip.is-on:hover { background: var(--ink); color: #fff; }
+.tr-chip.is-on .tr-icon { color: var(--orange); }
+.tr-chip:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+@media (pointer: coarse) { .tr-chip { height: 44px; } }
+/* one garment's pictures (steps 2 to 4); the winner among them is carried on to the end */
+.ws-card { position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: 10px; will-change: transform; pointer-events: none;
+    box-shadow: 0 0 0 calc(var(--ring, 0) * 2px) var(--orange), 0 calc(var(--ring, 0) * 18px) calc(var(--ring, 0) * 48px) rgba(255, 91, 15, calc(var(--ring, 0) * .28)); }
+.ws-img { position: absolute; inset: 0; display: block; border-radius: inherit; overflow: hidden; transition: opacity .45s var(--ease), filter .45s var(--ease); }
+.ws-img img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; user-select: none; }
+.ws-card.is-dim .ws-img { opacity: .32; filter: grayscale(1); }      /* a trait the winner does not have */
+.ws-card .img-tags { left: 8px; top: 8px; flex-direction: column; align-items: flex-start; }
+.ws-run { position: absolute; left: 10px; right: 10px; bottom: 10px; height: 3px; border-radius: 999px; background: rgba(20, 20, 20, .12); overflow: hidden; }
+.ws-run > i { display: block; width: 100%; height: 100%; background: var(--orange); transform: scaleX(0); transform-origin: left; }
+/* the next round's three hundred (step 6), beside the winner (Story.jsx SIDE and REST) */
+.ws-canvas { position: absolute; top: 0; left: 28%; width: 72%; height: 100%; display: block; opacity: 0; pointer-events: none; }
+.ws-led { position: absolute; left: calc(28% + 12px); top: 12px; z-index: 22; }
+/* the words: the trail, the line, the arrows and the count, on the left in columns 1-5 */
+.ws-panel { position: absolute; z-index: 30; left: var(--l); top: 0; height: 100%; width: min(560px, calc(var(--w) * 5 / 12)); display: flex; flex-direction: column; justify-content: center; }
+/* the chain, and where you are in it: the links behind you in ink, this one with the orange dot, the rest grey */
+.ws-trail { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; font: 500 13px/1.4 Geist, sans-serif; color: var(--quiet); }
+.ws-trail li { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: color .35s var(--ease); }
+.ws-trail li:not(:last-child)::after { content: "→"; margin: 0 6px 0 0; font-weight: 400; }
+.ws-trail li.is-done, .ws-trail li.is-now { color: var(--ink); }
+.ws-trail li.is-now::after { color: var(--quiet); }
+.ws-words { margin-top: 18px; }
+/* a step's line, not a section headline: the wheel's size on /loop, so the longest holds two lines in the column at every width */
+.ws-line { min-height: 2.16em; font-weight: 300; color: var(--ink); font-size: clamp(22px, 2.9vw, 44px); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+.ws-nav { margin-top: 24px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ws-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; transition: opacity .2s var(--ease), background-color .2s var(--ease); }
+.ws-btn:hover:not(:disabled) { background: #333; }
+.ws-btn:disabled { opacity: .25; cursor: default; }
+.ws-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.ws-count { margin: 0 6px; font-variant-numeric: tabular-nums; }
+/* phones: the scene above, the words under it on white */
+@media (max-width: 759px) {
+    .ws-box { left: var(--edge); right: var(--edge); top: 9svh; bottom: auto; height: 44svh; }
+    .ws-panel { top: calc(9svh + 44svh + 20px); bottom: auto; height: auto; width: auto; right: 0; left: 0; padding: 0 var(--edge) 28px; background: var(--paper); justify-content: flex-start; }
+    .ws-words { margin-top: 14px; }
+    .ws-line { font-size: 24px; }
+    .ws-nav { margin-top: 16px; }
+    .ws-chips { gap: 6px; }
+    .ws-chips .tr-chip { height: 44px; padding: 0 12px; font-size: 13px; }
+    .ws-chips .tr-icon, .ws-trait-tag { display: none; }
+    .ws-cell .img-tags, .ws-card .img-tags { left: 4px; top: 4px; gap: 4px; }
+    .ws-cell .img-tag, .ws-card .img-tag { padding: 4px 6px 3px; }      /* 12px still: nothing smaller */
+    .ws-led { left: calc(28% + 6px); top: 6px; }
+    .ws-run { left: 6px; right: 6px; bottom: 6px; }
+}
+/* reduced motion: four still pictures, each with its line */
+.ws-still { margin-top: clamp(40px, 4.4vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px clamp(12px, 1.6vw, 24px); align-items: start; }
+@media (min-width: 900px) { .ws-still { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ws-still figure { margin: 0; }
+.ws-still figcaption { margin-top: 14px; display: grid; gap: 4px; }
+.ws-still-line { font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
+.ws-still-shelf { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); }
+.ws-cell.is-still, .ws-card.is-still { position: relative; width: auto; height: auto; aspect-ratio: 4 / 5; }
+.ws-cell.is-win .ws-pic { box-shadow: 0 0 0 2px var(--orange); }
+.ws-still-pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 76%; }
+.ws-card.is-still.is-win { --ring: 1; }
+.ws-chips.is-still { position: static; margin-bottom: 16px; }
+.ws-still-tiles { position: relative; aspect-ratio: 8 / 5; }
+.ws-canvas.is-still { left: 0; width: 100%; opacity: 1; }
+.ws-still-note { grid-column: 1 / -1; }

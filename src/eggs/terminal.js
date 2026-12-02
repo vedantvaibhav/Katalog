@@ -1,4 +1,4 @@
-// The terminal: a full-screen glassy shell, catalog@ktlg:~$, with a blinking block cursor.
+// The terminal: a full-screen glassy shell, ktlg:~$, with a blinking block cursor.
 // Opens on the backtick key, on typing "ktlg" anywhere outside a field, or a long press on the K.
 // Tab completes, ↑ ↓ walk the history, Esc or `exit` leaves. On a phone a row of command chips
 // sits above the keyboard. Loaded on first use only.
@@ -50,7 +50,7 @@ const CSS = `
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const PROMPT = '<span class="egg-p">catalog@ktlg<b>:~$</b></span> ';
+const PROMPT = '<span class="egg-p">ktlg<b>:~$</b></span> ';
 const fx = () => import('./fx.js');
 
 // The commands people see in `help`, in order. polaroid stays hidden until `ls -a`.
@@ -91,9 +91,9 @@ export function openTerminal(first) {
     const line = el('div', 'egg-term-line', null, el('span', '', { html: PROMPT }), mirror, input);
     const body = el('div', 'egg-term-body', { 'data-lenis-prevent': '' }, out, line);
     const x = el('button', 'egg-term-x', { type: 'button', text: 'Exit', 'aria-label': 'Close the terminal' });
-    const bar = el('div', 'egg-term-bar', null, el('span', 'egg-term-title', { html: 'catalog@ktlg<i>:</i>~' }), x);
+    const bar = el('div', 'egg-term-bar', null, el('span', 'egg-term-title', { html: 'ktlg<i>:</i>~' }), x);
     const chips = el('div', 'egg-chips', { role: 'toolbar', 'aria-label': 'Commands' });
-    const root = el('div', 'egg-term', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'catalog@ktlg terminal', 'data-lenis-prevent': '' }, bar, body, chips);
+    const root = el('div', 'egg-term', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'KTLG terminal', 'data-lenis-prevent': '' }, bar, body, chips);
     document.body.appendChild(root);
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('egg-in')));
     const unlock = lockScroll();
@@ -140,7 +140,7 @@ export function openTerminal(first) {
             return;
         case 'whoami':
             say('you: someone who reads catalogs closely.');
-            say('me:  catalog@ktlg. We take your product, deconstruct it into a goal (more sales, more eyeballs) and build it into autonomous loops of cataloging. Sloosh makes the pictures. The Warehouse remembers every SKU, test and win.', 'egg-dim');
+            say('me:  KTLG. Conversion rate optimisation for catalogs. Your pictures are the control; Sloosh makes the variations; we test them against it with real shoppers and ship only what beats it. The Warehouse remembers every control, variation and win.', 'egg-dim');
             return;
         case 'pwd': say('/studio/after-dark'); return;
         case 'cd': say('cd: you are already where the work is.', 'egg-dim'); return;
@@ -282,7 +282,7 @@ export function openTerminal(first) {
         }
     };
 
-    say('catalog@ktlg — autonomous cataloging loops.', 'egg-or');
+    say('KTLG — conversion rate optimisation for catalogs.', 'egg-or');
     say(finePointer() ? 'type help. tab completes, ↑ ↓ for history, esc to leave.' : 'tap a command below, or tap here to type.', 'egg-dim');
     if (finePointer()) t.focus();
     if (first) exec(first);

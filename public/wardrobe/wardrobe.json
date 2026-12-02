@@ -1,0 +1,50 @@
+[
+ {
+  "slug": "wide-pants",
+  "title": "Python wide-legs",
+  "fabric": "Snake-print coated leather",
+  "motion": "Strides in place, hems flaring"
+ },
+ {
+  "slug": "trench",
+  "title": "Pinstripe trench",
+  "fabric": "Wool twill, chalk pinstripe",
+  "motion": "Turns slowly, hem trailing"
+ },
+ {
+  "slug": "satin-dress",
+  "title": "Duchess satin gown",
+  "fabric": "Ivory duchess satin",
+  "motion": "Floats mid-twirl, hem rolling"
+ },
+ {
+  "slug": "bomber",
+  "title": "Twill bomber",
+  "fabric": "Heavyweight cotton twill",
+  "motion": "Turns slowly in a breeze"
+ },
+ {
+  "slug": "maxi-dress",
+  "title": "Breeze jersey maxi",
+  "fabric": "Lavender-grey matte jersey",
+  "motion": "Skirt streams in a breeze"
+ },
+ {
+  "slug": "puffer-gloss",
+  "title": "Liquid puffer",
+  "fabric": "Wet-look nylon, lime cords",
+  "motion": "Turns slowly, wet-look gloss"
+ },
+ {
+  "slug": "swirl-dress",
+  "title": "Spiral rib midi",
+  "fabric": "Chocolate fine-rib knit",
+  "motion": "Spins, skirt swirling out"
+ },
+ {
+  "slug": "hood-puffer",
+  "title": "Heated hood puffer",
+  "fabric": "Down-filled nylon, heated lining",
+  "motion": "Turns slowly, floating"
+ }
+]

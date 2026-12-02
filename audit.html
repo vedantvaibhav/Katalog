@@ -3,16 +3,17 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Catalog audit · catalog@ktlg</title>
-    <meta name="description" content="Audit your catalog in two minutes: what it makes people feel, and what to test next.">
-    <meta name="theme-color" content="#0b0403">
+    <title>Catalog CRO audit · KTLG</title>
+    <meta name="description" content="Audit your catalog in two minutes: how your control reads, and which variations to test against it first.">
+    <meta name="theme-color" content="#ffffff">
     <link rel="icon" href="/brand/katalog-mark.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <!-- in the head and render-blocking: the first frame (and the slide in from another page) waits for the page itself -->
+    <script type="module" blocking="render" src="/src/audit/main.jsx"></script>
 </head>
 <body>
     <div id="root"></div>
-    <script type="module" src="/src/audit/main.jsx"></script>
 </body>
 </html>

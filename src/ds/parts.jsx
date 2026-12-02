@@ -87,7 +87,7 @@ export function ChipIndex({ active }) {
                 {SECTIONS.map(([id, label]) => (
                     <li key={id} className="shrink-0" data-id={id}>
                         <a href={`#${id}`} aria-current={active === id ? 'true' : undefined}
-                            className={`brand block border px-3 pb-1 pt-1.5 text-[19px] transition-colors duration-300 ${active === id ? 'border-orange bg-orange text-night' : 'border-line-dark text-cream-2'}`}>{label}</a>
+                            className={`brand flex min-h-[44px] items-center border px-3 pb-1 pt-1.5 text-[19px] transition-colors duration-300 ${active === id ? 'border-orange bg-orange text-night' : 'border-line-dark text-cream-2'}`}>{label}</a>
                     </li>
                 ))}
             </ol>
@@ -103,7 +103,7 @@ export function Swatch({ name, token, value, use, day = false }) {
             className={`group flex min-w-0 flex-col text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange ${light ? 'bg-white text-ink' : 'bg-night text-cream'}`}
             aria-label={`${name}, ${value}. Copy`}>
             <span className="relative block h-24 w-full border-b" style={{ background: value, borderColor: light ? '#e4e2dc' : 'rgba(246,239,230,.12)' }}>
-                <span className={`mono-prompt absolute bottom-2 right-2 px-1.5 py-0.5 text-[11px] opacity-0 transition-opacity group-hover:opacity-100 ${done ? 'opacity-100' : ''} ${light ? 'bg-ink text-white' : 'bg-cream text-night'}`} aria-live="polite">{done ? 'Copied' : 'Copy'}</span>
+                <span className={`mono-prompt absolute bottom-2 right-2 px-1.5 py-0.5 text-[12px] opacity-0 transition-opacity group-hover:opacity-100 ${done ? 'opacity-100' : ''} ${light ? 'bg-ink text-white' : 'bg-cream text-night'}`} aria-live="polite">{done ? 'Copied' : 'Copy'}</span>
             </span>
             <span className="block p-3">
                 <span className="brand block text-[22px]">{name}</span>
@@ -119,7 +119,7 @@ export function CodeLine({ code }) {
     return (
         <div className="flex min-w-0 items-stretch border-t border-line-dark">
             <code className="mono-prompt min-w-0 flex-1 overflow-x-auto whitespace-nowrap px-4 py-3 text-[12px] text-cream-2 [scrollbar-width:thin]">{code}</code>
-            <button type="button" onClick={async () => { if (await copyText(code)) flash(); }} className="brand shrink-0 border-l border-line-dark px-4 text-[17px] text-cream-3 transition-colors hover:text-orange focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-2 focus-visible:outline-orange" aria-label={`Copy: ${code}`}>
+            <button type="button" onClick={async () => { if (await copyText(code)) flash(); }} className="brand min-h-[44px] shrink-0 border-l border-line-dark px-4 text-[17px] text-cream-3 transition-colors hover:text-orange focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-2 focus-visible:outline-orange" aria-label={`Copy: ${code}`}>
                 <span aria-live="polite">{done ? 'Copied' : 'Copy'}</span>
             </button>
         </div>
@@ -148,7 +148,7 @@ export function CurveCard({ name, curve, dur, use }) {
                 <circle cx={8 + x1 * 84} cy={92 - y1 * 84} r="1.8" fill="#f6efe6" /><circle cx={8 + x2 * 84} cy={92 - y2 * 84} r="1.8" fill="#f6efe6" />
             </svg>
             <p className="mono-prompt mt-3 break-words text-[12px] text-cream-2">cubic-bezier({curve.join(', ')})</p>
-            <p className="mt-1 text-[14px] text-cream-3">{use}</p>
+            <p className="mt-1 text-[15px] text-cream-3">{use}</p>
             <div className="relative mt-4 h-[14px] border-y border-line-dark">
                 <motion.span animate={controls} initial={{ left: '0%' }} className="absolute top-1/2 h-[14px] w-[14px] -translate-y-1/2 bg-orange shadow-[0_0_18px_rgba(255,91,15,.7)]" />
             </div>
@@ -168,7 +168,7 @@ export function TypeTester() {
             <div className="flex flex-wrap items-center gap-px border-b border-line-dark bg-line-dark">
                 {FACES.map(([k, l]) => (
                     <button key={k} type="button" onClick={() => setFace(k)} aria-pressed={face === k}
-                        className={`brand flex-1 px-3 pb-2 pt-2.5 text-[19px] transition-colors ${face === k ? 'bg-orange text-night' : 'bg-night text-cream-2 hover:text-cream'}`}>{l}</button>
+                        className={`brand min-h-[44px] flex-1 px-3 pb-2 pt-2.5 text-[19px] transition-colors ${face === k ? 'bg-orange text-night' : 'bg-night text-cream-2 hover:text-cream'}`}>{l}</button>
                 ))}
             </div>
             <div className="min-h-[200px] overflow-hidden break-words p-[var(--pad)] text-cream" style={{ fontSize: size, lineHeight: face === 'display' ? 0.9 : 1.15 }}>

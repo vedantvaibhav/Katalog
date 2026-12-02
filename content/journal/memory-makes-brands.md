@@ -34,7 +34,7 @@ Some are obvious: a colour, a logo, a typeface. But in a catalog, the most power
 
 **A palette.** Not just a brand colour, but a consistent family of tones across the whole catalog. Warm, muted earth. Cool, crisp blue and white. Deep ember reds and oranges. People recognise a palette long before they read a name.
 
-**A light.** Hard midday sun or soft window light. Golden hour or studio glow. The quality of light is one of the strongest signatures a brand can have, and one of the most often abandoned.
+**A light.** Hard midday sun or soft window light. Golden hour or studio glow. The quality of light is one of the strongest signatures a brand can have, and one worth holding steady.
 
 **A posture.** The way people stand, sit, move in your pictures. Relaxed and candid, or poised and still. A brand's posture is its body language.
 
@@ -50,13 +50,13 @@ None of these cues works alone, and none works if it is used once. They work thr
 
 Here is the part most brand teams feel but rarely say out loud. Consistency is boring to make and powerful to see.
 
-Inside a company, people see the brand's pictures every day. They get tired of the palette, the light, the posture. They want something new. So the brand refreshes, and refreshes, and every refresh throws away a little of the memory that was building in customers' heads.
+Inside a company, people see the brand's pictures every day. They get used to the palette, the light, the posture. They want something new. So the look changes, and changes again, and every change throws away a little of the memory that was building in customers' heads.
 
-Outside the company, customers see the brand's pictures occasionally. A few times a week, maybe. They are nowhere near tired. They are only just beginning to recognise the cues. A refresh to them is not exciting. It is confusing.
+Outside the company, customers see the brand's pictures occasionally. A few times a week, maybe. They are nowhere near tired. They are only just beginning to recognise the cues. A new look to them is not exciting. It is confusing. That is why a new look should earn its place the way any variation does: by beating the control with real shoppers.
 
 This is why the effects of brand-building are slow and lasting, and why they are so easy to undo. A single emotional, distinctive picture barely moves the needle. But seen again and again, consistent with everything before it, it slowly changes how people feel about the brand, and that change lingers long after any one campaign ends. Rational, one-off messages spike and fade. Consistent emotional cues build and stay.
 
-Consistency is not the enemy of freshness. The best brands are fresh within a frame. New products, new settings, new stories, but always in the same light, the same palette, the same posture. Variety in the content, constancy in the signature.
+Consistency is not the enemy of newness. A brand can be new within a frame. New products, new settings, new stories, but always in the same light, the same palette, the same posture. Variety in the content, constancy in the signature.
 
 > Variety in the content. Constancy in the signature. That is how memory compounds.
 
@@ -68,22 +68,22 @@ The shopper feels it: an instant, effortless recognition that says "I know this,
 
 The brand team feels it too. When the signature is clear and remembered, every new decision gets easier. Should this product be shot in a studio or on location? Warm or cool? Candid or posed? The memory answers. The team stops arguing about taste and starts building on what is already known to work.
 
-Brands without a memory are anxious. Every shoot is a fresh debate. Every agency brings its own taste. Every season the look drifts a little, and nobody quite notices until the catalog looks like five different brands stitched together.
+Without a memory, a team works harder. Every shoot is a new debate. Every agency brings its own taste. Every season the look can drift a little, until the catalog looks like five different brands stitched together.
 
 ## Why a brand needs a memory of its own
 
 So far we have talked about memory in customers' heads. But there is a second memory that matters just as much: the brand's own.
 
-Most brands have no real memory of their imagery. The pictures live in folders, scattered across drives, agencies and freelancers. Nobody remembers which background made last spring's dresses convert. Nobody remembers that the hand-in-frame shot beat the flat lay for the leather bags. Nobody remembers which crop the bestseller had before it was reshot. Every new campaign starts from a blank brief and somebody's opinion.
+A brand's memory of its imagery usually lives in folders, scattered across drives, agencies and freelancers. Which background made last spring's dresses convert? Did the hand-in-frame shot beat the flat lay for the leather bags? Which crop did the bestseller have before it was reshot? Without a record, each new campaign starts from a blank brief and somebody's opinion.
 
 This is why we built The Warehouse. It is the brain and memory behind every catalog loop: every SKU, every image, every test and every win, remembered. When a new product comes in, it does not start from nothing. It starts from everything the brand has already learned.
 
 The Warehouse remembers the palette, the light, the posture, the settings that are the brand's signature. It remembers which images were tested against which, and which won, and for which audience. It remembers the fabric of every garment and the face of every model, so that consistency is not a hope but a fact.
 
-When the loop makes a new picture, it builds on all of that. The new picture is fresh, a new product, a new setting, a new story, but it belongs. It sits in the catalog as if it had always been there.
+When the loop makes a new picture, it builds on all of that. The new picture is new, a new product, a new setting, a new story, but it belongs. It sits in the catalog as if it had always been there.
 
 :::loop How a loop remembers
-A catalog loop with a memory gets wiser with every batch. Before it makes anything, it asks The Warehouse what this brand looks like and what has worked: the palette, the light, the crops, the winning settings for this category. It generates new imagery inside that signature, so every frame strengthens the brand's distinctive cues instead of diluting them. It tests the new work, and the results go back into memory, not just "this image won" but why: the light, the setting, the hand in frame. Over months, the brand's visual memory becomes something no single shoot could ever hold: a living record of what makes people stop, recognise and buy. Every new picture builds on every old one.
+A catalog loop with a memory gets wiser with every batch. Before it makes anything, it asks The Warehouse what this brand looks like and what has worked: the palette, the light, the crops, the winning settings for this category. It generates new imagery inside that signature, so every frame strengthens the brand's distinctive cues instead of diluting them. It tests the new work against the control, and the results go back into memory, not just "this image won" but why: the light, the setting, the hand in frame. Over months, the brand's visual memory becomes something no single shoot could ever hold: a living record of what makes people stop, recognise and buy. Every new picture builds on every old one.
 :::
 
 ## Memory at scale
@@ -124,7 +124,7 @@ Shared pictures do something paid pictures cannot. They carry a friend's endorse
 
 A coffee brand that always shows its cups in the same warm morning light becomes the morning. A skincare brand that always shows real skin texture in soft daylight becomes the honest one. A furniture brand with a signature palette of oak and linen becomes a feeling you walk into. An electronics brand that always shows hands in frame becomes the human one.
 
-Every category can own a memory. Most do not, because they never decide what it is, and never keep a record of what works.
+Every category can own a memory. It starts with deciding what it is, and keeping a record of what works.
 
 ## Questions for your brand team
 
@@ -138,9 +138,9 @@ Every category can own a memory. Most do not, because they never decide what it 
 
 - **The blind test.** Strip the logo from ten catalog images and ask people outside the team to name the brand. Note which images they recognise and why.
 - **Name your cues.** Write down three distinctive cues and hold every image in the next batch to them.
-- **Fresh within the frame.** Test new settings while holding light and palette constant, against new settings with a new look.
+- **New within the frame.** Test new settings while holding light and palette constant, against new settings with a new look.
 - **Build a memory.** Gather last year's tests and winners in one place, and brief the next drop from them.
 - **Shareable frames.** Add one image per collection made to be beautiful on its own, and track saves and shares.
-- **Personal at scale.** Test one image personalised by city, store or language against a generic version.
+- **Personal at scale.** Test one image personalised by city, store or language against the current version, the control.
 
 Want to see which cues your catalog already owns, and which could grow stronger? [Run the free audit](/audit).
