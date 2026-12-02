@@ -5,10 +5,10 @@
 //   the wheel (held, Wheel.jsx): the ring round the opening words, all of it on screen on landing
 //     → the six stages, each circle playing its stage (Scenes.jsx)
 //     → the winner leaves the last scene's shelf and goes down into the board (hand.js)
-//   → "One control. Three hundred variations."
-//   → the board (held, Board.jsx: the board on top, the count and one line under it):
-//     1 control → 3 variations → 300 → 40 → 8 → 1 winner, the grid blurring away behind it
-//   → tested where you sell (one small row of platform glyphs, platforms.js)
+//   → the board (held, Board.jsx: the board on top, the words centred under it): it lands as the
+//     one control, "One control. Three hundred variations." under it; then, the count and its
+//     line together, 3 variations → 300 → 40 → 8 → 1 winner, the grid blurring away behind it
+//   → tested where you sell (one small centred row of platform logos in their colours, platforms.js)
 //   → proof (one headline, five numbers) → the band → the footer.
 // The words keep to the owner's positioning: your pictures are the control, we test variations
 // against it, a variation ships only if it beats it (never: your catalog is bad, tired, worse).
@@ -19,7 +19,7 @@ import { MotionConfig } from 'framer-motion';
 import { Shell } from '../shared/Shell.jsx';
 import { Wheel } from './Wheel.jsx';
 import { Board } from './Board.jsx';
-import { Compete, Platforms, Proof } from './Sections.jsx';
+import { Platforms, Proof } from './Sections.jsx';
 import { useLenis } from './fx.jsx';
 import './loop.css';
 
@@ -29,7 +29,6 @@ export default function App() {
         <MotionConfig reducedMotion="user">
             <Shell current="/loop" band="Put it on repeat.">
                 <Wheel />
-                <Compete />
                 <Board />
                 <Platforms />
                 <Proof />

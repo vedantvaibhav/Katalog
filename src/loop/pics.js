@@ -3,7 +3,7 @@
 // glide, and scaling the whole 1116 x 2000 sheet for each of its tiles is slow; nine pictures of
 // about 350 x 430 are not. They are handed to CSS as --p0 … --p8 (object URLs), so a tile is just
 // `background-image: var(--p3)`. Until they are cut a tile shows its soft fill.
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { IMG, crop } from './data.js';
 
 /** The window on each cell: a little inside it (the sheet has white gutters), at a height that suits the look. */
@@ -32,16 +32,19 @@ export function cut() {
     return cutting;
 }
 
-/** The style that carries the nine pictures (--p0 … --p8) to everything under it; empty until they are cut. */
-export function usePics() {
-    const [vars, setVars] = useState(null);
+/** The nine looks' addresses themselves (null until they are cut), for an <img>: the board's big pictures. */
+export function useLooks() {
+    const [urls, setUrls] = useState(null);
     useEffect(() => {
         let dead = false;
-        cut().then((urls) => {
-            if (dead || !urls) return;
-            setVars(Object.fromEntries(urls.map((u, i) => [`--p${i}`, `url(${u})`])));
-        });
+        cut().then((u) => { if (!dead && u) setUrls(u); });
         return () => { dead = true; };
     }, []);
-    return vars || undefined;
+    return urls;
+}
+
+/** The style that carries the nine pictures (--p0 … --p8) to everything under it; empty until they are cut. */
+export function usePics() {
+    const urls = useLooks();
+    return useMemo(() => (urls ? Object.fromEntries(urls.map((u, i) => [`--p${i}`, `url(${u})`])) : undefined), [urls]);
 }

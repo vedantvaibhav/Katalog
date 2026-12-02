@@ -168,7 +168,7 @@ const casePage = (c) => {
         </article>
         <aside class="cs-side">
             <dl class="cs-facts">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>The work</dt><dd>${tags(c)}</dd></div></dl>
-            <div class="cs-cta"><p>Want this for your brand?</p><a class="cta-pill" href="#/contact" data-go="contact"><span>Book a call</span><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+            <div class="cs-cta"><canvas class="cs-cta-dots" aria-hidden="true"></canvas><p class="cs-cta-h">Want this for your brand?</p><p class="cs-cta-p">Send one product. We&rsquo;ll make its first variations and test them against your control.</p><a class="cta-pill" href="#/contact" data-go="contact"><span>Book a call</span><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
         </aside>
     </div>
     <a class="block next rise" ${link(next)}>
@@ -500,7 +500,13 @@ export class Pages {
      */
     _show(route, plain = false) {
         const name = this._section(route);
-        if (name === 'case') this.sections.get('case').innerHTML = casePage(bySlug(route.slice(5)));
+        if (name === 'case') {
+            this.sections.get('case').innerHTML = casePage(bySlug(route.slice(5)));
+            // the side card's field of dots (the band's own field, lit all over: the words sit below it)
+            this._caseDots?.();
+            const dots = this.sections.get('case').querySelector('.cs-cta-dots');
+            this._caseDots = dots ? mountDotField(dots, { clear: false, top: 0.6, fps: 30 }) : null;
+        }
         for (const [n, section] of this.sections) {
             section.hidden = n !== name;
             if (n !== name) continue;

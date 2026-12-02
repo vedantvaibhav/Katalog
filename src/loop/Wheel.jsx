@@ -13,9 +13,9 @@
 //   line sits on the left, clear of every circle: the neighbours pass above and below on the right
 //   only. Arrows under the line step through. On phones the circle is above and the line below it.
 // 3 The hand-over. Once the last stage has held, one picture, the winner on the last scene's
-//   shelf, leaves it and goes down the page into the board, where it is the control the board
-//   starts from (hand.js; Board.jsx draws the picture). The line and the other circles fade; the
-//   circle itself stays and leaves with the page.
+//   shelf, leaves it and goes down the page into the board, which follows directly: it lands in
+//   the middle of the board, the control the board starts from (hand.js; Board.jsx draws the
+//   picture). The line and the other circles fade; the circle itself stays and leaves with the page.
 //
 // As on offmenu.design, the wheel does not follow the scroll one-to-one. Where the page is
 // scrolled to sets a target (a turn of the ring, how far it has swung out, which stage is in
@@ -27,7 +27,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useStill } from './fx.jsx';
 import { Scene } from './Scenes.jsx';
 import { usePics } from './pics.js';
-import { hand } from './hand.js';
+import { hand, DROP } from './hand.js';
 
 // The words follow the owner's positioning (2 Dec 2026): the brand's own pictures are the control,
 // respected; we make variations, test them against it, and one ships only if it beats it. Never
@@ -48,8 +48,8 @@ const GAP = (Math.PI * 2) / DOTS;
 const BOX = 400;
 
 // The scroll, in viewport heights: the ring turning, the swing out, one stage a step, the last
-// stage's hold, then the picture's way down into the board (all of it while the scene is still held)
-const RING = 1.1, SWING = 0.7, STEP = 0.7, HOLD = 0.45, DROP = 0.65;
+// stage's hold, then DROP (hand.js) while the picture sets off for the board and the line fades
+const RING = 1.1, SWING = 0.7, STEP = 0.7, HOLD = 0.45;
 /** How quickly the wheel catches up with its target: the time constant of the ease, in seconds
  * (offmenu.design's, measured: ~0.45). */
 const TAU = 0.45;
@@ -142,8 +142,8 @@ export function Wheel() {
             const vw = window.innerWidth;
             const top = el.getBoundingClientRect().top;
             const vh = box.offsetHeight || window.innerHeight;
-            // off screen: before the wheel the picture is on its shelf, after it in the board
-            if (top > vh || top < -(TALL + 1.1) * vh) { now.live = false; hand.p = top > vh ? 0 : 1; hand.el = null; return; }
+            // off screen: nothing to draw (Board.jsx keeps track of the picture on its way: hand.js)
+            if (top > vh || top < -(TALL + 1.1) * vh) { now.live = false; return; }
             const y = Math.max(0, -top) / vh;                     // how far in, in viewport heights
             const bar = Math.max(0, top + window.scrollY);        // the top bar's height: what is above the scene on landing
 
@@ -183,7 +183,6 @@ export function Wheel() {
             // the way out: the other circles and the line go, and the winner leaves the last scene's
             // shelf for the board (Board.jsx draws it from there on: hand.js)
             const sixth = nearest % N === N - 1 && s > 0.9;
-            hand.p = sixth ? o : 0;
             hand.el = sixth ? (items.current[nearest]?.querySelector('.sc6-win') ?? null) : null;
             for (let i = 0; i < DOTS; i++) {
                 const node = items.current[i], was = put[i];
@@ -203,7 +202,7 @@ export function Wheel() {
                 if (node.firstChild) node.firstChild.style.transform = `scale(${(size / BOX).toFixed(4)})`;
                 if (Math.abs(op - was.op) > 0.003) { node.style.opacity = op.toFixed(3); was.op = op; }
                 // only the circle in place plays its scene; the rest are stills
-                const given = i === nearest && sixth && o > 0.003;
+                const given = i === nearest && sixth && hand.p > 0.003;
                 const live = i === nearest && near > 0.6 && s > 0.6 && !given;
                 if (live !== was.live) { node.classList.toggle('is-live', live); was.live = live; }
                 // the shelf's winner has left for the board

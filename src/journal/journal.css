@@ -77,8 +77,8 @@
 .j-figure figcaption { margin-top: .7em; font-size: 13px; color: var(--quiet); }
 
 /* :::loop, a soft-fill callout card */
-.j-loop { margin: 2em 0; padding: 1.4em 1.5em 1.5em; background: var(--fill); border-radius: 10px; }
-.j-loop-label { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; background: var(--ink); color: #fff; font: 500 12px/1.35 Geist, sans-serif; padding: 3px 10px 3px 7px; }
+.j-loop { --pill: #fff; margin: 2em 0; padding: 1.4em 1.5em 1.5em; background: var(--fill); border-radius: 10px; }
+.j-loop-label { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; background: var(--pill); color: var(--ink); font: 500 12px/1.35 Geist, sans-serif; padding: 3px 10px 3px 7px; }
 .j-loop-label svg { width: 12px; height: 12px; color: var(--orange); }
 .j-loop-body { margin-top: 1em; color: #333; font-size: 16px; }
 .j-loop-body > * + * { margin-top: .8em; }
@@ -97,10 +97,10 @@
 .j-chips-scroll { scrollbar-width: none; }
 .j-chips-scroll::-webkit-scrollbar { display: none; }
 .j-chip { display: inline-flex; align-items: baseline; gap: 7px; border-radius: 999px; background: var(--fill); color: var(--ink); font: 400 15px/1 Geist, sans-serif; padding: 11px 16px 10px; white-space: nowrap; transition: background-color .2s var(--ease), color .2s var(--ease); }
-.j-chip:hover { background: #ecebe8; }
-.j-chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.j-chip:hover { background: var(--fill-2); }
+.j-chip[aria-pressed="true"] { background: var(--pill-on); color: var(--ink); font-weight: 500; }
 .j-chip-n { font-size: 12px; color: var(--quiet); font-feature-settings: "tnum"; }
-.j-chip[aria-pressed="true"] .j-chip-n { color: rgba(255, 255, 255, .6); }
+.j-chip[aria-pressed="true"] .j-chip-n { color: var(--body); font-weight: 400; }
 .j-chip:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 
 /* ---------- a post, after Ramp's blog (2 Dec 2026) ---------- */

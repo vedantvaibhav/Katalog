@@ -25,14 +25,3 @@ export function crop(key, cx, cy, wf, zoom = 1) {
     const y = clamp(cy * im.h - h / 2, 0, im.h - h);
     return { key, x: x / im.w, y: y / im.h, w: w / im.w, h: h / im.h };
 }
-
-// The CSS that shows a crop filling its box.
-export function cropStyle(c) {
-    const px = c.w < 1 ? (c.x / (1 - c.w)) * 100 : 0;
-    const py = c.h < 1 ? (c.y / (1 - c.h)) * 100 : 0;
-    return {
-        backgroundImage: `url(${IMG[c.key].src})`,
-        backgroundSize: `${100 / c.w}% ${100 / c.h}%`,
-        backgroundPosition: `${px}% ${py}%`
-    };
-}

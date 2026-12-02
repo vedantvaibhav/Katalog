@@ -251,7 +251,7 @@ body:not(.loading) .hero-cta { opacity: 1; translate: none; }
 
 /* ---- pages: one white sheet, laid out after zypsy.com (the owner's reference, 1 Dec 2026).
    It comes up over the home quickly, and drops away again ------------------------------------ */
-#page { --body: #5c5c5c; --quiet: #8a8a8a; --hair: #e8e8e8; --fill: #f4f3f1; position: fixed; inset: 0; z-index: 10; background: var(--white); color: var(--ink); visibility: hidden; clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%); }
+#page { --body: #5c5c5c; --quiet: #8a8a8a; --hair: #e8e8e8; --fill: #f4f3f1; --fill-2: #ecebe8; --pill: #e9e7e3; --pill-on: #d8d6d1; --glass: rgba(244, 243, 241, 0.86); position: fixed; inset: 0; z-index: 10; background: var(--white); color: var(--ink); visibility: hidden; clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%); }
 body.page-open #page { visibility: visible; clip-path: none; animation: wave-in 0.42s linear both; }
 body.page-leaving #page { animation: wave-out 0.4s linear both; }
 body.page-instant #page { animation: none; }
@@ -292,7 +292,8 @@ h2 { margin: 0; font: 300 clamp(30px, 3.4vw, 56px)/1.04 var(--text); letter-spac
 .link { display: inline-flex; align-items: baseline; gap: 6px; font: 400 15px/1.3 var(--text); color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(20, 20, 20, 0.35); transition: text-decoration-color 0.15s; white-space: nowrap; }
 .link > span[aria-hidden] { text-decoration: none; display: inline-block; }
 .link:hover, a:hover > .link { text-decoration-color: var(--orange); }
-.pill { display: inline-block; padding: 4px 9px 3px; border-radius: 999px; background: var(--ink); color: var(--white); font: 500 12px/1.2 var(--text); letter-spacing: 0.01em; white-space: nowrap; }
+/* a pill is light grey with black text, everywhere (the owner, 2 Dec 2026); grey when it is the one picked */
+.pill { display: inline-block; padding: 4px 9px 3px; border-radius: 999px; background: var(--pill); color: var(--ink); font: 500 12px/1.2 var(--text); letter-spacing: 0.01em; white-space: nowrap; }
 .tags { display: flex; flex-wrap: wrap; gap: 5px; }
 .name { display: block; font: 400 19px/1.25 var(--text); letter-spacing: -0.01em; color: var(--ink); }
 .line { display: block; margin-top: 6px; font: 400 15px/1.5 var(--text); color: var(--body); text-wrap: pretty; }
@@ -314,7 +315,7 @@ h2 { margin: 0; font: 300 clamp(30px, 3.4vw, 56px)/1.04 var(--text); letter-spac
 .case:hover .arr { color: var(--orange); }
 /* what the work was, laid on the picture as glass pills */
 .shot > .tags { position: absolute; left: 12px; top: 12px; z-index: 2; gap: 6px; }
-.shot > .tags .pill { padding: 7px 11px 6px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4); border: 0; font: 500 12px/1 var(--text); color: #fff; }
+.shot > .tags .pill { padding: 7px 11px 6px; background: var(--glass); -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4); border: 0; font: 500 12px/1 var(--text); color: var(--ink); }
 .case .name { margin-top: 14px; font-size: 21px; }
 .case:focus-visible { outline: 2px solid var(--orange); outline-offset: 6px; border-radius: 10px; }
 
@@ -335,20 +336,22 @@ body.on-case .top-back, body.on-contact .top-back { display: inline-block; }
 body.on-contact .top { min-height: calc(18px + 6 * 1.3 * 16px + 5 * 7px + env(safe-area-inset-top, 0px)); box-sizing: border-box; }
 /* the picture full width, the headline and three numbers on it */
 .scroller { overflow-x: hidden; }
-.cs-hero { position: relative; width: 100vw; margin: clamp(20px, 2.4vw, 36px) 0 0 calc(50% - 50vw); height: clamp(560px, 86vh, 860px); overflow: hidden; background: var(--ink); }
+/* the white strip above the picture is as deep under the logo as above it: 18px each way (the owner) */
+.cs-hero { position: relative; width: 100vw; margin: 18px 0 0 calc(50% - 50vw); height: clamp(560px, 86vh, 860px); overflow: hidden; background: var(--ink); }
 .cs-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cs-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 10, 10, 0) 35%, rgba(10, 10, 10, 0.72) 100%); }
 /* the words sit in one fixed column, the same as the story below, so they read easily (the picture stays full width) */
-.cs-hero-copy { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; max-width: 1560px; margin: 0 auto; padding: 0 var(--edge) clamp(28px, 3.4vw, 52px); box-sizing: border-box; color: #fff; }
+.cs-hero-copy { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; max-width: calc(1180px + 2 * var(--edge)); margin: 0 auto; padding: 0 var(--edge) clamp(28px, 3.4vw, 52px); box-sizing: border-box; color: #fff; }
 .cs-brand { margin: 0 0 12px; font: 500 14px/1 var(--text); letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.8); }
 .cs-hero h1 { max-width: 20ch; font: 400 clamp(36px, 4.4vw, 72px)/1 var(--text); letter-spacing: -0.035em; color: #fff; }
 .cs-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 980px; margin-top: clamp(28px, 3vw, 48px); }
 .cs-stat b { display: block; font: 400 clamp(28px, 2.6vw, 44px)/1 var(--text); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .cs-stat span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, 0.75); }
 /* the story on the left, the facts on the right, held in view while you read */
-.cs-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 20px; align-items: start; max-width: 1180px; margin: 0; padding-top: clamp(56px, 6vw, 104px); }
-section[data-page="case"] .next { max-width: 1180px; }
-.cs-main { grid-column: 1 / span 8; }
+.cs-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 20px; align-items: start; max-width: 1180px; margin: 0 auto; padding-top: clamp(56px, 6vw, 104px); }
+/* a case study is one centred column, 1180px: the words on the picture, the story, the next case (the owner, twice: "this particular page should all be center-aligned") */
+section[data-page="case"] .next { max-width: 1180px; margin-left: auto; margin-right: auto; }
+.cs-main { grid-column: 1 / span 7; }
 .cs-main > * { max-width: 62ch; }
 .cs-lead { margin: 0; max-width: 36ch; font: 300 clamp(24px, 2.2vw, 34px)/1.3 var(--text); letter-spacing: -0.02em; color: var(--ink); }
 .cs-part { margin-top: clamp(56px, 5vw, 88px); }
@@ -359,14 +362,22 @@ section[data-page="case"] .next { max-width: 1180px; }
 .cs-more { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--hair); }
 .cs-more .cs-stat b { color: var(--ink); }
 .cs-more .cs-stat span { color: var(--body); }
-.cs-side { grid-column: 10 / -1; position: sticky; top: 28px; display: flex; flex-direction: column; gap: 22px; }
-.cs-facts { margin: 0; }
-.cs-facts > div { padding: 12px 0; border-top: 1px solid var(--hair); }
+/* the side column is one big card (the owner: "a big, richer card"): the facts at the top, then the
+   way in on a twinkling field of dots, the same field as the band's, with a line under the question
+   and the pill across the card's width */
+.cs-side { --pill: var(--white); grid-column: 9 / -1; position: sticky; top: 28px; display: flex; flex-direction: column; overflow: hidden; border-radius: 10px; background: var(--fill); }
+.cs-facts { margin: 0; padding: clamp(20px, 2vw, 28px) clamp(20px, 2vw, 28px) clamp(12px, 1.4vw, 20px); }
+.cs-facts > div { padding: 13px 0; border-top: 1px solid var(--line); }
+.cs-facts > div:first-child { border-top: 0; padding-top: 0; }
 .cs-facts dt { font-size: 13px; color: var(--quiet); }
-.cs-facts dd { margin: 3px 0 0; font-size: 15px; color: var(--ink); }
-.cs-facts dd .tags { margin-top: 4px; }
-.cs-cta { padding: 20px; border-radius: 10px; background: var(--fill); }
-.cs-cta p { margin: 0 0 14px; font: 400 19px/1.25 var(--text); letter-spacing: -0.01em; }
+.cs-facts dd { margin: 4px 0 0; font-size: 16px; color: var(--ink); }
+.cs-facts dd .tags { margin-top: 6px; }
+.cs-cta { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: clamp(28px, 3vw, 44px) clamp(20px, 2vw, 28px) clamp(20px, 2vw, 28px); background: var(--fill-2); }
+.cs-cta-dots { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.9; -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.3) 38%, transparent 58%); mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.3) 38%, transparent 58%); pointer-events: none; }
+.cs-cta > :not(canvas) { position: relative; }
+.cs-cta-h { margin: clamp(56px, 5vw, 72px) 0 0; font: 300 clamp(26px, 2.4vw, 36px)/1.08 var(--text); letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+.cs-cta-p { margin: 0 0 12px; max-width: 30ch; font-size: 15px; line-height: 1.5; color: var(--body); }
+.cs-cta .cta-pill { align-self: stretch; justify-content: space-between; }
 .did { display: grid; }
 .did > div { padding: 18px 0 20px; border-top: 1px solid var(--hair); }
 .next { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: end; color: inherit; text-decoration: none; }

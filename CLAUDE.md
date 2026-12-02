@@ -64,7 +64,9 @@ change both together.
   with a short blur-and-rise (`startBrandSwap` in `src/pages.js`); only while on screen, never
   with reduced motion (the owner, 2 Dec 2026).
 - Tokens (`:root` in `src/shared/tokens.css`; the same values in `src/site.css`): paper `#fff`,
-  ink `#141414`, body `#5c5c5c`, quiet `#8a8a8a`, hair `#e8e8e8`, fill `#f4f3f1`, orange
+  ink `#141414`, body `#5c5c5c`, quiet `#8a8a8a`, hair `#e8e8e8`, fill `#f4f3f1`, fill-2
+  `#ecebe8`, pill `#e9e7e3`, pill-on `#d8d6d1`, glass `rgba(244,243,241,.86)` (a soft-fill card
+  sets `--pill: #fff`), orange
   `#ff5b0f`, orange-ink `#e24a05` (small orange text on white), band `#f2f1ef`, footer `#151515`.
   Edge `clamp(16px, 2.4vw, 36px)`; page width 1560px; between sections `clamp(96px, 9vw, 140px)`;
   under an intro `clamp(40px, 4.4vw, 64px)`; radius 10px (pictures, soft cards), 999px (pills), 50% (round
@@ -106,10 +108,12 @@ change both together.
 - On a standard page it also starts at the same height: the h1's top-left is **(35, 235) at
   1440×900** on Work, Get in touch, Audit, Journal and What we do (the top bar's 178px, then
   `clamp(32px, 4vw, 72px)`); (16, 76) on a phone.
-- A narrower "punched-in" column (1180px: a case study's story) **hangs from the left
-  edge. It is never centred.**
+- A narrower "punched-in" column hangs from the left edge; it is not centred. **The one
+  exception is a case study**: the owner asked twice for that page to be centre-aligned, so the
+  words on its picture, its story with the side card, and the next case sit in one centred
+  1180px column (130px either side at 1440).
 - Detail pages keep their own height (a case study's headline on its picture, a post's title in
-  its header band) but the same left edge.
+  its header band). A post keeps the same left edge; a case study is centred (above).
 - Measure it: `getBoundingClientRect()` of the h1 once it has risen in (it travels 12px).
 
 **Intro** (`.intro`)
@@ -124,8 +128,8 @@ change both together.
 
 **Cards** (Work `.case`, journal `PostCard`, /loop's loops, /what-we-do's outcomes)
 - Picture 4:3, radius 10px, `object-fit: cover`, on the soft fill `#f4f3f1`.
-- What it is sits on the picture as **glass tags**, 12px in from the top left:
-  `rgba(20,20,20,.5)`, `backdrop-filter: blur(10px) saturate(1.4)`, white Geist 500 12px,
+- What it is sits on the picture as **glass tags**, 12px in from the top left: a light frosted
+  glass `rgba(244,243,241,.86)`, `backdrop-filter: blur(10px) saturate(1.4)`, ink Geist 500 12px,
   padding `7px 11px 6px`, **no border** (`.img-tag`; `.shot .pill` in site.css).
 - Under it: the name with an arrow at the right end of its line, then one line. No number above
   the name, no second link inside the card.
@@ -136,8 +140,10 @@ change both together.
 
 **Reading pages** (a case study, a post)
 - The picture (or the post's soft-fill header band) runs the full width; every word sits in one
-  fixed column of 1180px that hangs from the left edge (a post's sits on the 12-column grid). The story on the left (62–68ch), a sticky column beside it:
-  a case study's facts and "Book a call" card on the right; a post's contents and audit card on
+  fixed column of 1180px, centred on a case study, hanging from the left edge on a post (a post's sits on the 12-column grid). The story on the left (62–68ch), a sticky column beside it:
+  a case study's side card on the right (one big soft-fill card, columns 9–12: the facts, then
+  on a field of the band's dots "Want this for your brand?", one line and the "Book a call" pill
+  across its width; the owner asked for "a big, richer card"); a post's contents and audit card on
   the left. The next case study or read, then the band. Only the back link in the top bar.
 - /audit (the owner, 2 Dec 2026: "make it full… it doesn't feel like a drop… way too much text"):
   the headline at the page's left edge, then two columns on the full page width. The drop on the
@@ -162,8 +168,11 @@ change both together.
 - Inside a flow (the audit): `.btn`, a plain ink pill, and `.btn-ghost`, white with a hairline.
 - A text link: "↳" and the words, 15px ink, a 1px underline 4px below that turns orange on
   hover (`.cta`; `.link` in site.css).
-- A small label is an ink tag, white 12px (`.tag`; `.pill`). Chips are soft-fill pills, a deeper
-  fill on hover, ink when picked (`.j-chip`, `.tr-chip`). No rings, no borders.
+- **Pills are light grey with black text, everywhere** (the owner, 2 Dec 2026: "grey, light
+  grey… black text"). A small label: `--pill`, ink 12px Geist 500 (`.tag`; `.pill`; white on a
+  soft-fill card, which sets `--pill: #fff`). Chips: soft fill, `--fill-2` on hover, **`--pill-on`
+  with ink 500 when picked** (`.j-chip`, `.tr-chip`). Never an ink pill with white text; the only black pills are
+  the buttons. No rings, no borders.
 
 **Band and footer**
 - Every page but Get in touch ends on the band (`.band`, `clamp(560px, 92vh, 880px)` tall,
@@ -713,14 +722,20 @@ its clients or its numbers; KTLG's own proof only (the case studies in src/cases
   under the top bar (the owner: "all the items visible properly… moved a little bit up"), its
   opening words small inside it under the orange label "The CRO loop"; six stages, each circle
   an animated scene (`Scenes.jsx`; pictures cut from `catalog.jpg` by `pics.js`); after stage 6
-  one picture, not the whole circle, lifts out and goes down into the board (`hand.js` is the
-  state the wheel and board share); "One control. Three hundred variations." and the pinned
-  board: 1 control alone → 3 variations beside it → 300 → 40 → 8 → 1, the count in orange and
-  **one line** per step, no second line ("Start with your control." / "Make three variations of
+  one picture, not the whole circle, lifts out and stays on screen all the way down to the
+  centre of the pinned board (`hand.js` is the state the wheel and board share), where it lands
+  as the one control with **"One control. Three hundred variations." under it, inside the pinned
+  scene** (no separate headline section; the picture never crosses the words); scrolling then
+  changes the text under the board: 3 variations beside the control → 300 → 40 → 8 → 1, **the
+  orange count right beside its one line as one centred pair** (count above the line on phones;
+  the owner found the count at the far left "very disconnected"): "Make three variations of
   it." / "Then three hundred." / "Two AI checks and a person pass forty." / "Eight go live
-  against your control." / "One beats it. That one ships."); as the winner steps forward the
-  grid behind it blurs and fades away; a row of platform icons "Tested where you sell"
-  (`platforms.js`, simple-icons CC0); "Loops already running." with the five stats only; band
+  against your control." / "One beats it. That one ships."; as the winner steps forward the grid
+  behind it blurs and fades away. The board's big pictures are real images cut inside the
+  sheet's gutters, covering a 10px frame (a pale band at the edges was the "roundness issue").
+  Then "Tested where you sell", **centred, every logo in its own brand colour** (`platforms.js`;
+  simple-icons CC0, a four-colour Google G, the envelope in ink); "Loops already running." with
+  the five stats only; band
   "Put it on repeat." Gone at the owner's word: "Then it runs again.", the SHEIN and Derby cards
   and the closing pair of buttons after the stats ("the band is more than enough"), and every
   "An illustration, not client data" tag on this page (the owner's instruction wins over the

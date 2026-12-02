@@ -1,9 +1,9 @@
 // The board's pictures and its 300 tiles (Board.jsx). Every picture is a window on a case study image in
 // public/work/ (the crop helpers in data.js), mostly the 3x3 catalog sheet: one product,
 // many ways. The 300 tiles are drawn on one canvas (Board.jsx) from a small atlas cut once from
-// these windows; the four first pictures (the control and its first three variations) are divs
-// with a CSS background (cropStyle).
-import { crop, cropStyle } from './data.js';
+// these windows; the four first pictures (the control and its first three variations) and the
+// winner are elements of their own, each one of the nine looks pics.js cuts from the sheet.
+import { crop } from './data.js';
 
 /** The board's two shapes, both 300 tiles of about 4:5: wide (the board sits above its words, so
  * it is broad and low) and, on phones, nearly square. `ratio` is the board's width over its height. */
@@ -36,11 +36,10 @@ const h = (n) => { let x = (n * 2654435761) | 0; x ^= x >>> 15; x = Math.imul(x,
 
 /** The first four pictures, which the board grows out of: the control (the product's plain look,
  * the picture that comes down from the wheel) and the first three variations of it. */
-export const SEED_CROP = [cell(5), cell(0), cell(3), cell(8)];
-export const SEED_STYLE = SEED_CROP.map(cropStyle);
-/** The winner is a variation, not one of the control's pictures: this one of SOURCES. */
-const WIN_SRC = 4;
-export const WIN_STYLE = cropStyle(SOURCES[WIN_SRC]);
+export const SEED_LOOKS = [5, 0, 3, 8];
+export const SEED_CROP = SEED_LOOKS.map((i) => cell(i));
+/** The winner is a variation, not one of the control's pictures: this look (it is SOURCES[4] too, for its tile). */
+export const WIN_LOOK = 4;
 
 /**
  * Every tile: its place, its picture, its rank (by distance from the middle, so the board grows out
@@ -68,7 +67,7 @@ export function board({ cols, rows }) {
     const seeds = [0, 1, 2, 3].map((s) => tiles.find((t) => t.seed === s));
     seeds[0].k = 2; seeds[1].k = 1; seeds[2].k = 2; seeds[3].k = 1;
     const winner = pool[0];
-    winner.k = 3; winner.src = WIN_SRC; winner.flip = false;
+    winner.k = 3; winner.src = WIN_LOOK; winner.flip = false;
     return { tiles, seeds, seedAt, winner, cols, rows };
 }
 

@@ -155,7 +155,7 @@ html.lenis, html.lenis body { height: auto; }
     font: 500 14px/1 Geist, sans-serif; transition: background-color .3s var(--ease), color .3s var(--ease); }
 .tr-icon { width: 17px; height: 17px; flex: none; color: var(--quiet); transition: color .3s var(--ease); }
 .tr-chip:hover, .tr-chip.is-owned { background: #e4e3df; }
-.tr-chip.is-on, .tr-chip.is-on:hover { background: var(--ink); color: #fff; }
+.tr-chip.is-on, .tr-chip.is-on:hover { background: var(--pill-on); color: var(--ink); font-weight: 500; }
 .tr-chip.is-on .tr-icon { color: var(--orange); }
 .tr-chip:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 @media (pointer: coarse) { .tr-chip { height: 44px; } }

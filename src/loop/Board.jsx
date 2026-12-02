@@ -1,34 +1,42 @@
-// The heart of /loop after the wheel, held on screen while you scroll. It starts from ONE picture,
-// the control: the winner that left the wheel's last scene (hand.js) lands here, alone. Then three
-// variations appear beside it; then the four go to their places and the board grows out of them to
-// three hundred (the count climbing, the one orange thing); then it thins out, 300 → 40 → 8 → 1,
-// until one variation is left and steps forward, the grid behind it blurring away so it stands
-// alone (the owner, 2 Dec 2026: "one control, three variations, and then it turns into multiple,
-// and then the whole shortlist thing"; "remove the grid from behind, like blur it away").
+// The heart of /loop, held on screen while you scroll, straight after the wheel. It opens on ONE
+// picture, the control, in the middle of the board, with the headline under it ("One control.
+// Three hundred variations."): the winner that left the wheel's last scene (hand.js) comes down
+// the page as the board comes up and lands there, never crossing the words, which sit under the
+// board. Then, as you scroll, the words under the board change step by step: three variations
+// appear beside the control; the four go to their places and the board grows out of them to three
+// hundred (the count climbing, the one orange thing); it thins out, 300 → 40 → 8 → 1, until one
+// variation is left and steps forward, the grid behind it blurring away so it stands alone (the
+// owner, 2 Dec 2026: "when the image is in the center, let's have [the headline] below, and then
+// when I scroll, the text changes"; "remove the grid from behind, like blur it away").
 //
-// One below the other, not side by side: the board on top, wide and centred, and under it, on the
-// board's own width, the count and ONE line ("just one text, which sort of explains everything").
-// The words have a fixed height and the board takes what is left of the screen, so words never sit
-// on a tile. The board is 25 x 12 tiles on wide screens and 20 x 15 on phones (tiles.js, GRIDS).
+// One below the other: the board on top, wide and centred, and under it, centred, the words: the
+// headline first, then for each step the count and ONE line as a pair, the count right beside its
+// line (the owner found them "very disconnected" apart). The words have a fixed height and the
+// board takes what is left of the screen, so words never sit on a tile. The board is 25 x 12 tiles
+// on wide screens and 20 x 15 on phones (tiles.js, GRIDS).
 //
-// As in Wheel.jsx, the scroll only sets a target (the variations out, how far the board has grown,
-// which cut is on) and the board glides to it on its own clock: an exponential ease, time constant
-// 0.45 s. The 300 tiles are drawn on one canvas (painter.js) from three numbers: n tiles shown, s
-// the cut, w the winner's step forward. The first four pictures are their own elements, gliding
-// from big to their cells; the winner is its own element too, stepping forward from its cell.
+// As in Wheel.jsx, the scroll only sets a target (how far the control has come, the variations
+// out, how far the board has grown, which cut is on) and the board glides to it on its own clock:
+// an exponential ease, time constant 0.45 s. The 300 tiles are drawn on one canvas (painter.js)
+// from three numbers: n tiles shown, s the cut, w the winner's step forward. The first four
+// pictures and the winner are elements of their own: a frame with one of the nine looks in it as
+// an <img> that covers it (pics.js), 10px corners while big, square once on the grid.
 //
-// Reduced motion gets a still: the full board and, under it, the six steps as hairline cells.
+// Reduced motion gets a still: the headline, the full board and, under it, the steps as cells.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { board, cellRect, GRIDS, SEED_STYLE, WIN_STYLE, LEVELS } from './tiles.js';
+import { board, cellRect, GRIDS, SEED_LOOKS, WIN_LOOK, LEVELS } from './tiles.js';
 import { painter } from './painter.js';
 import { useStill } from './fx.jsx';
-import { hand } from './hand.js';
+import { useLooks } from './pics.js';
+import { hand, DROP } from './hand.js';
 
-// what the words say at each step: the count, and one line
+// what the words say: the headline first, then for each step the count and one line (`d`: how
+// many figures the count settles on, which sets its width so the pair stays centred)
 // (the owner's positioning, 2 Dec 2026: the brand's pictures are the control, we test variations
 // against it, and one ships only if it beats it)
+const HEAD = 'One control. Three hundred variations.';
 const STEPS = [
-    { n: 1, line: 'Start with your control.' },
+    { line: HEAD },
     { n: 3, line: 'Make three variations of it.' },
     { n: 300, line: 'Then three hundred.' },
     { n: 40, line: 'Two AI checks and a person pass forty.' },
@@ -38,11 +46,13 @@ const STEPS = [
 
 // the scroll, in viewport heights: the control alone, the three variations beside it, the board
 // growing, a pause, then one cut a step
-const ALONE = 0.4, THREE = 0.6, GROW = 1.3, PAUSE = 0.35, STEP = 0.7, END = 0.75;
+const ALONE = 0.55, THREE = 0.6, GROW = 1.3, PAUSE = 0.35, STEP = 0.7, END = 0.75;
 const GROW0 = ALONE + THREE;
 const FUN0 = GROW0 + GROW + PAUSE;
 const TALL = FUN0 + 3 * STEP + END;
 const TAU = 0.45;
+/** The picture coming down from the wheel: it lands with a fifth of its way still to scroll, on a quicker clock. */
+const LAND = 0.8, TAU_HAND = 0.26;
 const GAP = 2;
 
 const clamp01 = (t) => Math.max(0, Math.min(1, t));
@@ -85,14 +95,17 @@ function StillBoard({ B }) {
 
 function Still({ B }) {
     return (
-        <section className="wrap lp-after-h" aria-label="One control, three hundred variations, down to one">
-            <div className="lp-still">
+        <section className="wrap section" aria-labelledby="board-h">
+            <div className="intro">
+                <h2 id="board-h" className="intro-h hd-xl lp-compete-h">{HEAD}</h2>
+            </div>
+            <div className="lp-still lp-mt-12">
                 <div className="lp-board" aria-hidden="true"><StillBoard B={B} /></div>
                 <ol className="lp-cuts hairgrid">
-                    {STEPS.map((s, i) => (
-                        <li key={i} className="p-5">
-                            <p className="lp-count-sm">{s.n}</p>
-                            <p className="t-card mt-2">{s.line}</p>
+                    {STEPS.slice(1).map((s, i) => (
+                        <li key={i} className="lp-cut">
+                            <span className="lp-count-sm">{s.n}</span>
+                            <span className="t-card">{s.line}</span>
                         </li>
                     ))}
                 </ol>
@@ -103,6 +116,7 @@ function Still({ B }) {
 
 export function Board() {
     const reduce = useStill();
+    const looks = useLooks();
     const wide = useWide();
     const B = useMemo(() => board(wide ? GRIDS.wide : GRIDS.tall), [wide]);
     const { seeds, seedAt, winner, cols, rows } = B;
@@ -120,8 +134,9 @@ export function Board() {
     useEffect(() => {
         if (reduce) return;
         let raf = 0, last = 0;
-        // where the board is now: v the three variations out, g grown, s the cut, w the winner forward
-        const now = { v: 0, g: 0, s: 0, w: 0, live: false };
+        // where the board is now: p the control's way here from the wheel's shelf (0 there, 1 here),
+        // v the three variations out, g grown, s the cut, w the winner forward
+        const now = { p: 0, v: 0, g: 0, s: 0, w: 0, live: false };
         const put = { n: -1, s: -1, w: -1, count: -1, away: -1, parked: false };
         let W = 0, H = 0;
         const paint = painter(canvasRef.current, B, GAP, () => { put.n = -1; });
@@ -136,12 +151,13 @@ export function Board() {
             if (!el || !bd || !W) return;
             const vh = window.innerHeight;
             const top = el.getBoundingClientRect().top;
-            // how far the control has come from the wheel's shelf (hand.js): 0 still there, 1 here
-            const p = hand.p;
-            const flying = p > 0.003 && p < 0.999 && hand.el;
-            // off screen, and no picture on its way: nothing to draw (and before it sets off, no control here yet)
-            if ((top > vh && !flying) || top < -(TALL + 1) * vh) {
-                if (top > vh && p <= 0.003 && !put.parked && seedRefs.current[0]) { seedRefs.current[0].style.opacity = '0'; put.parked = true; }
+            // the control sets off from the wheel's shelf DROP before the wheel lets go, and the
+            // board then has a screen's height to come up: that whole stretch is its way here
+            const way = (1 + DROP) * vh;
+            // off screen: before that stretch the picture is still on its shelf, after the board it is here
+            if (top > way + 60 || top < -(TALL + 1) * vh) {
+                if (top > 0 && !put.parked && seedRefs.current[0]) { seedRefs.current[0].style.opacity = '0'; put.parked = true; }
+                hand.p = top > 0 ? 0 : 1;
                 now.live = false;
                 return;
             }
@@ -155,12 +171,15 @@ export function Board() {
             const sT = y < FUN0 ? 0 : Math.min(3, Math.floor((y - FUN0) / STEP) + 1);
             const wT = sT === 3 && now.s > 2.9 ? 1 : 0;
             const k = now.live ? 1 - Math.exp(-dt / TAU) : 1;
+            now.p += (clamp01((1 - top / way) / LAND) - now.p) * (now.live ? 1 - Math.exp(-dt / TAU_HAND) : 1);
             now.v += (vT - now.v) * k;
             now.g += (gT - now.g) * k;
             now.s += (sT - now.s) * k;
             now.w += (wT - now.w) * (now.live ? 1 - Math.exp(-dt / (TAU * 1.2)) : 1);
             now.live = true;
-            const { v, g, s, w } = now;
+            const { p, v, g, s, w } = now;
+            hand.p = p;
+            const flying = p < 0.999 && hand.el;
 
             // the board: how many tiles are out, which cut, how far the winner has stepped forward
             const n = g < 0.002 ? 0 : 4 + 296 * g;
@@ -176,11 +195,10 @@ export function Board() {
                 put.away = we;
             }
 
-            // the count: 1, then 3, up with the board, then down through the cuts
+            // the count: 3, up with the board, then down through the cuts (the headline has none)
             let count;
             if (s >= 0.004) { const i = Math.min(2, Math.floor(s)); count = between(LEVELS[i], LEVELS[i + 1], s - i); }
-            else if (g > 0.003) count = Math.round(3 + 297 * g);
-            else count = v > 0.5 ? 3 : 1;
+            else count = Math.round(3 + 297 * g);
             if (count !== put.count && countRef.current) { countRef.current.textContent = String(count); put.count = count; }
 
             // the first four. The control: alone and big, then first of a row of four as the three
@@ -195,13 +213,15 @@ export function Board() {
                 const [r, c] = seedAt[j];
                 const row = { x: x0 + j * (bw + bg), y: y0, w: bw, h: bh };
                 let box = mix(j === 0 ? mix(one, row, ev) : row, cellRect(r, c, W, H, GAP, cols, rows), eg);
-                let alpha = clamp01(1 + (sd.k - s) * 2.5), rad = lerp(10, 0, eg), lift = 0;
+                let alpha = clamp01(1 + (sd.k - s) * 2.5), lift = 0;
                 if (j === 0) {
-                    // on its way down from the wheel's shelf: between where the shelf's picture is and here
+                    // on its way down from the wheel's shelf: its middle between where the shelf's
+                    // picture is and here; it grows late, so it is never large while still low on the screen
                     if (flying) {
-                        const from = hand.el.getBoundingClientRect(), to = bd.getBoundingClientRect(), ep = ease(p);
-                        box = mix({ x: from.left - to.left, y: from.top - to.top, w: from.width, h: from.height }, box, ep);
-                        rad = lerp(from.width * 0.15, rad, ep);
+                        const from = hand.el.getBoundingClientRect(), to = bd.getBoundingClientRect();
+                        const bw2 = lerp(from.width, box.w, p * p), bh2 = lerp(from.height, box.h, p * p);
+                        const cx = lerp(from.left + from.width / 2 - to.left, box.x + box.w / 2, p), cy = lerp(from.top + from.height / 2 - to.top, box.y + box.h / 2, p);
+                        box = { x: cx - bw2 / 2, y: cy - bh2 / 2, w: bw2, h: bh2 };
                     }
                     if (p <= 0.003) alpha = 0;
                 } else {
@@ -213,10 +233,11 @@ export function Board() {
                 node.style.width = `${box.w.toFixed(1)}px`;
                 node.style.height = `${box.h.toFixed(1)}px`;
                 node.style.opacity = alpha.toFixed(3);
-                node.style.borderRadius = `${rad.toFixed(1)}px`;
+                // one corner: 10px (less only while it is as small as the shelf's picture), square once a tile on the grid
+                node.style.borderRadius = `${lerp(Math.min(10, box.w * 0.15), 0, eg).toFixed(1)}px`;
             });
             // its tag says which of the four it is, until they go to their cells (a phone's row is too narrow for a tag: there it goes as the three come out)
-            if (ctrlTagRef.current) ctrlTagRef.current.style.opacity = (clamp01((p - 0.92) / 0.08) * (1 - (bw >= 120 ? clamp01(g * 10) : clamp01(v * 3)))).toFixed(3);
+            if (ctrlTagRef.current) ctrlTagRef.current.style.opacity = (clamp01((p - 0.94) / 0.06) * (1 - (bw >= 120 ? clamp01(g * 10) : clamp01(v * 3)))).toFixed(3);
             // the winner, a variation: from its cell it steps forward to the middle of the board
             const big = Math.min(H * 0.94, W * 0.94 * 1.25);
             if (winRef.current) {
@@ -239,6 +260,10 @@ export function Board() {
 
     if (reduce) return <Still B={B} />;
 
+    const S = STEPS[step];
+    // a frame and, covering it, its picture
+    const pic = (i) => (looks ? <img src={looks[i]} alt="" draggable="false" /> : null);
+
     return (
         <section ref={section} className="relative" style={{ height: `${(TALL + 1) * 100}vh` }} aria-label="One control, three hundred variations, down to one">
             <div className="lp-held lp-fit">
@@ -246,23 +271,26 @@ export function Board() {
                     <div ref={boardRef} className="lp-board" aria-hidden="true">
                         <canvas ref={canvasRef} className="lp-canvas" />
                         {seeds.map((sd, j) => (
-                            <div key={j} ref={(n) => (seedRefs.current[j] = n)} className={`lp-seed${j === 0 ? ' lp-ctrl' : ''}`} style={{ ...SEED_STYLE[j], width: 0, height: 0, opacity: 0 }}>
+                            <div key={j} ref={(n) => (seedRefs.current[j] = n)} className={`lp-seed${j === 0 ? ' lp-ctrl' : ''}`} style={{ width: 0, height: 0, opacity: 0 }}>
+                                {pic(SEED_LOOKS[j])}
                                 {j === 0 && <div ref={ctrlTagRef} className="img-tags" style={{ opacity: 0 }}><span className="img-tag">Control</span></div>}
                             </div>
                         ))}
-                        <div ref={winRef} className="lp-seed lp-win" style={{ ...WIN_STYLE, width: 0, height: 0, opacity: 0 }}>
+                        <div ref={winRef} className="lp-seed lp-win" style={{ width: 0, height: 0, opacity: 0 }}>
+                            {pic(WIN_LOOK)}
                             <div ref={tagRef} className="img-tags" style={{ opacity: 0 }}><span className="img-tag">The winner</span></div>
                         </div>
                     </div>
+                    {/* the words: the headline, then the count and its line as one pair, centred */}
                     <div className="lp-words">
-                        <p className="lp-count" aria-hidden="true"><span ref={countRef}>1</span></p>
+                        <p className={`lp-count${step === 0 ? ' is-off' : ''}`} aria-hidden="true" style={{ '--d': String(S.n ?? 1).length }}><span ref={countRef}>3</span></p>
                         <div aria-live="polite" className="lp-words-swap">
-                            <h2 key={step} className="lp-held-h lp-swap">{STEPS[step].line}</h2>
+                            <h2 key={step} className={`lp-swap ${step === 0 ? 'lp-held-head' : 'lp-held-h'}`}>{S.line}</h2>
                         </div>
                     </div>
                 </div>
             </div>
-            <ol className="sr-only">{STEPS.map((s, i) => <li key={i}>{s.n}. {s.line}</li>)}</ol>
+            <ol className="sr-only">{STEPS.slice(1).map((s, i) => <li key={i}>{s.n}. {s.line}</li>)}</ol>
         </section>
     );
 }
