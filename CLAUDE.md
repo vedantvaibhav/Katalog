@@ -44,7 +44,7 @@ change both together.
 
 **The pages**
 - Name: **KTLG**, in capitals. Every page but the home is white (`#ffffff`), ink `#141414`,
-  **Geist only**. The home is the studio: one gradient (`#1f0504 → #8f0f08 30% → #cc330a 62% →
+  **Geist only** (one exception: the footer's ShopOS credit is a terminal line in Geist Mono). The home is the studio: one gradient (`#1f0504 → #8f0f08 30% → #cc330a 62% →
   #eb6312`), the garments, cream `#f6efe6` type (also Geist). Orange `#ff5b0f` is the one accent.
 - The home: the rail of eight garments, the python wide-legs first (`public/wardrobe/wardrobe.json`),
   one hero line of three lines at most that clears the garment, and one button, "Audit your
@@ -134,7 +134,8 @@ change both together.
 - Under it: the name with an arrow at the right end of its line, then one line. No number above
   the name, no second link inside the card.
 - Hover: the chromatic split (`src/shared/rgb-hover.js`: `.case`, `.next`, anything marked
-  `data-rgb`), the picture leans in to `scale(1.02)` over 0.5s, the arrow turns from grey to
+  `data-rgb`; the card picture is clipped with `clip-path: inset(0 round 10px)` so its corners
+  stay round through the lean-in and under the hover canvas), the picture leans in to `scale(1.02)` over 0.5s, the arrow turns from grey to
   orange. Fine pointers only, and not with reduced motion.
 - Three to a row, two on tablets, one on phones. **No hover effect on a big full-width picture.**
 
@@ -187,9 +188,12 @@ change both together.
   the top, `#141414` at 45%, `#080808` at the foot; the owner asked for it). The words on the left (the
   mark, "Conversion rate optimisation for catalog pictures.", the year), the nav on the right, a
   faint, **sharp** KTLG (`min(26vw, 44vh)`, 16% white, letter-spacing 0.03em: the owner wanted it
-  "a bit more spaced out") along the foot, and bottom right "A ShopOS studio" over the ShopOS
-  wordmark (`public/brand/shopos-wordmark.svg`, from the shopos-landing-pages project), linking
-  to shopos.ai; on phones it sits on the right above the KTLG. No Design system link and no
+  "a bit more spaced out") along the foot, and bottom right the ShopOS star
+  (`public/brand/shopos-mark.svg`, from the shopos-landing-pages project) as **a terminal
+  line, `~/ktlg $ product of ✳ shopos labs`, in Geist Mono with a blinking orange caret**: the
+  prompt in orange, the star in the line's own cream, never orange (the owner, 5 Dec 2026, picked
+  option F of eight; ShopOS said once; "ShopOS Labs", no "AI"), linking to shopos.ai, as far from the bottom as from the right (`--edge` both ways); on phones it
+  sits on the right above the KTLG, 44px tall. No Design system link and no
   Back to top (the owner took both out). It is `position: sticky;
   bottom: 0` under the opaque `.sheet`, so the page lifts off it.
 - The footer snap (`src/shared/foot-snap.js`): 160ms after the scrolling stops in the last
@@ -727,7 +731,12 @@ its clients or its numbers; KTLG's own proof only (the case studies in src/cases
   (supersedes the earlier flow): the ring, all twelve circles inside the viewport on landing
   under the top bar (the owner: "all the items visible properly… moved a little bit up"), its
   opening words small inside it under the orange label "The CRO loop"; six stages, each circle
-  an animated scene (`Scenes.jsx`; pictures cut from `catalog.jpg` by `pics.js`); after stage 6
+  an animated scene (`Scenes.jsx`), **drawn with our dot grid, not thin lines** (the owner, 5 Dec
+  2026: the simple scan lines "don't look good at all"): a faint field of dots behind every scene;
+  Send's scan is a band of orange dots reading down the picture (no corner brackets, no scan
+  line); Live's bars are columns of dots, the winner's orange; Again's loop is a ring of dots and
+  its shelves dotted rows. Their pictures are the sixteen variations (Make, Check, Live, the
+  shelf) and the sheet's looks where a picture travels on (Send's control, Again's winner); after stage 6
   one picture, not the whole circle, lifts out and stays on screen all the way down to the
   centre of the pinned board (`hand.js` is the state the wheel and board share), where it lands
   as the one control with **"One control. Three hundred variations." under it, inside the pinned
@@ -768,6 +777,33 @@ its clients or its numbers; KTLG's own proof only (the case studies in src/cases
   pictures 10), a series filter (`/journal?series=…`), code highlighting with copy buttons
   (src/journal/highlight.js). Some posts quote more case-study numbers than the five headline
   ones; all are from src/cases.js.
+- **Journal pictures: sixteen still lifes with our dot grid** (the owner, 5 Dec 2026: the ASCII
+  covers "look so shit… the polka dots are something that we do… generate something out of it").
+  Made in Sloosh as **one 4x4 sheet** (Nano Banana 2.1, 4K, 1.695 credits; `gen/sheets/
+  journal-dots-sheet.jpg`), cut along its white gutters into `public/journal/j01–j16.jpg`
+  (about 965px square). Warm off-white paper, soft daylight, the dot grid printed in every one,
+  orange used sparingly, no text or people: two polaroids (one marked orange), a kraft box, linen,
+  a glass of water, a prism, a floating sneaker, an orange sweater, a lantern, perfume, silk,
+  seven small objects, a tee stack, a gift box, a phone with one orange tile, confetti dots from
+  an envelope, a shoebox. `posts.js` hands them out in `THUMB_ORDER` (the phone first, it holds
+  the featured card's wide crop), so no two posts near each other share one. Tags on them are
+  white (`.j-photo .img-tag`); a tag's icon is orange-ink everywhere. The ASCII covers are gone.
+  The featured card (21:9 from tablets up) has its own picture, made for that shape at 4K (one more
+  generation, 1.695 credits: the phone with its one orange tile on dotted paper, the phone right of
+  centre), served as `public/journal/featured-1800.jpg` / `featured-3200.jpg` through a
+  `<picture>` (`srcset`); a 965px sheet cut stretched to 1900px read as blurry (the owner). On a
+  phone the card is 4:3 and takes the post's own picture.
+- **Variations of the one product** (the same day, one more 4x4 sheet, 1.695 credits, with
+  `catalog.jpg` as the reference so the model and the sage two-piece stay the same;
+  `gen/sheets/variations-sheet.jpg` cut into `public/work/variations/v01–v16.jpg`, 820px wide,
+  4:5): orange studio, city street, neckline close-up, black spotlight, white cube, golden grass,
+  mirror selfie, flat lay, rooftop sky, terracotta wall, peach portrait, beach, greenhouse, our
+  dot backdrop, mid-century chair, back view. They make the "three hundred variations" read as
+  many settings of one product: What we do's wall (three tiles in five; the winner and the new
+  control are v01, the orange studio; the rounds behind it v10 and v06) and the CRO loop's board
+  (every tile is the one product now: the sheet's looks plus the sixteen, whole and closer; the
+  other brands' case-study crops left it). To cut a sheet: `cut_sheet.py` finds the gutters (it
+  lived in the session scratchpad; any gutter-finding crop will do).
 - Journal, the owner's pass (2 Dec 2026):
   - The front page is the headline only, no subtext ("only headers, no subtext", and a little more
     explanatory than "Journal."): "How pictures sell, and how we test them." Then the series chips,

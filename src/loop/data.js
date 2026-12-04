@@ -9,7 +9,24 @@ export const IMG = {
     ethnic: { src: '/work/ethnic-wear.jpg', w: 1600, h: 1073 },
     shein: { src: '/work/shein.jpg', w: 1600, h: 1073 },
     sneakers: { src: '/work/sneakers.jpg', w: 1600, h: 1073 },
-    vh: { src: '/work/van-heusen.jpg', w: 1100, h: 1513 }
+    vh: { src: '/work/van-heusen.jpg', w: 1100, h: 1513 },
+    // sixteen variations of the same product (one Sloosh sheet, 5 Dec 2026: gen/sheets/variations-sheet.jpg)
+    v01: { src: '/work/variations/v01.jpg', w: 820, h: 1016 },
+    v02: { src: '/work/variations/v02.jpg', w: 820, h: 1015 },
+    v03: { src: '/work/variations/v03.jpg', w: 820, h: 1015 },
+    v04: { src: '/work/variations/v04.jpg', w: 820, h: 1017 },
+    v05: { src: '/work/variations/v05.jpg', w: 820, h: 1032 },
+    v06: { src: '/work/variations/v06.jpg', w: 820, h: 1031 },
+    v07: { src: '/work/variations/v07.jpg', w: 820, h: 1031 },
+    v08: { src: '/work/variations/v08.jpg', w: 820, h: 1034 },
+    v09: { src: '/work/variations/v09.jpg', w: 820, h: 1036 },
+    v10: { src: '/work/variations/v10.jpg', w: 820, h: 1035 },
+    v11: { src: '/work/variations/v11.jpg', w: 820, h: 1035 },
+    v12: { src: '/work/variations/v12.jpg', w: 820, h: 1037 },
+    v13: { src: '/work/variations/v13.jpg', w: 820, h: 1012 },
+    v14: { src: '/work/variations/v14.jpg', w: 820, h: 1010 },
+    v15: { src: '/work/variations/v15.jpg', w: 820, h: 1010 },
+    v16: { src: '/work/variations/v16.jpg', w: 820, h: 1013 }
 };
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
