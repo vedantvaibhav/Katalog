@@ -8,7 +8,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 import { nextPost, seriesSlug, DEFAULT_SERIES } from './posts.js';
-import { EmberArt, Glyph } from './Glyph.jsx';
+import { Glyph } from './Glyph.jsx';
 import { Rise, fade } from '../shared/Rise.jsx';
 
 function useActiveSection(ids) {
@@ -123,18 +123,23 @@ const partOf = (post) => (post.series !== DEFAULT_SERIES && post.parts > 1 ? `Pa
 // A post as a card: the picture with its tags on it, the reading time under it, then the title with
 // an arrow. Every card shares one hover (the Work cards on the home copy it): the picture scales to
 // 1.02 over 500 ms and the arrow turns orange.
-// A post without a cover wears a garment from the home's rail on the soft fill.
+// Every post's picture is one of the journal's sixteen still lifes (posts.js `thumb`).
 // `featured`: the first post of the list, large, with its dek. `showSeries`: the series as a tag too.
 export function PostCard({ post, wide = false, featured = false, showSeries = false }) {
     const part = partOf(post);
     return (
         <a href={`#/${post.slug}`} data-rgb className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange">
-            <div className={`relative overflow-hidden rounded-[10px] bg-fill ${featured ? 'aspect-[4/3] md:aspect-[21/9]' : wide ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
-                {post.cover
-                    ? <img src={post.cover} alt="" loading={featured ? undefined : 'lazy'} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-ease group-hover:scale-[1.02]" />
-                    : post.garment
-                        ? <img src={post.garment} alt="" loading={featured ? undefined : 'lazy'} className="absolute inset-x-0 bottom-[6%] top-[12%] m-auto h-[82%] w-full object-contain transition-transform duration-500 ease-ease group-hover:scale-[1.02]" />
-                        : <EmberArt emotion={post.emotion} className="absolute inset-0" />}
+            <div className={`j-photo relative overflow-hidden rounded-[10px] bg-fill ${featured ? 'aspect-[4/3] md:aspect-[21/9]' : wide ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
+                {featured ? (
+                    // the featured card is wide (21:9 from tablets up): it gets its own 4K picture, made
+                    // for that shape, so it stays sharp; on a phone the card is 4:3 and takes the post's own
+                    <picture>
+                        <source media="(min-width: 768px)" srcSet="/journal/featured-1800.jpg 1800w, /journal/featured-3200.jpg 3200w" sizes="(min-width: 1560px) 1490px, 100vw" />
+                        <img src={post.thumb} alt="" draggable="false" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-ease group-hover:scale-[1.02]" />
+                    </picture>
+                ) : (
+                    <img src={post.thumb} alt="" loading="lazy" draggable="false" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-ease group-hover:scale-[1.02]" />
+                )}
                 <div className="img-tags">
                     {featured && <span className="img-tag">Featured</span>}
                     {showSeries && post.series !== DEFAULT_SERIES && <span className="img-tag">{post.series}</span>}
@@ -219,12 +224,8 @@ export function Post({ post }) {
                         {post.dek && <p className="j-dek mt-5">{post.dek}</p>}
                     </motion.div>
                     <motion.div {...up(2)} className="j-head-art">
-                        <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-fill-2">
-                            {post.cover
-                                ? <img src={post.cover} alt="" className="absolute inset-0 h-full w-full object-cover" />
-                                : post.garment
-                                    ? <img src={post.garment} alt="" className="absolute inset-x-0 bottom-[6%] top-[12%] m-auto h-[82%] w-full object-contain" />
-                                    : <EmberArt emotion={post.emotion} className="absolute inset-0" />}
+                        <div className="j-photo relative aspect-[4/3] overflow-hidden rounded-[10px] bg-fill">
+                            <img src={post.thumb} alt="" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
                             <div className="img-tags">
                                 <span className="img-tag"><Glyph emotion={post.emotion} className="h-3 w-3" />{post.emotion}</span>
                             </div>

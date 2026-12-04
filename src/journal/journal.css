@@ -152,3 +152,6 @@
     .j-chip { padding-top: 15px; padding-bottom: 14px; }
     .j-toc-row { padding-top: 12px; padding-bottom: 12px; }
 }
+
+/* tags on a journal picture: white, so they stand off the light paper of the still lifes */
+.j-photo .img-tag { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }

@@ -36,6 +36,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 600px) { .wd-vis { aspect-ratio: 16 / 9; } }
 /* one look off the catalog sheet (Visuals.jsx `Look`): the sheet, far wider than its box, moved so the look fills it */
 .wd-look { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: inherit; }
+.wd-look > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .wd-look > i { position: absolute; left: 50%; top: 50%; aspect-ratio: 1116 / 2000; background: url(/work/catalog.jpg) 0 0 / 100% 100% no-repeat; }
 
 /* 1. hundreds of variations, one winner: the control among a tight wall of variations of it, the winner large and ringed */

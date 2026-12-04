@@ -1,6 +1,6 @@
-// The board's pictures and its 300 tiles (Board.jsx). Every picture is a window on a case study image in
-// public/work/ (the crop helpers in data.js), mostly the 3x3 catalog sheet: one product,
-// many ways. The 300 tiles are drawn on one canvas (Board.jsx) from a small atlas cut once from
+// The board's pictures and its 300 tiles (Board.jsx). Every picture is a window on one product: the
+// 3x3 catalog sheet and the sixteen variations made in one Sloosh sheet (public/work/variations/),
+// whole and closer (the crop helpers in data.js). The 300 tiles are drawn on one canvas (Board.jsx) from a small atlas cut once from
 // these windows; the four first pictures (the control and its first three variations) and the
 // winner are elements of their own, each one of the nine looks pics.js cuts from the sheet.
 import { crop } from './data.js';
@@ -21,13 +21,10 @@ const SOURCES = [
     ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => cell(i)),
     ...[0, 2, 3, 4, 5, 7, 8].map((i) => cell(i, 0.3, 1.35)),
     ...[0, 1, 4, 5, 6, 8].map((i) => cell(i, 0.62, 1.2)),
-    crop('shein', 0.44, 0.45, 0.4), crop('shein', 0.62, 0.72, 0.3),
-    crop('derby', 0.5, 0.42, 0.72), crop('derby', 0.55, 0.3, 0.4),
-    crop('sneakers', 0.58, 0.5, 0.36), crop('sneakers', 0.3, 0.3, 0.3),
-    crop('crafeed', 0.3, 0.5, 0.3), crop('crafeed', 0.63, 0.3, 0.22), crop('crafeed', 0.9, 0.45, 0.2),
-    crop('celio', 0.17, 0.6, 0.26), crop('celio', 0.84, 0.45, 0.26),
-    crop('ethnic', 0.24, 0.45, 0.36), crop('ethnic', 0.75, 0.6, 0.36),
-    crop('vh', 0.5, 0.45, 0.9)
+    // the sixteen variations of the same product, whole and closer: every tile is the one product
+    // (other brands' case-study crops were here; they read as other products)
+    ...Array.from({ length: 16 }, (_, i) => crop(`v${String(i + 1).padStart(2, '0')}`, 0.5, 0.5, 1)),
+    ...[1, 2, 4, 6, 9, 10, 12, 13, 15].map((i) => crop(`v${String(i).padStart(2, '0')}`, 0.5, 0.36, 1, 1.45))
 ];
 export { SOURCES };
 

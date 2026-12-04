@@ -23,8 +23,17 @@ function useSeen(amount = 0.4) {
 // catalog.jpg is a 3 x 3 sheet of one product in nine looks (1116 x 2000, thin white gutters):
 // the middle of each column and row, as fractions of the sheet
 const CX = [0.165, 0.5, 0.836], CY = [0.166, 0.5, 0.834];
-// the plain full-length look stands for the brand's own picture; the close front look is the one that beats it
-const CONTROL = 7, WINNER = 5;
+// the plain full-length look stands for the brand's own picture; the variation that beats it is one of
+// the sixteen (WIN_VAR below)
+const CONTROL = 7;
+
+/** One of the sixteen variations made in one Sloosh sheet (public/work/variations/v01–v16.jpg). */
+const vsrc = (n) => `/work/variations/v${String(n).padStart(2, '0')}.jpg`;
+function Var({ n, flip = false }) {
+    return <span className="wd-look" style={flip ? { transform: 'scaleX(-1)' } : undefined}><img src={vsrc(n)} alt="" loading="lazy" draggable="false" /></span>;
+}
+// the variation that beat the control, and the rounds waiting behind the new control
+const WIN_VAR = 1, NEXT_VARS = [10, 6];
 
 /** One look off the sheet, filling its box (boxes are 5:9 or wider, so a look fills the width). */
 function Look({ cell, zoom = 1, dy = 0, flip = false }) {
@@ -38,9 +47,12 @@ function Look({ cell, zoom = 1, dy = 0, flip = false }) {
 
 const hash = (i, s) => ((Math.imul(i + 1, 2654435761) ^ Math.imul(s + 7, 40503)) >>> 0) >>> 3;
 // the wall: every tile is a variation of the control, a look of the same product closer, wider or mirrored
+// (since 5 Dec 2026 three tiles in five are one of the sixteen variations, so the wall reads as
+// many settings of one product, not nine shots repeated)
 const WALL = Array.from({ length: 57 }, (_, i) => {
     const zoom = [1, 1, 1.3, 1.65][hash(i, 2) % 4];
-    return { cell: hash(i, 1) % 9, zoom, dy: zoom > 1 ? -0.03 : 0, flip: hash(i, 3) % 3 === 0, delay: hash(i, 4) % 520 };
+    const v = hash(i, 5) % 5 < 3 ? (hash(i, 6) % 16) + 1 : 0;
+    return { v, cell: hash(i, 1) % 9, zoom, dy: zoom > 1 ? -0.03 : 0, flip: hash(i, 3) % 3 === 0, delay: hash(i, 4) % 520 };
 });
 
 export function TestsVisual() {
@@ -53,11 +65,11 @@ export function TestsVisual() {
                     <div className="img-tags"><span className="img-tag">Control</span></div>
                 </div>
                 <div className="wd-tile wd-win">
-                    <Look cell={WINNER} />
+                    <Var n={WIN_VAR} />
                     <div className="img-tags"><span className="img-tag"><i className="wh-dot" />Winner</span></div>
                 </div>
                 {WALL.map((t, i) => (
-                    <div key={i} className="wd-tile wd-var" style={{ animationDelay: `${t.delay}ms` }}><Look {...t} /></div>
+                    <div key={i} className="wd-tile wd-var" style={{ animationDelay: `${t.delay}ms` }}>{t.v ? <Var n={t.v} flip={t.flip} /> : <Look {...t} />}</div>
                 ))}
             </div>
             <div className="img-tags" aria-hidden="true"><span className="img-tag">Variations of one control</span></div>
@@ -79,10 +91,10 @@ export function RoundVisual() {
             </div>
             <span className="wd-arrow" aria-hidden="true"><LongArrow /></span>
             <div className="wd-now" aria-hidden="true">
-                <div className="wd-frame"><Look cell={WINNER} /></div>
+                <div className="wd-frame"><Var n={WIN_VAR} /></div>
                 {/* the rounds to come, waiting behind it */}
-                <div className="wd-frame wd-next"><Look cell={3} /></div>
-                <div className="wd-frame wd-next"><Look cell={6} /></div>
+                <div className="wd-frame wd-next"><Var n={NEXT_VARS[0]} /></div>
+                <div className="wd-frame wd-next"><Var n={NEXT_VARS[1]} /></div>
                 <div className="img-tags"><span className="img-tag"><i className="wh-dot" />New control</span></div>
             </div>
         </div>

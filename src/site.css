@@ -281,7 +281,9 @@ h2 { margin: 0; font: 300 clamp(30px, 3.4vw, 56px)/1.04 var(--text); letter-spac
 .case:focus-visible { outline: 2px solid var(--orange); outline-offset: 6px; border-radius: 10px; }
 
 /* the chromatic split laid over a card's picture on hover (src/shared/rgb-hover.js) */
-.fx-canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; opacity: 0; }
+.fx-canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; opacity: 0; border-radius: inherit; }
+/* a card picture keeps its 10px corners while it leans in and while the hover canvas lies over it */
+.shot { clip-path: inset(0 round 10px); }
 /* how far a case study has been read: a thin orange line along the top of the sheet */
 .read-progress { position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 2px; background: var(--orange); transform: scaleX(0); transform-origin: left; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
 body.on-case .read-progress { opacity: 1; }
@@ -462,13 +464,21 @@ body.on-contact .band { display: none; }
 .foot-about p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(244, 242, 238, 0.7); }
 .foot-small { font-size: 13px !important; color: rgba(244, 242, 238, 0.45) !important; }
 /* KTLG along the foot, spaced a little open (the owner: "a bit more spaced out"), and on the right
-   "A ShopOS studio" over the ShopOS wordmark, level with the foot of the letters */
+   the ShopOS star and its line (below) */
 .foot-base { align-self: end; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
 .foot-name { margin: 0 0 -0.1em -0.04em; font: 300 min(26vw, 44vh)/0.8 var(--text); letter-spacing: 0.03em; white-space: nowrap; color: rgba(244, 242, 238, 0.16); }
-.foot-studio { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex: none; padding-bottom: clamp(28px, 3vw, 44px); font-size: 13px; line-height: 1.3; color: rgba(244, 242, 238, 0.55); text-decoration: none; transition: color 0.25s var(--ease); }
-.foot-studio img { display: block; width: clamp(104px, 9vw, 136px); height: auto; opacity: 0.85; transition: opacity 0.25s var(--ease); }
-.foot-studio:hover { color: #f4f2ee; }
-.foot-studio:hover img { opacity: 1; }
+/* bottom right, level with the foot of the letters: the ShopOS credit as a terminal line (the owner,
+   5 Dec 2026, option F of eight): "~/ktlg $ product of ✳ shopos labs" in Geist Mono, the prompt in
+   orange, the star in the line's own cream (not orange), a blinking orange caret after it */
+/* as far from the bottom as from the right: the page edge both ways (the owner) */
+.foot-studio { display: flex; align-items: center; flex: none; padding-bottom: var(--edge); white-space: nowrap; font: 400 13px/1 "Geist Mono", ui-monospace, monospace; color: rgba(244, 242, 238, 0.55); text-decoration: none; transition: color 0.25s cubic-bezier(.2, .7, .1, 1); }
+.foot-studio .fs-p { margin-right: 0.7em; color: var(--orange); }
+.foot-studio img { display: block; flex: none; width: 13px; height: auto; margin: 0 0.45em 0 0.65em; opacity: 0.9; }
+.foot-studio b { font-weight: 500; color: #f4f2ee; }
+.foot-studio .fs-caret { display: block; flex: none; width: 8px; height: 15px; margin-left: 4px; background: var(--orange); animation: fs-blink 1s steps(1) infinite; }
+@keyframes fs-blink { 50% { opacity: 0; } }
+.foot-studio:hover { color: rgba(244, 242, 238, 0.85); }
+@media (prefers-reduced-motion: reduce) { .foot-studio .fs-caret { animation: none; } }
 .foot-studio:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 
 /* the slide between pages that are documents of their own: src/shared/page-slide.css (inline in every page's head) */
@@ -531,7 +541,7 @@ body.on-contact .band { display: none; }
     .foot nav a { display: block; min-width: 44px; padding: 9px 0; line-height: 26px; }
     /* phones: the studio and its logo sit on the right above the name */
     .foot-base { flex-direction: column-reverse; align-items: stretch; gap: 20px; }
-    .foot-studio { align-self: flex-end; padding-bottom: 0; }
+    .foot-studio { align-self: flex-end; padding-bottom: 0; min-height: 44px; }   /* 44px to a finger */
     .foot-about { gap: 6px; }
     .fields { grid-template-columns: minmax(0, 1fr); }
     .picker ul { width: min(264px, 76vw); }

@@ -100,8 +100,8 @@ export function Band({ title = 'Start your loop.' }) {
 }
 
 // The footer: dark, edge to edge (the owner's reference was only a starting point, 2 Dec 2026): all
-// the words on the left, the nav on the right, a faint KTLG along its foot, "A ShopOS studio" with the
-// ShopOS wordmark bottom right (the Design system link and the to-top button went: the owner, 2 Dec 2026). Held underneath the
+// the words on the left, the nav on the right, a faint KTLG along its foot, the ShopOS credit bottom right as a
+// terminal line, "~/ktlg $ product of ✳ shopos labs" with a blinking caret (the Design system link and the to-top button went: the owner, 2 Dec 2026). Held underneath the
 // page (sticky at the foot, z 0), which lifts off it at the end (`.sheet` above it is z 1 and opaque).
 export function Footer({ current }) {
     return (
@@ -121,9 +121,12 @@ export function Footer({ current }) {
                 </div>
                 <div className="foot-base">
                     <p className="foot-word" aria-hidden="true">{NAME}</p>
-                    <a className="foot-studio" href="https://shopos.ai" target="_blank" rel="noopener">
-                        <span>A ShopOS studio</span>
-                        <img src="/brand/shopos-wordmark.svg" alt="ShopOS" width="1116" height="261" loading="lazy" draggable="false" />
+                    <a className="foot-studio" href="https://shopos.ai" target="_blank" rel="noopener" aria-label="Product of ShopOS Labs">
+                        <span className="fs-p" aria-hidden="true">~/ktlg $</span>
+                        <span aria-hidden="true">product of</span>
+                        <img src="/brand/shopos-mark.svg" alt="" width="240" height="255" loading="lazy" draggable="false" />
+                        <b aria-hidden="true">shopos labs</b>
+                        <i className="fs-caret" aria-hidden="true" />
                     </a>
                 </div>
             </div>
