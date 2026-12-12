@@ -2,8 +2,8 @@
 // under the headline, two columns. On the left, about 60% of the width, the drop: one full box that
 // takes a click anywhere and files dropped anywhere on the page (it lights while you drag), with an
 // icon, one line, the button and "Stays on your device". Under the box, outside it (the owner: "should
-// be outside the upload block"), two sample projects to start with, as pictures. On the right, floating free, the second door: drop a URL for a deep dive
-// in 24 hours (UrlDoor.jsx). The pictures you add line up under the drop.
+// be outside the upload block"), two sample projects to start with, as pictures. On the right, floating free, the second door: send a store link and we
+// reply in 24 hours (UrlDoor.jsx). The pictures you add line up under the drop.
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Rise } from '../shared/Rise.jsx';
@@ -42,7 +42,7 @@ export function Intro({ images, setImages, onStart }) {
 
     const add = (files) => {
         const list = Array.from(files || []).filter((f) => f.type.startsWith('image/'));
-        if (!list.length) { setNote('Those were not pictures. JPG, PNG, WebP or HEIC from your camera roll all work.'); return; }
+        if (!list.length) { setNote('Those were not photos. JPG, PNG, WebP or HEIC from your camera roll all work.'); return; }
         const room = MAX - images.length;
         const taken = list.slice(0, Math.max(0, room)).map((f) => ({ src: URL.createObjectURL(f), name: f.name, local: true }));
         setImages([...images, ...taken]);
@@ -74,7 +74,7 @@ export function Intro({ images, setImages, onStart }) {
     return (
         <section className="wrap relative pt-[clamp(32px,4vw,72px)]">
             <div className="intro">
-                <Rise as="h1" now className="intro-h hd-xl">Audit your catalog.</Rise>
+                <Rise as="h1" now className="intro-h hd-xl">Get a free product page audit.</Rise>
             </div>
 
             <div className="au-split">
@@ -82,7 +82,7 @@ export function Intro({ images, setImages, onStart }) {
                     <Rise now i={3} className={`au-drop${over ? ' is-over' : ''}`} onClick={(e) => { if (!e.target.closest('button')) pick(); }}>
                         <div className="au-drop-main">
                             <UploadIcon width="40" height="40" className="au-drop-ico" />
-                            <p className="au-drop-line">{over ? 'Let go to add them.' : 'Drop 6–30 product images.'}</p>
+                            <p className="au-drop-line">{over ? 'Let go to add them.' : 'Drop in 6 to 30 product photos.'}</p>
                             <button type="button" onClick={pick} className="btn mt-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange">Choose pictures</button>
                             <p className="au-drop-safe"><LockIcon width="16" height="16" />Stays on your device</p>
                         </div>
@@ -93,12 +93,12 @@ export function Intro({ images, setImages, onStart }) {
                         <p className="t-meta">Or start with a sample</p>
                         <div className="au-sample-row">
                             {sets.map((set) => (
-                                <button key={set.key} type="button" className="au-sample" onClick={() => sample(set)} disabled={!set.pics} aria-label={`Try it with the sample: ${set.name}, ${set.pics ? set.pics.length : ''} pictures`}>
+                                <button key={set.key} type="button" className="au-sample" onClick={() => sample(set)} disabled={!set.pics} aria-label={`Try it with the sample: ${set.name}, ${set.pics ? set.pics.length : ''} photos`}>
                                     <span className="au-sample-pics" aria-hidden="true">
                                         {set.show.map((im, j) => <span key={j}>{im && <img src={im.src} alt="" draggable="false" />}</span>)}
                                     </span>
                                     <span className="au-sample-name"><span>{set.name}</span><Arrow /></span>
-                                    <span className="au-sample-n">{set.pics ? `${set.pics.length} pictures` : 'Getting it ready'}</span>
+                                    <span className="au-sample-n">{set.pics ? `${set.pics.length} photos` : 'Getting it ready'}</span>
                                 </button>
                             ))}
                         </div>
@@ -107,17 +107,17 @@ export function Intro({ images, setImages, onStart }) {
                     <AnimatePresence>
                         {images.length > 0 && (
                             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.45, ease: [0.2, 0.7, 0.1, 1] }} id="picked" className="mt-6">
-                                <ul className="grid grid-cols-5 gap-[6px] sm:grid-cols-8" aria-label="Your pictures">
+                                <ul className="grid grid-cols-5 gap-[6px] sm:grid-cols-8" aria-label="Your photos">
                                     {images.map((im, i) => (
                                         <motion.li key={im.src} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3 }} className="group relative aspect-square overflow-hidden rounded-[6px] bg-fill">
                                             <img src={im.src} alt="" className="h-full w-full object-cover" />
-                                            <button type="button" onClick={() => remove(i)} aria-label={`Remove picture ${i + 1}`} className="au-x absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-white/90 text-[14px] leading-none text-ink hover:bg-ink hover:text-white focus-visible:opacity-100">×</button>
+                                            <button type="button" onClick={() => remove(i)} aria-label={`Remove photo ${i + 1}`} className="au-x absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-white/90 text-[14px] leading-none text-ink hover:bg-ink hover:text-white focus-visible:opacity-100">×</button>
                                         </motion.li>
                                     ))}
                                 </ul>
                                 <div className="mt-4 flex flex-wrap items-center gap-4">
                                     <button type="button" disabled={need > 0} onClick={() => onStart(images)} className="btn flex-1 disabled:cursor-not-allowed sm:flex-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange">
-                                        {need > 0 ? `Add ${need} more to begin` : `Read my ${images.length} pictures`}
+                                        {need > 0 ? `Add ${need} more to begin` : `Read my ${images.length} photos`}
                                     </button>
                                     <span className="t-meta" aria-live="polite">{images.length} of {MAX}</span>
                                 </div>

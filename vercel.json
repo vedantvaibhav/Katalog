@@ -1,3 +1,10 @@
 {
-    "cleanUrls": true
+    "cleanUrls": true,
+    "redirects": [
+        {
+            "source": "/what-we-do",
+            "destination": "/how-it-works",
+            "permanent": true
+        }
+    ]
 }

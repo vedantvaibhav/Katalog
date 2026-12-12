@@ -2,7 +2,7 @@
 //   loopRun(pre)  an ASCII loop: brief → generate → QC → publish → learn, going round
 //   testN(n)      n tiny tiles converge on one winner
 //   drop()        a "new drop" confetti of tiny garment glyphs
-//   refresh()     the page's pictures flash through colour grades
+//   refresh()     the page's photos flash through colour grades
 //   pop()         everything briefly glows orange
 // Every layer here takes no pointer, so the page under it keeps working.
 import { css, el, reduced, Z } from './util.js';
@@ -104,7 +104,7 @@ export async function testN(n = 400) {
     setup();
     n = Math.max(4, Math.min(900, n | 0 || 400));
     const side = Math.ceil(Math.sqrt(n));
-    const label = el('p', 'egg-test-label', { html: `testing <b>${n}</b> variants at once` });
+    const label = el('p', 'egg-test-label', { html: `testing <b>${n}</b> takes at once` });
     const grid = el('div', 'egg-test-grid');
     grid.style.gridTemplateColumns = `repeat(${side},1fr)`;
     const tiles = [];
@@ -129,7 +129,7 @@ export async function testN(n = 400) {
             const cut = Math.max(1, Math.ceil(alive.length / 2));
             alive.sort(() => Math.random() - 0.5);
             alive.splice(0, cut).forEach((i) => tiles[i].classList.add('egg-out'));
-            label.innerHTML = `testing <b>${n}</b> variants · <b>${alive.length + 1}</b> still in`;
+            label.innerHTML = `testing <b>${n}</b> takes · <b>${alive.length + 1}</b> still in`;
             await wait(alive.length > 20 ? 340 : 480);
         }
     } else alive.forEach((i) => tiles[i].classList.add('egg-out'));
@@ -137,7 +137,7 @@ export async function testN(n = 400) {
     w.classList.add('egg-win');
     const r = w.getBoundingClientRect();
     if (!reduced()) w.style.transform = `translate(${innerWidth / 2 - (r.left + r.width / 2)}px,${innerHeight / 2 - (r.top + r.height / 2)}px) scale(${Math.min(8, 90 / r.width)})`;
-    label.replaceWith(el('div', 'egg-test-label', { html: `<div class="egg-test-big">Winner<i>.</i></div>variant <b>#${winner + 1}</b> of ${n}. It becomes the next brief.` }));
+    label.replaceWith(el('div', 'egg-test-label', { html: `<div class="egg-test-big">Winner<i>.</i></div>take <b>#${winner + 1}</b> of ${n}. It becomes the next brief.` }));
     await wait(2400);
     layer.classList.remove('egg-in');
     await wait(450);

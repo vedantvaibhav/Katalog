@@ -1,7 +1,7 @@
 // The move between pages, the part a page does itself (see page-slide.css). Inline in every page's
 // <head> (vite.config.js), so it runs before the first frame. Plain ES5-ish, no imports.
 // The rule (the owner, 2 Dec 2026): to or from the home's studio it is the slide; from one white
-// page to another (Work, What we do, The CRO loop, Audit, Journal, Get in touch) a simple fade.
+// page to another (Work, How it works, The loop, Free audit, Journal, Say hi) a simple fade.
 // Leaving: a click on a link to another page of the site notes where it came from and where it goes
 // ("studio", the home with no page over it, or "paper", any white page). Arriving: if that note is
 // fresh, the move is picked from it. Where the browser runs its own transition between the two

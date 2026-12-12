@@ -92,7 +92,7 @@ function Summary({ r, onReplay, onRestart, onSave, onCopy, saveState, copyState 
         <div className="wrap relative pt-[clamp(32px,4vw,72px)]">
             <div className="intro">
                 <Rise className="intro-h" now>
-                    <p className="t-meta mb-3">Your catalog feels like</p>
+                    <p className="t-meta mb-3">Your product photos feel like</p>
                     <h1 className="hd-xl">{r.today}.</h1>
                 </Rise>
                 <Rise as="p" className="intro-p t-body" now i={1}>{FEELING_LINE[r.today]}</Rise>
@@ -119,11 +119,11 @@ function Summary({ r, onReplay, onRestart, onSave, onCopy, saveState, copyState 
             </div>
 
             <section className="section">
-                <Rise as="h2" className="hd-2">Your strongest pictures</Rise>
+                <Rise as="h2" className="hd-2">Your strongest photos</Rise>
                 <div className="mt-8 grid grid-cols-3 gap-[clamp(8px,1.6vw,24px)]">
                     {r.top.map((t, j) => (
                         <Rise as="figure" key={t.i} i={j}>
-                            <img src={r.items[t.i].src} alt={`Strong picture ${j + 1}`} className="aspect-[4/5] w-full rounded-[10px] bg-fill object-cover" />
+                            <img src={r.items[t.i].src} alt={`Strong photo ${j + 1}`} className="aspect-[4/5] w-full rounded-[10px] bg-fill object-cover" />
                             <figcaption className="mt-3">
                                 <span className="tag">{j + 1}</span>
                                 <p className="t-meta mt-2">{t.why.join(' · ')}</p>
@@ -153,7 +153,7 @@ function Summary({ r, onReplay, onRestart, onSave, onCopy, saveState, copyState 
             <section className="section">
                 <Rise as="h2" className="hd-2">The loop we'd build for you</Rise>
                 <div className="mt-8 grid grid-cols-1 gap-[6px] sm:grid-cols-3">
-                    {[[r.loop.refresh.toLocaleString('en-US'), 'hero SKUs, each with variations tested against it'], ['1', `new drop ${r.loop.cadenceWord}, each in its own world`], [r.loop.tests, 'variations tested a month against your control']].map(([n, l], j) => (
+                    {[[r.loop.refresh.toLocaleString('en-US'), 'hero SKUs, each with takes tested against it'], ['1', `new drop ${r.loop.cadenceWord}, each in its own world`], [r.loop.tests, 'takes tested a month against what you run today']].map(([n, l], j) => (
                         <Rise key={l} i={j} className="card-fill p-6">
                             <p className="text-[clamp(44px,5vw,72px)] font-light leading-none tracking-[-0.035em] text-ink">{n}</p>
                             <p className="t-body mt-3">{l}</p>
@@ -166,17 +166,17 @@ function Summary({ r, onReplay, onRestart, onSave, onCopy, saveState, copyState 
             <section className="section">
                 <div className="intro">
                     <Rise className="intro-p">
-                        <p className="t-meta">Read in your browser. Your pictures never left your device.</p>
+                        <p className="t-meta">Read in your browser. Your photos never left your device.</p>
                         <div className="mt-4 flex flex-col items-start gap-2">
                             <button type="button" onClick={onReplay} className="cta">↳ Play the story again</button>
-                            <button type="button" onClick={onRestart} className="cta">↳ Read another set of pictures</button>
+                            <button type="button" onClick={onRestart} className="cta">↳ Read another set of photos</button>
                         </div>
                     </Rise>
                     <div className="intro-h">
                         <Rise as="h2" className="hd-xl">Let's build the loop.</Rise>
                         <Rise i={1} className="mt-8 flex flex-wrap gap-2">
-                            <a href="/#/contact" className="btn">Get in touch</a>
-                            <a href="/loop" className="btn-ghost">See how the CRO loop works</a>
+                            <a href="/#/contact" className="btn">Say hi</a>
+                            <a href="/loop" className="btn-ghost">See how the loop works</a>
                             <button type="button" onClick={onSave} className="btn-ghost">{saveState || 'Save my audit'}</button>
                             <button type="button" onClick={onCopy} className="btn-ghost">{copyState || 'Copy summary'}</button>
                         </Rise>

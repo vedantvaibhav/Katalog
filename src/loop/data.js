@@ -2,7 +2,7 @@
 // public/work/, cut into 4:5 tiles here (no generated images): a crop is a window on the image.
 
 export const IMG = {
-    catalog: { src: '/work/catalog.jpg', w: 1116, h: 2000 },
+    catalog: { src: '/work/catalog.jpg', w: 2232, h: 3999 },
     celio: { src: '/work/celio.jpg', w: 1600, h: 1288 },
     crafeed: { src: '/work/crafeed.jpg', w: 1600, h: 1128 },
     derby: { src: '/work/derby.jpg', w: 1200, h: 1200 },

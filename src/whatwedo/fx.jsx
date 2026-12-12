@@ -1,4 +1,4 @@
-// The page's small effects, kept here so /what-we-do does not lean on /loop's code: smooth scroll
+// The page's small effects, kept here so /how-it-works does not lean on /loop's code: smooth scroll
 // (Lenis, as on /loop), and landing on a part of the page by id (the "#warehouse" address, also
 // where /warehouse forwards to).
 import { useEffect } from 'react';

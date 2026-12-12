@@ -6,7 +6,7 @@
 // reduced motion. Used by the home's pages (src/pages.js) and the React pages (Shell.jsx).
 //
 // A card takes part if it matches HOSTS: Work's cards, the next case study, and anything marked
-// data-rgb (journal cards, What we do's cards, the loop's case cards). Not a case study's big
+// data-rgb (journal cards, How it works' cards, the loop's case cards). Not a case study's big
 // full-width picture: the owner wants no effect there.
 
 const HOSTS = '.case, .next, [data-rgb]';

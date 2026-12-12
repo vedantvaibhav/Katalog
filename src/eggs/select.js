@@ -1,4 +1,4 @@
-// Selecting text shows a tiny "catalogued ✓" above it for a second. Desktop pointers only, so it
+// Selecting text shows a tiny "ctrl+c ✓" above it for a second. Desktop pointers only, so it
 // never sits on top of a phone's own copy menu. It takes no pointer and does not touch the selection.
 import { css, el, finePointer, Z } from './util.js';
 
@@ -23,7 +23,7 @@ export function startSelect() {
             const r = sel.getRangeAt(0).getBoundingClientRect();
             if (!r.width && !r.height) return;
             css('select', CSS);
-            if (!tip) { tip = el('div', 'egg-tip', { 'aria-hidden': 'true', text: 'catalogued ✓' }); document.body.appendChild(tip); }
+            if (!tip) { tip = el('div', 'egg-tip', { 'aria-hidden': 'true', text: 'ctrl+c ✓' }); document.body.appendChild(tip); }
             tip.style.left = `${Math.min(innerWidth - 50, Math.max(50, r.left + r.width / 2))}px`;
             tip.style.top = `${Math.max(28, r.top)}px`;
             tip.classList.remove('egg-in');

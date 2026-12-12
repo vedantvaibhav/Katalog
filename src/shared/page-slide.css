@@ -1,7 +1,7 @@
 /* The move between pages (the owner, 2 Dec 2026). To or from the home's studio: the slide, the new
    page up from the bottom over the old one, snappy, 0.38s on a hard ease-out ("when I'm clicking on
-   anything… I need a slide-in effect"). From one white page to another (Work, What we do, The CRO
-   loop, Audit, Journal, Get in touch): "a simple ease-in and out", a 0.3s fade.
+   anything… I need a slide-in effect"). From one white page to another (Work, How it works, The
+   loop, Free audit, Journal, Say hi): "a simple ease-in and out", a 0.3s fade.
    vite.config.js puts this file and page-slide.head.js inline in every page's <head>, so both are
    there for the page's very first frame (a stylesheet a script adds later is too late).
    Two ways to the same move:

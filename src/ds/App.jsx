@@ -1,6 +1,6 @@
-// /design-system: KTLG, the design system. What it SAYS is current (2 Dec 2026): the rules, the
+// /design-system: ctrl, the design system. What it SAYS is current (2 Dec 2026): the rules, the
 // voice, the tokens, the type scale, the motion and the pieces on the pages today all come from
-// ./data.js, which mirrors CLAUDE.md's "KTLG design rules". What it LOOKS like is not: it still
+// ./data.js, which mirrors CLAUDE.md's "ctrl design rules". What it LOOKS like is not: it still
 // wears the older night look and Bebas lettering inside `.ds-night`, and its "night kit"
 // (src/shared/ui) is used by no other page now. A re-skin to white is still to do; the white
 // panel in Components (`.ds-day`) shows today's pieces as they really are.
@@ -20,9 +20,9 @@ import { Section, SideIndex, ChipIndex, useActiveSection, Swatch, CodeLine, Curv
 const IMPORT = (names) => `import { ${names} } from '../shared/ui/index.js';`;
 
 const TERMINAL = [
-    { cmd: 'ktlg loop --product "your product" --goal "more sales"', out: 'Deconstructed into one outcome. Building the loop.' },
-    { cmd: 'ktlg run --batch next', out: 'Made in Sloosh. Two AI QC layers, then a human check.' },
-    { cmd: 'ktlg test --all', out: 'Several hundred image tests at once. The Warehouse remembers the winner.' }
+    { cmd: 'ctrl loop --product "your product" --goal "more sales"', out: 'Deconstructed into one outcome. Building the loop.' },
+    { cmd: 'ctrl run --batch next', out: 'Made in Sloosh. Two AI QC layers, then a human check.' },
+    { cmd: 'ctrl test --all', out: 'Several hundred image tests at once. The Warehouse remembers the winner.' }
 ];
 
 function Hero() {
@@ -36,7 +36,7 @@ function Hero() {
                 </h1>
                 <div className="mt-10 grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,460px)] md:items-end">
                     <div>
-                        <p className="max-w-[46ch] text-[17px] leading-relaxed text-cream-2">The rules, colours, type, motion and pieces every {NAME} page is made of, as settled on 2 Dec 2026. The pages are white and set in Geist. This page still wears the older night look and is next to be redrawn: read it for what it says, not how it is dressed.</p>
+                        <p className="max-w-[46ch] text-[17px] leading-relaxed text-cream-2">The rules, colours, type, motion and pieces every {NAME} page is made of, as settled on 2 Dec 2026 and renamed on 11 Dec 2026. The pages are white and set in Geist. This page still wears the older night look and is next to be redrawn: read it for what it says, not how it is dressed.</p>
                         <div className="mt-6 flex flex-wrap gap-3">
                             <MagneticButton href="#overview">Read the rules</MagneticButton>
                             <CopyRules className="btn-ghost" />
@@ -75,14 +75,14 @@ function Overview() {
             </div>
             <div className="mt-8 hairgrid sm:grid-cols-2">
                 {[
-                    ['CLAUDE.md', 'The same rules for whoever works on the site next: “KTLG design rules”'],
+                    ['CLAUDE.md', 'The same rules for whoever works on the site next: “ctrl design rules”'],
                     ['src/shared/tokens.css', 'The React pages: tokens, type, the intro, tags, buttons, the top bar, the band, the footer'],
-                    ['src/site.css', 'The home and its pages (Work, a case study, Get in touch): the same values'],
+                    ['src/site.css', 'The home and its pages (Work, a case study, the contact page): the same values'],
                     ['src/shared/Shell.jsx', 'The frame of every React page: top bar (with its back option), band, footer'],
                     ['src/shared/rgb-hover.js · dot-field.js · foot-snap.js', 'The card hover, the band’s dots, the footer’s snap'],
                     ['src/shared/copy.js', 'The name, the nav and the positioning'],
                     ['tailwind.config.js', 'The same colours and curves as utilities'],
-                    ['public/brand/katalog-mark.svg', 'The K']
+                    ['public/brand/ctrl-mark.svg', 'The C']
                 ].map(([f, l]) => (
                     <div key={f} className="min-w-0 p-[var(--pad)]">
                         <p className="mono-prompt break-words text-[13px] text-cream">{f}</p>
@@ -96,11 +96,11 @@ function Overview() {
 
 function Voice() {
     return (
-        <Section id="voice" n="02" title="Name and voice" lede="KTLG: Katalog without its vowels, always in capitals. Set in Geist 500 beside the mark in the top bar; large, light and faint along the foot of the footer.">
+        <Section id="voice" n="02" title="Name and voice" lede="ctrl: always in lower case. Set in Geist 500 beside the mark in the top bar; large, light and faint along the foot of the footer.">
             <div className="hairgrid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <div className="flex min-w-0 flex-col justify-between gap-6 p-[var(--pad)]">
                     <p className="break-words font-sans text-[clamp(36px,5vw,64px)] font-medium leading-none tracking-tight text-cream">{NAME}</p>
-                    <p className="text-[15px] text-cream-3">In running text: KTLG, in capitals.</p>
+                    <p className="text-[15px] text-cream-3">In running text: ctrl, in lower case.</p>
                 </div>
                 <div className="flex min-w-0 flex-col justify-between gap-6 p-[var(--pad)]">
                     <p className="font-sans text-[clamp(52px,6.5vw,104px)] font-light leading-none tracking-[-0.05em] text-cream/30">{NAME}</p>
@@ -157,7 +157,7 @@ function Type() {
     return (
         <Section id="type" n="04" title="Typography" lede="Geist, and only Geist, on every page: light (300) for headlines, regular for everything you read, medium for buttons and tags. Sentence case. A headline is two lines at most at every width.">
             <div className="hairgrid md:grid-cols-3">
-                <div className="min-w-0 p-[var(--pad)] md:col-span-2"><p className="font-sans text-[120px] font-light leading-[.85] tracking-[-0.04em] text-cream">Aa</p><p className="mt-4 font-sans text-[24px] text-cream">Geist</p><p className="text-[15px] text-cream-3">300 headlines · 400 copy, names, nav · 500 buttons, tags, the logo’s KTLG. The only face on the pages and on the home.</p></div>
+                <div className="min-w-0 p-[var(--pad)] md:col-span-2"><p className="font-sans text-[120px] font-light leading-[.85] tracking-[-0.04em] text-cream">Aa</p><p className="mt-4 font-sans text-[24px] text-cream">Geist</p><p className="text-[15px] text-cream-3">300 headlines · 400 copy, names, nav · 500 buttons, tags, the logo’s ctrl. The only face on the pages and on the home.</p></div>
                 <div className="min-w-0 p-[var(--pad)]"><p className="brand text-[120px] leading-[.85] text-cream-3">Aa</p><p className="mt-4 font-sans text-[24px] text-cream">Bebas Neue</p><p className="text-[15px] text-cream-3">Not on the pages. Only the audit’s story cards (they are saved as pictures) and this page’s old headings. The loader flickers its K through other faces for a moment; nothing else does.</p></div>
             </div>
             <div className="mt-8 hairgrid">
@@ -197,7 +197,7 @@ const SHAPES = [
     ['Ring', Ring, 'The loop: round and round, learning.'],
     ['Half moon', HalfMoon, 'Night, the studio after dark.'],
     ['Wave', Wave, 'Signal: tests running, results coming in.'],
-    ['Flower', Flower, 'Variants: one product, many pictures.']
+    ['Flower', Flower, 'Takes: one product, many photos.']
 ];
 function Shapes() {
     return (
@@ -263,7 +263,7 @@ function Today() {
                 <a href="/#/work/shein" className="group block" data-rgb>
                     <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-fill">
                         <img src="/work/shein.jpg" alt="" loading="lazy" style={{ objectPosition: '50% 22%' }} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-ease group-hover:scale-[1.02]" />
-                        <div className="img-tags"><span className="img-tag">Catalog</span><span className="img-tag">A glass tag</span></div>
+                        <div className="img-tags"><span className="img-tag">Product photos</span><span className="img-tag">A glass tag</span></div>
                     </div>
                     <p className="t-card mt-4 flex items-baseline justify-between gap-4"><span>The name, with an arrow</span><span aria-hidden="true" className="text-quiet transition-colors duration-300 group-hover:text-orange">→</span></p>
                     <p className="t-body mt-1">One line under it. Hover for the split, the lean and the orange arrow.</p>
@@ -271,8 +271,8 @@ function Today() {
                 <div className="ds-day-bits">
                     <div><p className="t-meta">The pill button</p><a href="/#/contact" className="band-cta">Book a call<span className="band-chip" aria-hidden="true">{ARROW}</span></a></div>
                     <div><p className="t-meta">Plain buttons, inside a flow</p><p className="flex flex-wrap gap-2"><button type="button" className="btn">Choose pictures</button><button type="button" className="btn-ghost">Copy summary</button></p></div>
-                    <div><p className="t-meta">A text link</p><p><a href="/loop" className="cta">↳ See the CRO loop</a></p></div>
-                    <div><p className="t-meta">A tag, and chips</p><p className="flex flex-wrap items-center gap-2"><span className="tag">An illustration, not client data</span><span className="ds-chip" data-on="">All</span><span className="ds-chip">Under the hood</span></p></div>
+                    <div><p className="t-meta">A text link</p><p><a href="/loop" className="cta">↳ See how the loop works</a></p></div>
+                    <div><p className="t-meta">A tag, and chips</p><p className="flex flex-wrap items-center gap-2"><span className="tag">A sample, not client data.</span><span className="ds-chip" data-on="">All</span><span className="ds-chip">Under the hood</span></p></div>
                 </div>
             </div>
         </div>
@@ -358,8 +358,8 @@ function Components() {
                 </Demo>
                 <Demo name="MagneticButton" line="Leans toward the pointer, springs back.">
                     <div className="flex flex-wrap items-center justify-center gap-4">
-                        <MagneticButton href="/#/contact">Get in touch</MagneticButton>
-                        <MagneticButton className="btn-ghost" href="/loop">See the CRO loop</MagneticButton>
+                        <MagneticButton href="/#/contact">Say hi</MagneticButton>
+                        <MagneticButton className="btn-ghost" href="/loop">See the loop</MagneticButton>
                     </div>
                 </Demo>
                 <Demo name="OrbitRing" line="Things circling a core, upright as they go.">
@@ -384,11 +384,11 @@ function Components() {
 
 function MarkSection() {
     return (
-        <Section id="mark" n="08" title="Mark" lede="The K, the owner’s, always in orange, 26px in the top bar with KTLG beside it in Geist 500 16px. It never moves or turns on hover: a band of light runs across it.">
+        <Section id="mark" n="08" title="Mark" lede="The C, drawn in the K’s manner, always in orange, 26px in the top bar with ctrl beside it in Geist 500 16px. It never moves or turns on hover: a band of light runs across it.">
             <div className="hairgrid md:grid-cols-3">
-                <div className="grid aspect-square min-w-0 place-items-center p-10 text-orange"><Mark className="w-1/2" title="The K mark on night" /></div>
+                <div className="grid aspect-square min-w-0 place-items-center p-10 text-orange"><Mark className="w-1/2" title="The C mark on night" /></div>
                 <div className="grid aspect-square min-w-0 place-items-center bg-studio p-10 text-orange" style={{ background: 'linear-gradient(180deg,#1f0504 0%,#8f0f08 45%,#cc330a 80%,#eb6312 100%)' }}>
-                    <Mark className="w-1/2 -translate-y-[12%]" title="The K mark on the studio gradient" />
+                    <Mark className="w-1/2 -translate-y-[12%]" title="The C mark on the studio gradient" />
                 </div>
                 <div className="relative grid aspect-square min-w-0 place-items-center p-10">
                     <div className="relative w-[46%]">
@@ -397,7 +397,7 @@ function MarkSection() {
                             <span className="col-start-2 row-start-1 grid place-items-center text-[12px] text-cream-3">0.3</span>
                             <span className="col-start-1 row-start-2 grid place-items-center text-[12px] text-cream-3">0.3</span>
                         </div>
-                        <span className="relative block text-orange"><Mark className="w-full" title="Clear space around the K" /></span>
+                        <span className="relative block text-orange"><Mark className="w-full" title="Clear space around the C" /></span>
                     </div>
                 </div>
             </div>
@@ -409,7 +409,7 @@ function MarkSection() {
                 ].map(([n, l]) => <div key={n} className="min-w-0 p-[var(--pad)]"><p className="brand text-[26px] text-cream">{n}</p><p className="text-[15px] text-cream-3">{l}</p></div>)}
             </div>
             <div className="mt-8 flex flex-wrap items-end gap-6 border border-line-dark p-[var(--pad)] text-orange">
-                {[96, 64, 40, 24].map((s) => <div key={s} className="flex flex-col items-center gap-2"><span className="block" style={{ width: s, height: s }}><Mark className="block h-full w-full" title={`The K at ${s}px`} /></span><span className="mono-prompt text-[12px] text-cream-3">{s}px</span></div>)}
+                {[96, 64, 40, 24].map((s) => <div key={s} className="flex flex-col items-center gap-2"><span className="block" style={{ width: s, height: s }}><Mark className="block h-full w-full" title={`The C at ${s}px`} /></span><span className="mono-prompt text-[12px] text-cream-3">{s}px</span></div>)}
                 <p className="min-w-[200px] flex-1 text-[15px] text-cream-2">Never smaller than 24px. Never outlined, stretched, recoloured or set on a picture. Where the name will not fit, the mark goes alone.</p>
             </div>
         </Section>
@@ -419,7 +419,7 @@ function MarkSection() {
 function Imagery() {
     const pics = [['celio', 'Orange as the light, black as the room.'], ['sneakers', 'The product is the subject, exact.'], ['shein', 'People natural, lit warm.']];
     return (
-        <Section id="imagery" n="09" title="Imagery" lede="Real products on real people, lit warm. Pictures mix orange with black.">
+        <Section id="imagery" n="09" title="Imagery" lede="Real products on real people, lit warm. Photos mix orange with black.">
             <div className="hairgrid md:grid-cols-3">
                 {pics.map(([f, l]) => (
                     <figure key={f} className="min-w-0">

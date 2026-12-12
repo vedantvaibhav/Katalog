@@ -37,7 +37,7 @@ html.lenis, html.lenis body { height: auto; }
 /* one look off the catalog sheet (Visuals.jsx `Look`): the sheet, far wider than its box, moved so the look fills it */
 .wd-look { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: inherit; }
 .wd-look > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.wd-look > i { position: absolute; left: 50%; top: 50%; aspect-ratio: 1116 / 2000; background: url(/work/catalog.jpg) 0 0 / 100% 100% no-repeat; }
+.wd-look > i { position: absolute; left: 50%; top: 50%; aspect-ratio: 2232 / 3999; background: url(/work/catalog.jpg) 0 0 / 100% 100% no-repeat; }
 
 /* 1. hundreds of variations, one winner: the control among a tight wall of variations of it, the winner large and ringed */
 .wd-wall { --cols: 9; --g: 3px; position: absolute; left: 10px; right: 10px; top: 50%; transform: translateY(-50%);
@@ -132,6 +132,9 @@ html.lenis, html.lenis body { height: auto; }
 
 /* the story: pinned, stepped. The page's columns, held to the 1560px page on wide screens */
 .ws { position: relative; margin-top: clamp(16px, 2vw, 32px); }
+/* on wide screens the scene starts up under the intro: the shelf sits centred in a box 10svh down
+   a full-height pin, which left a screen's worth of white under the headline (the owner, 12 Dec 2026) */
+@media (min-width: 760px) { .ws { margin-top: -9svh; } }
 .ws-pin { --l: max(var(--edge), calc((100vw - 1560px) / 2 + var(--edge))); --w: calc(min(100vw, 1560px) - 2 * var(--edge));
     position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .ws-box { position: absolute; left: calc(var(--l) + var(--w) * 5.5 / 12); right: var(--l); top: 10svh; bottom: 10svh; }

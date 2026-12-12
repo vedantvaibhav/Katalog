@@ -1,10 +1,10 @@
-// What KTLG hands you, the first half of /what-we-do (the owner, 2 Dec 2026: one header, what you
+// What ctrl hands you, the first half of /how-it-works (the owner, 2 Dec 2026: one header, what you
 // get shown so it explains itself, then everything leads to the Warehouse).
 // The words follow the owner's positioning rule of the same day: KTLG is conversion rate
 // optimisation for catalog pictures. A brand's own pictures are THE CONTROL (respected, never
 // called bad, tired or stale, never set against "most brands"); we make VARIATIONS, test them
 // against the control with real shoppers, and a variation ships only if it beats the control.
-//   Hero      "Catalog conversion rate optimisation." alone, full width (the owner: no subtext,
+//   Hero      "We make product pages sell more." alone, full width (the owner: no subtext,
 //             "everything should be included in the main header"), and the ink pill to the audit
 //   Outcomes  no headline, a small label; three rows, the words on the left and a picture on the
 //             right that shows the thing itself (Visuals.jsx): a name and one line, no link (the
@@ -25,20 +25,20 @@ export function Hero() {
     return (
         <section className="wrap wd-hero" aria-labelledby="wd-h">
             <div className="intro">
-                {/* "Conversion rate optimisation for catalogs." runs to three lines on a 360px phone: these are its words in an order that holds two at every width */}
-                <Rise as="h1" now id="wd-h" className="intro-h hd-xl">Catalog conversion<br /> rate optimisation.</Rise>
+                <Rise as="h1" now id="wd-h" className="intro-h hd-xl">We make product<br /> pages sell more.</Rise>
             </div>
             <Rise now i={1}>
-                <a href="/audit" className="band-cta wd-pill">Audit your catalog<ArrowChip /></a>
+                <a href="/audit" className="band-cta wd-pill">Audit my product page<ArrowChip /></a>
             </Rise>
         </section>
     );
 }
 
 const OUTCOMES = [
-    { name: 'Hundreds of variations, one winner', line: 'Three hundred variations of your control. The one that beats it ships.', Visual: TestsVisual },
-    { name: 'A new control, on a schedule', line: 'When a variation beats the control, it becomes the new control. Then the next round begins.', Visual: RoundVisual },
-    { name: 'Ready before launch day', line: 'A new SKU arrives with its first control and its variations, tested before it goes live.', Visual: LaunchVisual }
+    { name: 'Only the winner goes live', line: 'We make hundreds of takes on your current photo. The one that sells more ships.', Visual: TestsVisual },
+    // the owner's copy of 11 Dec 2026 keeps this row's picture but drops its words: the left column stays empty
+    { name: null, line: null, Visual: RoundVisual },
+    { name: 'New drops start tested.', line: 'A new SKU shows up with its first photo and its challengers, tested before launch.', Visual: LaunchVisual }
 ];
 
 export function Outcomes() {
@@ -46,15 +46,17 @@ export function Outcomes() {
         <section className="wrap wd-get" aria-label="What you get">
             <p className="wd-get-top">
                 <span className="t-meta">What you get</span>
-                <span className="tag">Illustrations, not client data</span>
+                <span className="tag">Sample pictures, not client data</span>
             </p>
             <ul className="wd-rows">
-                {OUTCOMES.map(({ name, line, Visual }) => (
-                    <li key={name} className="wd-row">
-                        <Rise className="wd-row-words">
-                            <h2 className="wd-row-name">{name}</h2>
-                            <p className="t-body wd-row-line">{line}</p>
-                        </Rise>
+                {OUTCOMES.map(({ name, line, Visual }, i) => (
+                    <li key={i} className="wd-row">
+                        {name && (
+                            <Rise className="wd-row-words">
+                                <h2 className="wd-row-name">{name}</h2>
+                                <p className="t-body wd-row-line">{line}</p>
+                            </Rise>
+                        )}
                         <Visual />
                     </li>
                 ))}
@@ -66,7 +68,7 @@ export function Outcomes() {
 export function Bridge() {
     return (
         <section className="wrap wd-bridge" aria-label="What the three share">
-            <Rise as="p" className="wd-bridge-line"><i className="wh-dot" aria-hidden="true" />All three run on one memory: every control, variation and result, kept in one place.</Rise>
+            <Rise as="p" className="wd-bridge-line"><i className="wh-dot" aria-hidden="true" />All three run on one memory: every photo, take and result, kept in one place.</Rise>
         </section>
     );
 }
@@ -77,7 +79,7 @@ export function Brands() {
     return (
         <section className="wrap section" aria-labelledby="brands-h">
             <div className="intro">
-                <Rise as="h2" id="brands-h" className="intro-h hd-xl">Brands we've worked with.</Rise>
+                <Rise as="h2" id="brands-h" className="intro-h hd-xl">Brands we've made sell.</Rise>
             </div>
             <Rise as="ul" i={1} className="wd-logos">
                 {BRANDS.map(([file, name, w, h]) => (

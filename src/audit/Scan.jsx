@@ -11,7 +11,7 @@ export function Scan({ images, onDone }) {
     const reduce = useReducedMotion();
     const [cur, setCur] = useState(0);
     const [done, setDone] = useState([]);
-    const [lines, setLines] = useState(['ktlg:~$ open ./catalog --local']);
+    const [lines, setLines] = useState(['ctrl:~$ open ./photos --local']);
     const [pixels, setPixels] = useState(0);
     const [colours, setColours] = useState(0);
     const started = useRef(false);
@@ -26,7 +26,7 @@ export function Scan({ images, onDone }) {
             const items = [];
             for (let i = 0; i < images.length; i++) {
                 setCur(i);
-                log(`ktlg:~$ ${VERBS.slice(0, 3).join('… ')}… [${String(i + 1).padStart(2, '0')}/${images.length}]`);
+                log(`ctrl:~$ ${VERBS.slice(0, 3).join('… ')}… [${String(i + 1).padStart(2, '0')}/${images.length}]`);
                 await wait(per * 0.4);
                 try {
                     const img = await loadImage(images[i].src);
@@ -37,16 +37,16 @@ export function Scan({ images, onDone }) {
                     setColours((c) => c + r.palette.length);
                     log(`  ${r.w}×${r.h}  ${r.palette.slice(0, 3).map((p) => hex(p.rgb)).join(' ')}  ${VERBS[3 + (i % 3)]} ✓`);
                 } catch {
-                    log(`  picture ${i + 1} skipped: the browser could not open it`);
+                    log(`  photo ${i + 1} skipped: the browser could not open it`);
                 }
                 setDone((d) => [...d, i]);
                 await wait(per * 0.6);
             }
-            log('ktlg:~$ weaving the emotion map…');
+            log('ctrl:~$ weaving the emotion map…');
             const agg = aggregate(items);
             const left = (reduce ? 300 : 4800) - (performance.now() - t0);
             if (left > 0) await wait(left);
-            log('ktlg:~$ done. your catalog is ready ✦');
+            log('ctrl:~$ done. your photos are ready ✦');
             await wait(reduce ? 100 : 700);
             onDone(items, agg);
         })();
@@ -55,12 +55,12 @@ export function Scan({ images, onDone }) {
     return (
         <section className="wrap relative flex min-h-[calc(100svh-72px)] flex-col pb-8 pt-[clamp(40px,5vw,80px)]" aria-live="polite" aria-busy="true">
             <div className="intro">
-                <p className="intro-h hd-xl">Reading your catalog<span className="animate-pulse">…</span></p>
-                <p className="intro-p t-body">In your browser, picture by picture. Nothing is uploaded.</p>
+                <p className="intro-h hd-xl">Reading your photos<span className="animate-pulse">…</span></p>
+                <p className="intro-p t-body">In your browser, photo by photo. Nothing is uploaded.</p>
             </div>
 
             <div className="relative mt-10 grid grid-cols-3 gap-[6px]">
-                {[['Pictures', done.length, `/ ${images.length}`], ['Pixels read', pixels / 1e6, 'M'], ['Colours found', colours, '']].map(([k, v, s]) => (
+                {[['Photos', done.length, `/ ${images.length}`], ['Pixels read', pixels / 1e6, 'M'], ['Colours found', colours, '']].map(([k, v, s]) => (
                     <div key={k} className="card-fill px-4 py-4">
                         <p className="text-[28px] font-light leading-none tracking-[-0.03em] text-ink md:text-[44px]">
                             <NumberTicker value={v} duration={0.6} format={k === 'Pixels read' ? (x) => x.toFixed(1) : undefined} />
@@ -87,8 +87,8 @@ export function Scan({ images, onDone }) {
 
             <div className="card-fill relative mt-[6px] min-h-[180px] flex-1 overflow-hidden p-4 mono-prompt text-[12px] leading-relaxed text-body md:text-[13px]">
                 {lines.map((l, i) => (
-                    <p key={i + l} className={`${l.startsWith('ktlg:') ? 'text-ink' : 'text-quiet'} ${i === lines.length - 1 ? 'caret' : ''} truncate`}>
-                        {l.startsWith('ktlg:') ? <><span className="text-orange">ktlg</span>{l.slice(4)}</> : l}
+                    <p key={i + l} className={`${l.startsWith('ctrl:') ? 'text-ink' : 'text-quiet'} ${i === lines.length - 1 ? 'caret' : ''} truncate`}>
+                        {l.startsWith('ctrl:') ? <><span className="text-orange">ctrl</span>{l.slice(4)}</> : l}
                     </p>
                 ))}
             </div>

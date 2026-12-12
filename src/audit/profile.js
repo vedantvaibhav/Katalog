@@ -67,7 +67,7 @@ export function consistencyLines(agg) {
             line: f === 'signature' || f === 'steady' ? `${agg.topAspect.count} of ${agg.n} share one shape (${agg.topAspect.name.toLowerCase()}). People learn your grid fast.`
                 : 'Many shapes in play. One house crop would let every product sit in the grid the same way.' },
         { key: 'Light', v: agg.light, word: LEVEL_WORD[l],
-            line: l === 'signature' || l === 'steady' ? 'Your light carries from picture to picture. It already feels like one world.'
+            line: l === 'signature' || l === 'steady' ? 'Your light carries from photo to photo. It already feels like one world.'
                 : 'Your light changes from shot to shot. One house light is the quickest next move.' },
         { key: 'Background', v: agg.background, word: LEVEL_WORD[b],
             line: b === 'signature' || b === 'steady' ? 'Your backgrounds hold together, so the product does the talking.'
@@ -139,7 +139,7 @@ export function directions(agg, answers, today) {
     const r = RECIPE[answers.feeling] || RECIPE.Joy;
     return [
         { key: 'A', title: 'Accelerate', line: `Keep what you own (${strongest.key.toLowerCase()} and a ${today.toLowerCase()} feel) and make it sharper and more of it.`,
-            test: `Refresh your top 20 SKUs in your exact look, tightened. Run them against today’s images ${where}; measure ${goal}.` },
+            test: `Refresh your top 20 SKUs in your exact look, tightened. Run them against today’s photos ${where}; measure ${goal}.` },
         { key: 'B', title: 'Try something new', line: `Lean into ${answers.feeling.toLowerCase()}: ${r.look}.`,
             test: `Shoot 10 SKUs three ways in a ${r.short} look. Split traffic ${where} for two weeks; keep the winner.` },
         { key: 'C', title: 'Launch with a different look', line: `Own one moment: ${LAUNCH[answers.category] || LAUNCH.Other}.`,
@@ -163,9 +163,9 @@ export function loopSize(answers) {
 
 export function summaryText(r) {
     const d = r.directions.map((x) => `${x.key}. ${x.title}: ${x.test}`).join('\n');
-    return `My catalog feels like ${r.today.toUpperCase()}: ${FEELING_LINE[r.today]}.\n` +
+    return `My product photos feel like ${r.today.toUpperCase()}: ${FEELING_LINE[r.today]}.\n` +
         `Palette: ${r.mood.name} (${r.palette.map((p) => p.hex).join(' ')}).\n` +
         `Heading towards: ${r.answers.feeling}.\n\nThree directions:\n${d}\n\n` +
-        `The loop: ${r.loop.refresh} hero SKUs in it, a new drop ${r.loop.cadenceWord}, and ${r.loop.tests} variations a month tested against my control.\n` +
-        `Read in my browser by KTLG. ${location.origin}/audit`;
+        `The loop: ${r.loop.refresh} hero SKUs in it, a new drop ${r.loop.cadenceWord}, and ${r.loop.tests} takes a month tested against what I run today.\n` +
+        `Read in my browser by ctrl. ${location.origin}/audit`;
 }

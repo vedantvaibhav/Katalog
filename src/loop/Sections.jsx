@@ -15,7 +15,7 @@ export function Platforms() {
     return (
         <div className={`lp-plat-wrap lp-fit${still ? ' is-still' : ''}`}>
             <Rise className="lp-plat">
-                <p className="lp-plat-label" id="plat-h">Tested where you sell</p>
+                <p className="lp-plat-label" id="plat-h">Tested where you actually sell</p>
                 <ul className="lp-plat-list" aria-labelledby="plat-h">
                     {PLATFORMS.map((p) => (
                         <li key={p.name} className="lp-plat-item">
@@ -43,7 +43,7 @@ export function Proof() {
     return (
         <section className="wrap section" aria-labelledby="proof-h">
             <div className="intro">
-                <Rise as="h2" id="proof-h" className="intro-h hd-xl">Loops already running.</Rise>
+                <Rise as="h2" id="proof-h" className="intro-h hd-xl">Loops already live.</Rise>
             </div>
             <ul className="hairgrid lp-stats lp-mt-12">
                 {STATS.map((s, i) => (

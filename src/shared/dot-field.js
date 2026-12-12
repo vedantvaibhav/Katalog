@@ -1,4 +1,4 @@
-// The dot field behind "Start your loop." in the band at the foot of every page (after a
+// The dot field behind "Send us one product." in the band at the foot of every page (after a
 // reference the owner sent, 2 Dec 2026): a light grid of small rounded squares, most of them a
 // faint grey, a scattering lit in colour. Every 90 ms three go out and three light somewhere
 // else, each fading in a third of a second, so the field twinkles briskly (the owner: faster). Nothing lights behind the

@@ -1,13 +1,13 @@
-// The site: the home (the 3D studio, vanilla), and the React pages built for KTLG:
-// the loop (with CRO), what we do (with the Warehouse), the audit, the journal and the design system.
-// Each is its own HTML entry; /cro and /warehouse are small pages that forward to their new homes.
+// The site: the home (the 3D studio, vanilla), and the React pages built for ctrl:
+// the loop, how it works (with the Warehouse), the free audit, the journal and the design system.
+// Each is its own HTML entry; /cro, /what-we-do and /warehouse are small pages that forward to their new homes.
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
 
 const r = (p) => resolve(import.meta.dirname, p);
-const ROUTES = ['design-system', 'loop', 'what-we-do', 'cro', 'warehouse', 'audit', 'journal'];
+const ROUTES = ['design-system', 'loop', 'how-it-works', 'what-we-do', 'cro', 'warehouse', 'audit', 'journal'];
 
 export default defineConfig({
     plugins: [react(), {
@@ -31,7 +31,7 @@ export default defineConfig({
                 : html)
         }
     }, {
-        // /loop, /what-we-do, /audit, /journal, /design-system (and the forwarding /cro, /warehouse) without .html on the dev server (Vercel's cleanUrls does it live)
+        // /loop, /how-it-works, /audit, /journal, /design-system (and the forwarding /cro, /what-we-do, /warehouse) without .html on the dev server (Vercel's cleanUrls does it live)
         name: 'clean-routes',
         configureServer(server) {
             server.middlewares.use((req, _res, next) => {
@@ -47,6 +47,7 @@ export default defineConfig({
                 main: r('index.html'),
                 design: r('design-system.html'),
                 loop: r('loop.html'),
+                howitworks: r('how-it-works.html'),
                 whatwedo: r('what-we-do.html'),
                 cro: r('cro.html'),
                 warehouse: r('warehouse.html'),

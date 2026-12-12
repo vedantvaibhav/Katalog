@@ -20,7 +20,7 @@ function useSeen(amount = 0.4) {
     return [ref, reduce || seen];
 }
 
-// catalog.jpg is a 3 x 3 sheet of one product in nine looks (1116 x 2000, thin white gutters):
+// catalog.jpg is a 3 x 3 sheet of one product in nine looks (2232 x 3999, thin white gutters):
 // the middle of each column and row, as fractions of the sheet
 const CX = [0.165, 0.5, 0.836], CY = [0.166, 0.5, 0.834];
 // the plain full-length look stands for the brand's own picture; the variation that beats it is one of
@@ -58,7 +58,7 @@ const WALL = Array.from({ length: 57 }, (_, i) => {
 export function TestsVisual() {
     const [ref, seen] = useSeen();
     return (
-        <div ref={ref} className={`wd-vis wd-tests ${seen ? 'is-in' : ''}`} role="img" aria-label="The control among dozens of variations of it, and the variation that beat it ringed as the winner">
+        <div ref={ref} className={`wd-vis wd-tests ${seen ? 'is-in' : ''}`} role="img" aria-label="Your photo among dozens of takes on it, and the take that beat it ringed as the winner">
             <div className="wd-wall" aria-hidden="true">
                 <div className="wd-tile wd-control">
                     <Look cell={CONTROL} />
@@ -72,7 +72,7 @@ export function TestsVisual() {
                     <div key={i} className="wd-tile wd-var" style={{ animationDelay: `${t.delay}ms` }}>{t.v ? <Var n={t.v} flip={t.flip} /> : <Look {...t} />}</div>
                 ))}
             </div>
-            <div className="img-tags" aria-hidden="true"><span className="img-tag">Variations of one control</span></div>
+            <div className="img-tags" aria-hidden="true"><span className="img-tag">Takes on one photo</span></div>
         </div>
     );
 }
@@ -84,7 +84,7 @@ const LongArrow = () => (
 export function RoundVisual() {
     const [ref, seen] = useSeen();
     return (
-        <div ref={ref} className={`wd-vis wd-round ${seen ? 'is-in' : ''}`} role="img" aria-label="The control, then the variation that beat it as the new control, with the next rounds behind it">
+        <div ref={ref} className={`wd-vis wd-round ${seen ? 'is-in' : ''}`} role="img" aria-label="Your photo, then the take that beat it, now the one you run, with the next rounds behind it">
             <div className="wd-then" aria-hidden="true">
                 <div className="wd-frame"><Look cell={CONTROL} /></div>
                 <div className="img-tags"><span className="img-tag">Control</span></div>
@@ -115,7 +115,7 @@ const FAN = [
 export function LaunchVisual() {
     const [ref, seen] = useSeen();
     return (
-        <div ref={ref} className={`wd-vis wd-launch ${seen ? 'is-in' : ''}`} role="img" aria-label={`A new SKU, the ${SKU.title.toLowerCase()}, with its first control and its variations`}>
+        <div ref={ref} className={`wd-vis wd-launch ${seen ? 'is-in' : ''}`} role="img" aria-label={`A new SKU, the ${SKU.title.toLowerCase()}, with its first photo and its takes`}>
             <div className="wd-sku" aria-hidden="true"><img src={SKU.src} alt="" draggable="false" /></div>
             <div className="img-tags" aria-hidden="true"><span className="img-tag">New SKU</span></div>
             <div className="wd-fan" aria-hidden="true">
@@ -126,7 +126,7 @@ export function LaunchVisual() {
                     </div>
                 ))}
             </div>
-            <span className="img-tag wd-ready" aria-hidden="true"><i className="wh-dot" />First control and variations, tested</span>
+            <span className="img-tag wd-ready" aria-hidden="true"><i className="wh-dot" />First photo and its takes, tested</span>
         </div>
     );
 }

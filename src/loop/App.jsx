@@ -1,4 +1,4 @@
-// /loop, "The CRO loop": the whole story once, flowing (the owner, 2 Dec 2026: "the loop and CRO
+// /loop, "The loop" (was "The CRO loop"): the whole story once, flowing (the owner, 2 Dec 2026: "the loop and CRO
 // merge into one"; /cro now forwards here), in the order the owner dictated the same day and
 // trimmed after seeing it. White, KTLG's house style; the two held scenes glide on their own clock
 // (time constant 0.45 s).
@@ -6,8 +6,8 @@
 //     → the six stages, each circle playing its stage (Scenes.jsx)
 //     → the winner leaves the last scene's shelf and goes down into the board (hand.js)
 //   → the board (held, Board.jsx: the board on top, the words centred under it): it lands as the
-//     one control, "One control. Three hundred variations." under it; then, the count and its
-//     line together, 3 variations → 300 → 40 → 8 → 1 winner, the grid blurring away behind it
+//     one control, "Your photo. Hundreds of takes." under it; then, the count and its
+//     line together, 3 takes → 300 → 40 → 8 → 1 winner, the grid blurring away behind it
 //   → tested where you sell (one small centred row of platform logos in their colours, platforms.js)
 //   → proof (one headline, five numbers) → the band → the footer.
 // The words keep to the owner's positioning: your pictures are the control, we test variations
