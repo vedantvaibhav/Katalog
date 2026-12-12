@@ -209,12 +209,12 @@ body:not(.loading) .hero-cta { opacity: 1; translate: none; }
 /* ---- pages: one white sheet, laid out after zypsy.com (the owner's reference, 1 Dec 2026).
    It comes up over the home quickly, and drops away again ------------------------------------ */
 #page { --body: #5c5c5c; --quiet: #8a8a8a; --hair: #e8e8e8; --fill: #f4f3f1; --fill-2: #ecebe8; --pill: #e9e7e3; --pill-on: #d8d6d1; --glass: rgba(244, 243, 241, 0.86); position: fixed; inset: 0; z-index: 10; background: var(--white); color: var(--ink); visibility: hidden; clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%); }
-body.page-open #page { visibility: visible; clip-path: none; animation: wave-in 0.42s linear both; }
+body.page-open #page { visibility: visible; clip-path: none; animation: wave-in 0.7s linear both; }
 /* home from Work or Get in touch: the same slide as every way home (the owner, 2 Dec 2026). The
    studio, the garments and the hero rise up from the bottom over the white sheet, which sinks back
-   a little under them; 0.38s on the hard ease-out of src/shared/page-slide.css */
-body.home-rising #page { z-index: -1; animation: sheet-under 0.38s cubic-bezier(.3, 0, .2, 1) both; }
-body.home-rising :is(#backdrop, #rail, #grain, #logo, #nav, #menu, .hero-line, .hero-cta) { animation: home-rise 0.38s cubic-bezier(.16, 1, .3, 1) backwards; }
+   a little under them; 0.7s on the soft ease-out of src/shared/page-slide.css */
+body.home-rising #page { z-index: -1; animation: sheet-under 0.7s cubic-bezier(.45, 0, .2, 1) both; }
+body.home-rising :is(#backdrop, #rail, #grain, #logo, #nav, #menu, .hero-line, .hero-cta) { animation: home-rise 0.7s cubic-bezier(.22, 1, .36, 1) backwards; }
 body.home-rising #backdrop { box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.16); }
 @keyframes home-rise { from { transform: translateY(100vh); } }
 @keyframes sheet-under { to { transform: translateY(-5%) scale(0.98); opacity: 0.6; } }
@@ -233,7 +233,7 @@ body.page-instant #page { animation: none; }
 .top-menu:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 
 /* between two pages: the old one fades out and the new one fades in, quickly */
-.scroller { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(20, 20, 20, 0.2) transparent; transition: opacity 0.15s ease; }
+.scroller { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(20, 20, 20, 0.2) transparent; transition: opacity 0.25s ease-in-out; }
 body.swapping .scroller { opacity: 0; }
 section.plain .rise { transition: none; }
 
