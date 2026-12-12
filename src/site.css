@@ -60,6 +60,9 @@ a { color: inherit; }
 #loader .word { position: absolute; left: 50%; top: 50%; translate: -50% -60%; display: flex; margin: 0; font-size: clamp(64px, 10vw, 168px); line-height: 1; transition: translate 0.6s cubic-bezier(.76, 0, .24, 1), opacity 0.35s ease; }
 #loader.leave .word { translate: -50% -130%; opacity: 0; }
 #loader .word i { display: grid; place-items: center; width: 0.72em; height: 1em; font: 300 1em/1 var(--text); letter-spacing: -0.04em; font-style: normal; overflow: visible; }
+/* "ctrl" is lower case: only the flickering first letter keeps a fixed slot; t, r and l sit at their own widths */
+#loader .word i:first-child { width: 0.58em; }
+#loader .word i + i { width: auto; }
 /* the K's face changes on a span inside its fixed slot, so T, L and G never move */
 #loader .word i > span { display: block; line-height: 1; white-space: nowrap; transition: color 0.08s linear; }
 #loader .word .f-base { font: 300 1em/1 var(--text); letter-spacing: -0.04em; }
@@ -130,7 +133,7 @@ a { color: inherit; }
 .logo .name-mark { font: 500 16px/1 var(--text); letter-spacing: 0.02em; white-space: nowrap; }
 .logo { position: relative; }
 /* the K on hover: no move, no turn; a band of light runs across it (masked to the mark) */
-.logo::after { content: ""; position: absolute; left: 0; top: 50%; width: 26px; height: 26px; margin-top: -13px; pointer-events: none; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.9) 50%, transparent 65%) 130% 0 / 300% 100% no-repeat; -webkit-mask: url(/brand/katalog-mark.svg) center / contain no-repeat; mask: url(/brand/katalog-mark.svg) center / contain no-repeat; }
+.logo::after { content: ""; position: absolute; left: 0; top: 50%; width: 26px; height: 26px; margin-top: -13px; pointer-events: none; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.9) 50%, transparent 65%) 130% 0 / 300% 100% no-repeat; -webkit-mask: url(/brand/ctrl-mark.svg) center / contain no-repeat; mask: url(/brand/ctrl-mark.svg) center / contain no-repeat; }
 .logo:hover::after { animation: k-shimmer 0.9s var(--ease); }
 @keyframes k-shimmer { from { background-position: 130% 0; } to { background-position: -30% 0; } }
 /* the nav's icons (Lucide, src/shared/nav-icons.js): beside the link on hover, in the link's own
@@ -350,7 +353,7 @@ section[data-page="case"] .next { max-width: 1180px; margin-left: auto; margin-r
 .next .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
 .next:hover .shot img { transform: scale(1.03); }
 
-/* a case study's numbers: large and light, on hairlines (What we do is its own page now: /what-we-do) */
+/* a case study's numbers: large and light, on hairlines (How it works is its own page now: /how-it-works) */
 .stats { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 20px; }
 .stat { display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px solid var(--hair); }
 .stat b { font: 300 clamp(52px, 5.6vw, 96px)/0.95 var(--text); letter-spacing: -0.045em; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -359,7 +362,7 @@ section[data-page="case"] .next { max-width: 1180px; margin-left: auto; margin-r
 .stats4 { margin-top: clamp(40px, 4vw, 64px); }
 
 /* get in touch: the heading where every page's heading is (top left); under it eight of the brands
-   we have worked with as small logos in soft-fill cells (as on What we do), four by two, their foot
+   we have worked with as small logos in soft-fill cells (as on How it works), four by two, their foot
    level with the form's button; and the form on the right, fields one under another. Nothing else.
    (It was a text list of all 42 names until 2 Dec 2026: too much, the owner said.) */
 .ask { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 20px; align-items: stretch; padding: clamp(32px, 4vw, 72px) 0 clamp(56px, 6vw, 104px); }
@@ -419,7 +422,7 @@ section[data-page="case"] .next { max-width: 1180px; margin-left: auto; margin-r
 .send:hover .chip { transform: translateX(3px); }
 /* every pill with an arrow chip, on hover: the arrow runs out of the chip's right side and comes back in
    from the left (the owner, 2 Dec 2026, of "Book a demo": "the arrow sort of goes in and comes out").
-   The home's "Audit your catalog" has had it; tokens.css gives the React pills the same */
+   The home's "Audit my product page" has had it; tokens.css gives the React pills the same */
 .send .chip, .cta-pill .chip { overflow: hidden; }
 .send:hover .chip svg, .send:focus-visible .chip svg, .cta-pill:hover .chip svg, .cta-pill:focus-visible .chip svg { animation: run-through 0.55s var(--ease); }
 .send:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
@@ -463,12 +466,12 @@ body.on-contact .band { display: none; }
 .foot-about svg { width: 24px; height: 24px; color: var(--orange); margin-bottom: 4px; }
 .foot-about p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(244, 242, 238, 0.7); }
 .foot-small { font-size: 13px !important; color: rgba(244, 242, 238, 0.45) !important; }
-/* KTLG along the foot, spaced a little open (the owner: "a bit more spaced out"), and on the right
+/* ctrl along the foot, spaced a little open (the owner: "a bit more spaced out"), and on the right
    the ShopOS star and its line (below) */
 .foot-base { align-self: end; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
 .foot-name { margin: 0 0 -0.1em -0.04em; font: 300 min(26vw, 44vh)/0.8 var(--text); letter-spacing: 0.03em; white-space: nowrap; color: rgba(244, 242, 238, 0.16); }
 /* bottom right, level with the foot of the letters: the ShopOS credit as a terminal line (the owner,
-   5 Dec 2026, option F of eight): "~/ktlg $ product of ✳ shopos labs" in Geist Mono, the prompt in
+   5 Dec 2026, option F of eight): "~/ctrl $ product of ✳ shopos labs" in Geist Mono, the prompt in
    orange, the star in the line's own cream (not orange), a blinking orange caret after it */
 /* as far from the bottom as from the right: the page edge both ways (the owner) */
 .foot-studio { display: flex; align-items: center; flex: none; padding-bottom: var(--edge); white-space: nowrap; font: 400 13px/1 "Geist Mono", ui-monospace, monospace; color: rgba(244, 242, 238, 0.55); text-decoration: none; transition: color 0.25s cubic-bezier(.2, .7, .1, 1); }
@@ -498,7 +501,7 @@ body.on-contact .band { display: none; }
     /* the front door on a phone: the line over the garment, the two links at the foot */
     /* three lines at most here too (it ran to four at 8.4vw): smaller, and balanced */
     .hero-line { top: calc(18px + 60px + env(safe-area-inset-top, 0px)); right: var(--edge); font-size: clamp(22px, 7vw, 46px); white-space: normal; text-wrap: balance; }
-    /* the line's own three breaks hold on a phone too ("Your catalog is the control. / We test variations / until one beats it.") */
+    /* the line's own breaks hold on a phone too ("Your best product photo / hasn't been shot yet.") */
     .hero-cta { top: auto; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
     .hero-cta a { font-size: 15px; }
     .hero-cta .cta-a { height: 46px; padding-left: 20px; gap: 12px; }

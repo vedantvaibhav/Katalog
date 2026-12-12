@@ -1,6 +1,7 @@
 # Project notes for Claude
 
-A site for catalog@ktlg (formerly Katalog), the catalog studio in the ShopOS roll-up: a home page that is three captured outfits in 3D in a
+A site for ctrl (renamed 11 Dec 2026; formerly KTLG, catalog@ktlg, and before that Katalog), the
+conversion-rate-optimisation studio for product pages in the ShopOS roll-up: a home page that is three captured outfits in 3D in a
 gradient studio, and pages (Work and its case studies, Services, Get in touch) that come up over
 it, plus a design system page. Built on the PlayCanvas engine.
 
@@ -10,50 +11,62 @@ the owner's request, after two detours: its outfits were first dropped for a gen
 figure, which the owner later said they did not like ("I don't like the 3D that we've built").
 The git remote still points at the original author's repository; nothing here has been committed.
 
-## KTLG design rules (source of truth, 2 Dec 2026)
+## ctrl design rules (source of truth, 2 Dec 2026; 11 Dec 2026: renamed to ctrl, copy from Sai's brief)
 
 **Read this first. It is current, and it wins over anything older below** (the sections after it
-are the history: how each rule was arrived at, and what was turned down). The site today is
-**KTLG**: a home (vanilla: `index.html`, `src/site.css`, `src/wardrobe.js`, `src/loader.js`) whose
-white pages Work, a case study and Get in touch come up over it (`src/pages.js`), and React pages
-on the same look (`src/shared/Shell.jsx`, `src/shared/tokens.css`): /what-we-do, /loop, /audit,
-/journal and its posts, /design-system. The rules were read off the pages the owner has reviewed
-and shaped: the home, Work, a case study, Get in touch, the Journal, a post, the Audit. The same
+are the history: how each rule was arrived at, and what was turned down; there the studio is
+still called KTLG). The site today is **ctrl** (was KTLG; 11 Dec 2026: renamed to ctrl, copy
+from Sai's brief): a home (vanilla: `index.html`, `src/site.css`, `src/wardrobe.js`,
+`src/loader.js`) whose white pages Work, a case study and the contact page ("Say hi") come up
+over it (`src/pages.js`), and React pages on the same look (`src/shared/Shell.jsx`,
+`src/shared/tokens.css`): /how-it-works (`how-it-works.html`, code still in `src/whatwedo/`;
+/what-we-do and /warehouse forward to it), /loop, /audit, /journal and its posts, /design-system.
+The rules were read off the pages the owner has reviewed
+and shaped: the home, Work, a case study, the contact page, the Journal, a post, the audit. The same
 list feeds /design-system's "Copy the rules" button (`src/ds/data.js` `RULES`, `NEVER`, `VOICE`):
 change both together.
 
-**Positioning: control and variations (the owner, 2 Dec 2026)**
-- The loop is called **"The CRO loop"** (the owner's yes, 2 Dec 2026): in every nav and the
-  footer, the page title, a small orange label over the ring's opening words, the command
-  palette, the journal's links to it and its series (formerly "Conversion factory"). The address
-  stays /loop. "Start your loop." on the band stays.
-- KTLG owns **CRO, conversion rate optimisation, for catalog pictures**. The owner: "we should
-  not keep telling people 'your catalog is bad, here, mine is better'… call it control and
-  variations… fully own that concept."
-- A brand's own pictures are **the control**: the benchmark, respected. We make **variations**,
-  test them **against the control** with real shoppers, and a variation ships only if it
-  **beats the control**; then it becomes the new control and the loop goes again. If the control
-  wins, it stays.
-- Say: control, variations, against the control, beat the control, winner, new control, lift.
-  Never: bad, tired, stale, dull, generic, broken, fix, refresh, outdated, "most brands only…",
-  better than yours. Case studies describe the brief, never what a brand lacked.
-- Where it shows: the home's hero ("Your catalog is the control. / We test variations / until
-  one beats it."), What we do's headline ("Catalog conversion rate optimisation."), the loop's
-  ring and board ("One control. Three hundred variations."), the band's line, the footer's line,
-  every page's meta description, the audit's result, the journal.
+**Positioning: your photo and its takes (11 Dec 2026: renamed to ctrl, copy from Sai's brief;
+was "control and variations", the owner, 2 Dec 2026)**
+- The name is **ctrl**, always lower case (was KTLG). The mark is a **C** drawn in the K's manner
+  (12 Dec 2026, the owner: "from K has to change to something which is C in that same manner"):
+  `public/brand/ctrl-mark.svg` (orange; also the favicon), `MARK_PATH` in `src/shared/Mark.jsx`, and
+  the `<symbol id="mark">` in `index.html`. `katalog-mark.svg` (the K) is kept, unused.
+- ctrl is **conversion rate optimisation for product pages** ("We make product pages sell more.").
+  The footer's line: "Conversion rate optimisation for product pages."
+- Nav, everywhere (top bar, phone menu, footer, command palette): **Work · How it works · The loop
+  · Free audit · Journal · Say hi**. The loop's address stays /loop, the audit's /audit, the
+  contact page /#/contact. What we do moved to **/how-it-works**; /what-we-do (a Vercel redirect
+  and a forwarding page) and /warehouse (forwards to /how-it-works#warehouse) keep working.
+- A brand's own photo is **what it runs today**: the one to beat, respected. We make **takes** on
+  it (hundreds), test them against it with real shoppers, and only a take that beats it ships;
+  then it is the one to beat and the loop goes again. If the photo wins, it stays.
+- Say: product page, products, photos, takes, your photo, what you run today, beat it, winner,
+  the loop. "Control" survives only as a small label inside visuals (chips and tags on pictures)
+  and in the loop ring's line "What you run today is the control.". Never: catalog, variations,
+  "CRO loop", deep dive, pictures (say photos), bad, tired, stale, dull, generic, broken, fix,
+  refresh, outdated, "most brands only…", better than yours. Case studies describe the brief,
+  never what a brand lacked.
+- Where it shows: the home's hero ("Your best product photo hasn't been shot yet.", button
+  "Audit my product page"), How it works' headline ("We make product pages sell more."), the
+  loop's ring ("The loop" / "Send one product. We keep testing."), the band ("Say hi" / "Send us
+  one product." / "We'll make its first challengers and race them against what you run today."),
+  the footer's line, every page's meta description, the free audit ("Get a free product page
+  audit."). The journal's article titles, series and post bodies keep their old words (the
+  brief); only its chrome changed.
 
 **The pages**
-- Name: **KTLG**, in capitals. Every page but the home is white (`#ffffff`), ink `#141414`,
+- Name: **ctrl**, always lower case. Every page but the home is white (`#ffffff`), ink `#141414`,
   **Geist only** (one exception: the footer's ShopOS credit is a terminal line in Geist Mono). The home is the studio: one gradient (`#1f0504 → #8f0f08 30% → #cc330a 62% →
   #eb6312`), the garments, cream `#f6efe6` type (also Geist). Orange `#ff5b0f` is the one accent.
 - The home: the rail of eight garments, the python wide-legs first (`public/wardrobe/wardrobe.json`),
-  one hero line of three lines at most that clears the garment, and one button, "Audit your
-  catalog", under it (at the foot on phones).
-- **The loading screen is a splash, once per visit** (black, KTLG large, only the K flickering
+  one hero line of three lines at most that clears the garment, and one button, "Audit my
+  product page", under it (at the foot on phones).
+- **The loading screen is a splash, once per visit** (black, ctrl large, only the first letter flickering
   through typefaces, at least 1.6s). `sessionStorage` `ktlg-splash` marks it seen and `<html
   class="no-splash">` skips it. Every other load, coming back to the home included, is a quick
   page transition: never a loading screen.
-- Get in touch: the heading where every page's heading is, under it eight brand logos in
+- The contact page ("Say hi" in the nav, /#/contact): the heading where every page's heading is, under it eight brand logos in
   soft-fill cells (four by two; two by four on phones) with the small grey label "Brands we've
   worked with", their foot level with the form's button; the form on the right, fields one under
   another. Not a list of every brand's name. The form keeps `clamp(24px, 4.4vw, 72px)` of air on
@@ -86,16 +99,16 @@ change both together.
 
 **Top bar** (`.top`/`.logo` in site.css, `.tb-*` in tokens.css: the same numbers)
 - In the same place on every page, 18px down (plus the safe-area inset), scrolling with the page
-  (fixed on the home). Left: the K mark 26px, orange, and "KTLG" Geist 500 16px, 10px apart. The
-  K never moves on hover: a band of light crosses it.
+  (fixed on the home). Left: the C mark 26px, orange, and "ctrl" Geist 500 16px, 10px apart. The
+  C never moves on hover: a band of light crosses it.
 - Right: the nav, stacked, Geist 400 16px/1.3, 7px gaps, grey (`#8a8a8a`; cream at 78% on the
   home). The page you are on is ink with a 5px orange dot 11px to its left. On hover: a 15px
   Lucide icon to the left in the link's own colour, drawn in, and one 1px underline under icon
   and word together, drawn from the right (`src/shared/nav-icons.js`).
-  Order: Work · What we do · The CRO loop · Audit · Journal · Get in touch.
+  Order: Work · How it works · The loop · Free audit · Journal · Say hi.
 - **Detail pages show only a back link** where the nav sits (ink, 16px): a case study
-  "← All work", a post "← Journal" (`<Shell back={{ href, label, onClick }}>`), Get in touch
-  "← Home". No nav, no Menu. Get in touch keeps the nav's height so its heading sits where every
+  "← All work", a post "← Journal" (`<Shell back={{ href, label, onClick }}>`), the contact page
+  "← Home". No nav, no Menu. The contact page keeps the nav's height so its heading sits where every
   page's does.
 - Phones (under 760px, and any window 3:4 or taller): the nav becomes the word "Menu" (Geist 16px) in the same place, opening
   a full sheet: logo and "Close" on top, the links in Geist 300 44px on hairlines, the current
@@ -106,7 +119,7 @@ change both together.
 - Every page's headline starts at the same left edge as the logo: `x = var(--edge)`, 35px at
   1440 wide, 16px on a phone.
 - On a standard page it also starts at the same height: the h1's top-left is **(35, 235) at
-  1440×900** on Work, Get in touch, Audit, Journal and What we do (the top bar's 178px, then
+  1440×900** on Work, the contact page, Free audit, Journal and How it works (the top bar's 178px, then
   `clamp(32px, 4vw, 72px)`); (16, 76) on a phone.
 - A narrower "punched-in" column hangs from the left edge; it is not centred. **The one
   exception is a case study**: the owner asked twice for that page to be centre-aligned, so the
@@ -120,13 +133,13 @@ change both together.
 - A 12-column grid. Headline on the left, columns 1–7. Subtext on the right, columns 9–12,
   `align-self: end` so it is level with the headline's last line, 38ch at most, body copy.
 - A headline with no subtext takes the full width.
-- **Subtext only where it earns its place**: Work, the Journal and the Audit have none. Cut a
+- **Subtext only where it earns its place**: Work, the Journal and the Free audit have none. Cut a
   subtext that only says the headline again.
 - `clamp(32px, 4vw, 72px)` above the headline (32px on phones). Stacked on phones.
 - Where a section has a picture beside its headline (/loop's human check), the picture goes in
   the right column above the subtext; the subtext still ends level with the headline.
 
-**Cards** (Work `.case`, journal `PostCard`, /loop's loops, /what-we-do's outcomes)
+**Cards** (Work `.case`, journal `PostCard`, /loop's loops, /how-it-works' outcomes)
 - Picture 4:3, radius 10px, `object-fit: cover`, on the soft fill `#f4f3f1`.
 - What it is sits on the picture as **glass tags**, 12px in from the top left: a light frosted
   glass `rgba(244,243,241,.86)`, `backdrop-filter: blur(10px) saturate(1.4)`, ink Geist 500 12px,
@@ -150,13 +163,13 @@ change both together.
   the headline at the page's left edge, then two columns on the full page width. The drop on the
   left (columns 1–7, about 60%): one full box (`.au-drop`, 460–640px tall) that takes a click
   anywhere and files dropped anywhere on the page, lighting while they are dragged (orange
-  dashes, a warm fill, a slight lift, "Let go to add them."); inside only an icon, "Drop 6–30
-  product images.", the "Choose pictures" pill and "Stays on your device"; under the box,
+  dashes, a warm fill, a slight lift, "Let go to add them."); inside only an icon, "Drop in 6
+  to 30 product photos.", the "Choose pictures" pill and "Stays on your device"; under the box,
   outside it (the owner), "Or start with a sample" and two sample projects as soft-fill cards with three of their pictures, a name with
   an arrow and a count ("Campaign pictures", the case studies' 8; "One product, nine looks", cut
-  from `catalog.jpg` by `src/loop/pics.js`). On the right (9–12), floating free, "Or drop a URL.
-  We'll deep dive in 24 hours." with two fields one under the other and the pill; the same air
-  on its right and the same one-column gap as Get in touch's form, and set at the foot of the
+  from `catalog.jpg` by `src/loop/pics.js`). On the right (9–12), floating free, "Or send your store
+  link. We'll reply in 24 hours." with two fields one under the other and the "Send my audit" pill; the same air
+  on its right and the same one-column gap as the contact page's form, and set at the foot of the
   drop's height so its button's foot is level with the drop's (`--drop-h`, never shorter than
   the form). Under 900px they stack, the
   URL form under a hairline.
@@ -178,22 +191,23 @@ change both together.
   the buttons. No rings, no borders.
 
 **Band and footer**
-- Every page but Get in touch ends on the band (`.band`, `clamp(560px, 92vh, 880px)` tall,
+- Every page but the contact page ends on the band (`.band`, `clamp(560px, 92vh, 880px)` tall,
   `#f2f1ef`): a field of dots (`src/shared/dot-field.js`: faint grey squares, about 7% lit in
   orange, ink, pink, violet, blue and green, three out and three in every 90ms, none behind the
-  words), and centred on it a 13px label, "Start your loop." in Geist 300
+  words), and centred on it a 13px label "Say hi", "Send us one product." in Geist 300
   `clamp(44px, 5.6vw, 92px)` (40px on phones; a page may pass its own line: `<Shell band="…">`),
-  one line of 17px, and the "Book a call" pill.
+  one line of 17px ("We'll make its first challengers and race them against what you run
+  today."), and the "Book a call" pill.
 - The footer: dark, edge to edge, no card and no glow, on a slight blackish gradient (`#1e1e1e` at
   the top, `#141414` at 45%, `#080808` at the foot; the owner asked for it). The words on the left (the
-  mark, "Conversion rate optimisation for catalog pictures.", the year), the nav on the right, a
-  faint, **sharp** KTLG (`min(26vw, 44vh)`, 16% white, letter-spacing 0.03em: the owner wanted it
+  mark, "Conversion rate optimisation for product pages.", the year), the nav on the right, a
+  faint, **sharp** ctrl (`min(26vw, 44vh)`, 16% white, letter-spacing 0.03em: the owner wanted it
   "a bit more spaced out") along the foot, and bottom right the ShopOS star
   (`public/brand/shopos-mark.svg`, from the shopos-landing-pages project) as **a terminal
-  line, `~/ktlg $ product of ✳ shopos labs`, in Geist Mono with a blinking orange caret**: the
+  line, `~/ctrl $ product of ✳ shopos labs`, in Geist Mono with a blinking orange caret**: the
   prompt in orange, the star in the line's own cream, never orange (the owner, 5 Dec 2026, picked
   option F of eight; ShopOS said once; "ShopOS Labs", no "AI"), linking to shopos.ai, as far from the bottom as from the right (`--edge` both ways); on phones it
-  sits on the right above the KTLG, 44px tall. No Design system link and no
+  sits on the right above the ctrl, 44px tall. No Design system link and no
   Back to top (the owner took both out). It is `position: sticky;
   bottom: 0` under the opaque `.sheet`, so the page lifts off it.
 - The footer snap (`src/shared/foot-snap.js`): 160ms after the scrolling stops in the last
@@ -203,11 +217,11 @@ change both together.
 - **Between pages** (the owner, 2 Dec 2026): **to or from the home's studio, the slide; from one
   white page to another, a simple fade.** The slide: the new page up from the bottom over the old
   one, 0.38s, `cubic-bezier(.16, 1, .3, 1)`, a soft shadow on its edge, the old sinking back a
-  little. Home to a page and any page to Home both slide; going home from Work or Get in touch
+  little. Home to a page and any page to Home both slide; going home from Work or the contact page
   (sheets inside the home document) the studio, garments and hero rise up over the sheet
   (`body.home-rising` in site.css; the old springy `wave-out` is gone). Between white pages (Work,
-  What we do, The CRO loop, Audit, Journal, Get in touch, a case study, a post): a 0.3s
-  ease-in-out fade. Home to Work or Get in touch keeps the sheet rising (`wave-in`).
+  How it works, The loop, Free audit, Journal, the contact page, a case study, a post): a 0.3s
+  ease-in-out fade. Home to Work or the contact page keeps the sheet rising (`wave-in`).
   `src/shared/page-slide.css` and `page-slide.head.js` hold it; `vite.config.js` (`page-slide`)
   puts both inline in every page's `<head>` (a stylesheet added later is too late for the first
   frame). A click on a site link notes `from|to|time` in `sessionStorage` (`ktlg-from`; `studio`
@@ -223,7 +237,7 @@ change both together.
   scroll sets a target and the scene glides to it on its own clock, an exponential ease with
   `TAU = 0.45` s. Never tie a scene one-to-one to the scroll.
 - Every scene has a still for reduced motion. Anything that illustrates rather than reports
-  carries the tag "An illustration, not client data".
+  carries the tag "A sample, not client data." ("Sample pictures, not client data" over a grid).
 
 **Phones** (check 375×812, 390×844, 360×740; and 768×1024)
 - No sideways scroll. Headlines from 32px and still two lines at most. The home's hero line is
@@ -900,3 +914,19 @@ top of this file and `src/ds/data.js`. What changed:
 - Post titles are content, and many run past two lines (the longest, 82 characters, is four
   lines on a phone and on a desktop): the two-line rule holds for page and section headlines;
   either shorten the titles or accept posts as the exception.
+
+## The C, the loop's scenes and a sharper product sheet (12 Dec 2026)
+
+- The mark is a C in the K's manner (see the rules at the top). The splash flickers the c.
+- /how-it-works' Warehouse: the words rise in with the shelf (`Story.jsx` panel), and on wide
+  screens the pin starts up under the intro (`.ws` margin-top -9svh, tied to `.ws-box`'s 10svh).
+- /loop's wheel scenes: the dot field is fainter (grey .05, lit dots at half), the goal switch is
+  smaller, the losing bars are faint ink dots, the main card of a scene has a soft shadow. Send's
+  product and Make's source are whole cells of the sheet (`pics.js` --p9, --p10), not 4:5 windows.
+- /loop's board: the count and its line never move (the owner: "when we change the numbers, the
+  whole thing sort of moves"): the count's box is three figures wide, the line's cell as wide as
+  the longest line (hidden sizers in `Board.jsx`). The count runs 3 → 300 → 40 → 8 → 1 (`LEVELS`).
+- `public/work/catalog.jpg` is now 2232 x 3999, made again in Sloosh from the old sheet (Nano Banana
+  2.1, 4K, 1.695 credits, the owner's go-ahead): same model, product, poses and grid. The 4K original
+  is `gen/sheets/catalog-4k.jpg`, the old sheet `gen/sheets/catalog-orig-1116.jpg`.
+

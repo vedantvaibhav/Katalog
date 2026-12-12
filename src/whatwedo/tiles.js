@@ -1,4 +1,4 @@
-// "So your next round starts from what already won.", the last step of the Warehouse's story
+// "So the next round starts from what already sells.", the last step of the Warehouse's story
 // (Story.jsx): the next round's three hundred variations, drawn on a canvas. They start as a pale
 // mix of every garment; a wave passes out from the middle and each tile turns over to one that
 // carries what the winner had: its trait (the example trait Outerwear: coats teach jackets) and

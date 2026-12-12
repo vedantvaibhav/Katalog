@@ -46,7 +46,7 @@ export function Index() {
     return (
         <section className="wrap pt-[clamp(32px,4vw,72px)]" aria-labelledby="journal-h">
             <div className="intro">
-                <Rise as="h1" now id="journal-h" className="intro-h hd-xl">How pictures sell, and how we test them.</Rise>
+                <Rise as="h1" now id="journal-h" className="intro-h hd-xl">How photos sell, and how we test them.</Rise>
             </div>
 
             <Rise now i={2} className="mt-[clamp(32px,4vw,56px)]">

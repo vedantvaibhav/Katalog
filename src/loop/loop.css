@@ -16,7 +16,7 @@ html.lenis, html.lenis body { height: auto; }
    two lines at 360px wide. */
 .lp-wheel-centre { position: absolute; left: 50%; top: 50%; width: min(300px, 50vw); transform: translate(-50%, -50%); text-align: center; pointer-events: none; }
 .lp-wheel-centre.is-tight .lp-wheel-p { display: none; }
-/* the page's name over the opening words (the owner, 2 Dec 2026: the loop is "The CRO loop") */
+/* the page's name over the opening words ("The loop"; the owner, 11 Dec 2026) */
 .lp-wheel-k { margin-bottom: 12px; font: 500 clamp(16px, 1.3vw, 20px)/1 Geist, sans-serif; letter-spacing: 0.01em; color: var(--orange-ink); }
 .lp-still-k { margin-bottom: 12px; color: var(--orange-ink); font-weight: 500; }
 .lp-wheel-h { font: 500 16px/1.3 Geist, sans-serif; color: var(--ink); text-wrap: balance; }
@@ -38,37 +38,39 @@ html.lenis, html.lenis body { height: auto; }
 .sc { position: absolute; left: 0; top: 0; width: 400px; height: 400px; transform-origin: 0 0; pointer-events: none; font-family: Geist, sans-serif; color: var(--ink); }
 .sc div, .sc p, .sc i, .sc span, .sc svg { position: absolute; margin: 0; }
 .sc-pic { border-radius: 6px; background-color: #e6e4e0; background-size: cover; background-position: center; }
+/* the main card of a scene stands off the dots */
+.sc1-card, .sc3-src { box-shadow: 0 1px 2px rgba(20, 20, 20, .06), 0 6px 18px -8px rgba(20, 20, 20, .18); }
 
 /* the field of dots behind every scene (Field in Scenes.jsx), as the band's */
 .sc-field { left: 0; top: 0; width: 400px; height: 400px; }
 
 /* 1 send: the product drops in, then a band of orange dots reads down it and back (our dot grid in
    place of the old corner brackets and thin scan line) */
-.sc1-card { left: 116px; top: 95px; width: 168px; height: 210px; border-radius: 10px; }
-.sc1-read { left: 116px; top: 95px; width: 168px; height: 210px; border-radius: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect x='3.5' y='3.5' width='5' height='5' rx='1.4' fill='%23ff5b0f'/%3E%3C/svg%3E") 0 0 / 12px 12px;
+.sc1-card { left: 128px; top: 72px; width: 144px; height: 254px; border-radius: 10px; }
+.sc1-read { left: 128px; top: 72px; width: 144px; height: 254px; border-radius: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect x='3.5' y='3.5' width='5' height='5' rx='1.4' fill='%23ff5b0f'/%3E%3C/svg%3E") 0 0 / 12px 12px;
     -webkit-mask: linear-gradient(180deg, transparent 0, #000 35%, #000 65%, transparent 100%) 0 -80px / 100% 80px no-repeat;
     mask: linear-gradient(180deg, transparent 0, #000 35%, #000 65%, transparent 100%) 0 -80px / 100% 80px no-repeat; }
 .is-live .sc1-card { animation: sc1-card 7s var(--ease) infinite; }
 .is-live .sc1-read { animation: sc1-read 7s ease-in-out infinite; }
 @keyframes sc1-card { 0%, 3% { opacity: 1; transform: none; } 7% { opacity: 0; transform: translateY(14px); } 7.01% { opacity: 0; transform: translateY(-90px); } 19%, 100% { opacity: 1; transform: none; } }
-@keyframes sc1-read { 0%, 24% { -webkit-mask-position: 0 -80px; mask-position: 0 -80px; } 52% { -webkit-mask-position: 0 210px; mask-position: 0 210px; } 53% { -webkit-mask-position: 0 210px; mask-position: 0 210px; } 80%, 100% { -webkit-mask-position: 0 -80px; mask-position: 0 -80px; } }
+@keyframes sc1-read { 0%, 24% { -webkit-mask-position: 0 -80px; mask-position: 0 -80px; } 52% { -webkit-mask-position: 0 254px; mask-position: 0 254px; } 53% { -webkit-mask-position: 0 254px; mask-position: 0 254px; } 80%, 100% { -webkit-mask-position: 0 -80px; mask-position: 0 -80px; } }
 
 /* 2 goal: a two-way switch */
-.sc2-box { left: 68px; top: 118px; width: 264px; height: 164px; border-radius: 10px; background: #fff; }
-.sc2-pill { left: 8px; top: 8px; width: 248px; height: 72px; border-radius: 999px; background: var(--pill); }
-.sc2-pill i { right: 24px; top: 31px; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
-.sc2-row { left: 32px; height: 72px; font-size: 26px; line-height: 72px; letter-spacing: -0.01em; white-space: nowrap; }
-.sc2-a { top: 8px; color: var(--ink); }
-.sc2-b { top: 84px; color: var(--quiet); }
+.sc2-box { left: 94px; top: 138px; width: 212px; height: 124px; border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgba(20, 20, 20, .05), 0 10px 24px -12px rgba(20, 20, 20, .2); }
+.sc2-pill { left: 6px; top: 6px; width: 200px; height: 54px; border-radius: 999px; background: var(--pill); }
+.sc2-pill i { right: 20px; top: 23px; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+.sc2-row { left: 26px; height: 54px; font-size: 20px; line-height: 54px; letter-spacing: -0.01em; white-space: nowrap; }
+.sc2-a { top: 6px; color: var(--ink); }
+.sc2-b { top: 64px; color: var(--quiet); }
 .is-live .sc2-pill { animation: sc2-pill 6.5s var(--swap) infinite; }
 .is-live .sc2-a { animation: sc2-a 6.5s var(--swap) infinite; }
 .is-live .sc2-b { animation: sc2-b 6.5s var(--swap) infinite; }
-@keyframes sc2-pill { 0%, 9% { transform: none; } 17%, 33% { transform: translateY(76px); } 43%, 100% { transform: none; } }
+@keyframes sc2-pill { 0%, 9% { transform: none; } 17%, 33% { transform: translateY(58px); } 43%, 100% { transform: none; } }
 @keyframes sc2-a { 0%, 9% { color: var(--ink); } 17%, 33% { color: var(--quiet); } 43%, 100% { color: var(--ink); } }
 @keyframes sc2-b { 0%, 9% { color: var(--quiet); } 17%, 33% { color: var(--ink); } 43%, 100% { color: var(--quiet); } }
 
 /* 3 make: one picture, then nine */
-.sc3-src { z-index: 2; }
+.sc3-src { z-index: 2; background-position: 50% 22%; }
 .is-live .sc3-tile { animation: sc3-tile 6.5s var(--ease) infinite; }
 .is-live .sc3-src { animation: sc3-src 6.5s var(--swap) infinite; }
 @keyframes sc3-tile { 0%, 2% { opacity: 1; transform: none; } 6%, 21% { opacity: 0; transform: scale(.6); } 27%, 100% { opacity: 1; transform: none; } }
@@ -108,7 +110,7 @@ html.lenis, html.lenis body { height: auto; }
 /* 5 live: three pictures and their bars; one pulls ahead */
 .sc5-live { left: 154px; top: 48px; width: 92px; height: 34px; border-radius: 999px; background: #fff; padding-left: 35px; font-size: 22px; line-height: 34px; }
 .sc5-live i { left: 15px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
-.sc5-bar { bottom: 174px; width: 76px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15'%3E%3Crect x='3' y='3' width='9' height='9' rx='2.4' fill='%23ffffff'/%3E%3C/svg%3E") 50% 100% / 15px 15px; }   /* a column of dots */
+.sc5-bar { bottom: 174px; width: 76px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15'%3E%3Crect x='3' y='3' width='9' height='9' rx='2.4' fill='%23141414' fill-opacity='.16'/%3E%3C/svg%3E") 50% 100% / 15px 15px; }   /* a column of dots */
 .sc5-b1 { left: 70px; height: 58px; }
 .sc5-b2 { left: 162px; height: 128px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15'%3E%3Crect x='3' y='3' width='9' height='9' rx='2.4' fill='%23ff5b0f'/%3E%3C/svg%3E"); }
 .sc5-b3 { left: 254px; height: 82px; }
@@ -120,10 +122,10 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes sc5-win { 0%, 3% { clip-path: inset(0 0 0 0); } 8%, 12% { clip-path: inset(96% 0 0 0); } 30% { clip-path: inset(72% 0 0 0); } 36% { clip-path: inset(66% 0 0 0); } 54%, 100% { clip-path: inset(0 0 0 0); } }
 
 /* 6 again: the winner filed on the shelf, inside the loop arrow */
-.sc6-ring { left: 0; top: 0; width: 400px; height: 400px; transform-origin: 200px 200px; animation: sc6-turn 16s linear infinite paused; }
+.sc6-ring { left: 0; top: 0; width: 400px; height: 400px; color: rgba(20, 20, 20, .42); transform-origin: 200px 200px; animation: sc6-turn 16s linear infinite paused; }
 .is-live .sc6-ring { animation-play-state: running; }
 .sc6-shelf { left: 103px; width: 194px; height: 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Crect x='3' y='0' width='6' height='6' rx='1.7' fill='%23141414' fill-opacity='.22'/%3E%3C/svg%3E") 0 0 / 12px 6px repeat-x; }   /* a dotted row */
-.sc6-kept { opacity: .45; }
+.sc6-kept { opacity: .6; }
 .sc6-win { z-index: 2; }
 /* the winner has left its shelf for the board (hand.js) */
 .is-given .sc6-win { visibility: hidden; }
@@ -155,15 +157,17 @@ html.lenis, html.lenis body { height: auto; }
 .lp-ctrl { z-index: 5; }
 .lp-win { z-index: 4; }
 /* the words, centred under the board: first the headline, alone; then the count and its line as
-   one pair, on one baseline, a small fixed gap between them. The count's box is as wide as the
-   figures it settles on (--d of them, tabular), its figures hard against the line, so the line
-   does not move while the count runs and the pair stays centred. All of it is sized from the
+   one pair, on one baseline, a small fixed gap between them. The count's box is always three
+   tabular figures wide, its figures hard against the line, and the line's cell is as wide as the
+   longest line (Board.jsx), so nothing moves from step to step. All of it is sized from the
    board's width (cqw), so a line stays on one line at every desktop width */
 .lp-words { margin-top: var(--lp-gap); height: var(--lp-words); display: flex; justify-content: center; align-items: baseline; gap: clamp(14px, 1.8cqw, 22px); }
 .lp-words:has(.lp-held-head) { align-items: center; }
-.lp-count { display: flex; justify-content: flex-end; width: calc(var(--d, 1) * (1ch - 0.045em)); font: 300 clamp(56px, 10cqw, 104px)/.8 Geist, sans-serif; letter-spacing: -0.045em; color: var(--orange); font-variant-numeric: tabular-nums; white-space: nowrap; transition: width .3s var(--ease); }
+.lp-count { display: flex; justify-content: flex-end; width: calc(3 * (1ch - 0.045em)); font: 300 clamp(56px, 10cqw, 104px)/.8 Geist, sans-serif; letter-spacing: -0.045em; color: var(--orange); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lp-count.is-off { display: none; }
-.lp-words-swap { min-width: 0; }
+.lp-words-swap { min-width: 0; display: grid; }
+.lp-words-swap > * { grid-area: 1 / 1; }
+.lp-sizer { visibility: hidden; pointer-events: none; }
 .lp-held-h { font: 300 clamp(22px, 3.7cqw, 40px)/1.08 Geist, sans-serif; letter-spacing: -0.03em; color: var(--ink); }
 .lp-held-head { font: 300 clamp(26px, 4.6cqw, 56px)/1.04 Geist, sans-serif; letter-spacing: -0.03em; color: var(--ink); text-align: center; text-wrap: balance; }
 

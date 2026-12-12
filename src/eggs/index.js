@@ -1,12 +1,12 @@
-// Site-wide Easter eggs for KTLG. Safe to call on every page: the vanilla home
+// Site-wide Easter eggs for ctrl. Safe to call on every page: the vanilla home
 // (src/model.js) and the React pages (src/shared/mount.jsx). Plain DOM, its own namespaced CSS
 // (egg-*), no network calls. Anything heavy loads on first use. Each egg lives in its own module:
 //
-//   terminal.js  ` or "ktlg" or a long press on the K: ktlg:~$ (lazy)
+//   terminal.js  ` or "ctrl" or a long press on the K: ctrl:~$ (lazy)
 //   palette.js   ⌘K / Ctrl+K: jump anywhere, run commands (lazy)
 //   night.js     Konami code, or seven taps on the footer's "@": night shoot
 //   cursor.js    desktop: an orange ring that grows over links, "SKU" over pictures
-//   select.js    select text: "catalogued ✓"
+//   select.js    select text: "ctrl+c ✓"
 //   polaroid.js  the hidden one: `ls -a` in the terminal (lazy)
 //   console.js   console art
 import { css, typing, stack, toast } from './util.js';
@@ -55,10 +55,10 @@ function keys() {
         if (e.key === '`') { e.preventDefault(); toggleTerminal(); return; }
         const inEgg = /** @type {Element} */ (e.target).closest?.('[data-egg-own]');
         if (inEgg || modalOpen()) return;
-        // "ktlg", typed anywhere that is not a field
+        // "ctrl" (or the old "ktlg"), typed anywhere that is not a field
         if (key.length === 1) {
             buf = (buf + key).slice(-4);
-            if (buf === 'ktlg') { buf = ''; openTerminal(); }
+            if (buf === 'ctrl' || buf === 'ktlg') { buf = ''; openTerminal(); }
         }
         // the Konami code
         k = key === KONAMI[k] ? k + 1 : key === KONAMI[0] ? 1 : 0;
@@ -106,25 +106,28 @@ function touches() {
 
 function expose() {
     const list = [
-        ['terminal', 'Press `, type ktlg anywhere, or long-press the K on a phone', 'ktlg.terminal()'],
-        ['palette', '⌘K or Ctrl+K: jump to any page or case study', 'ktlg.palette()'],
-        ['night shoot', 'The Konami code, or tap the footer\'s @ seven times', 'ktlg.night()'],
-        ['cursor', 'Desktop: watch the ring over links and pictures', ''],
-        ['catalogued', 'Select some text', ''],
+        ['terminal', 'Press `, type ctrl anywhere, or long-press the K on a phone', 'ctrl.terminal()'],
+        ['palette', '⌘K or Ctrl+K: jump to any page or case study', 'ctrl.palette()'],
+        ['night shoot', 'The Konami code, or tap the footer\'s @ seven times', 'ctrl.night()'],
+        ['cursor', 'Desktop: watch the ring over links and photos', ''],
+        ['ctrl+c', 'Select some text', ''],
         ['hidden', 'In the terminal, look for what ls does not show', '…']
     ];
-    window.ktlg = Object.freeze({
+    const api = Object.freeze({
         help() {
             try { console.table(list.map(([egg, how, call]) => ({ egg, how, call }))); } catch { console.log(list.map((l) => l.join(' — ')).join('\n')); }
-            return 'KTLG — six eggs. Some are hidden better than others.';
+            return 'ctrl — six eggs. Some are hidden better than others.';
         },
-        terminal: (cmd) => { openTerminal(cmd); return 'ktlg:~$'; },
+        terminal: (cmd) => { openTerminal(cmd); return 'ctrl:~$'; },
         palette: () => { togglePalette(); return '⌘K'; },
         night: () => { const on = toggleNight(); return on ? 'Night shoot. Lights are yours.' : 'Lights up.'; },
         get nightShoot() { return isNight(); },
         polaroid: async () => { (await polaroid()).openPolaroids(); return 'developing…'; },
-        version: 'KTLG'
+        version: 'ctrl'
     });
+    // window.ctrl is the name the console invites; window.ktlg stays as an alias for old habits
+    window.ctrl = api;
+    window.ktlg = api;
 }
 
 function start() {
@@ -145,6 +148,6 @@ export function startEggs() {
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
         else start();
     } catch (err) {
-        console.warn('KTLG eggs:', err); // an egg must never break a page
+        console.warn('ctrl eggs:', err); // an egg must never break a page
     }
 }

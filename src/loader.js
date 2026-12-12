@@ -1,5 +1,5 @@
 // The loading screen, after sort-office.com (the owner's reference, 1 Dec 2026): black, and the
-// name large in the middle, KTLG. Only the K changes, a new typeface every beat (orange every fifth), while the
+// name large in the middle, ctrl. Only the first letter changes, a new typeface every beat (orange every fifth), while the
 // first garment loads (in a fixed slot, so the word never jumps); then it settles and the black
 // wipes up off the screen. Nothing else on it (the owner had the hairline under it taken off).
 //
@@ -8,10 +8,10 @@
 
 /** The faces a letter flickers through (all loaded by index.html); the first is where it settles. */
 const FACES = ['f-base', 'f-serif', 'f-bebas', 'f-bric', 'f-light', 'f-mono'];
-/** The K is cream; every fifth change it turns orange for that beat (the owner: orange only, and
+/** The c is cream; every fifth change it turns orange for that beat (the owner: orange only, and
  * not every time). */
 const CREAM = '#f4f2ee', ORANGE = '#ff5b0f', ORANGE_EVERY = 5;
-/** How often the K changes, in ms: every beat it takes a new face. */
+/** How often the c changes, in ms: every beat it takes a new face. */
 const BEAT = 130;
 /** The least time the screen stays, in ms, so the name has a moment even when the garment is cached. */
 const STAY = 1600;
@@ -20,7 +20,7 @@ export class Loader {
     /** @param {HTMLElement} root - The loading screen. */
     constructor(root) {
         this.root = root;
-        // only the K moves; T, L and G stay put. Its face changes on a span inside its slot, so the
+        // only the first letter moves; the rest stay put. Its face changes on a span inside its slot, so the
         // slot (sized in the word's units) never grows or shrinks and nothing beside it shifts
         this.letters = [...root.querySelectorAll('.word i')].slice(0, 1).map((slot) => {
             const glyph = document.createElement('span');
@@ -48,7 +48,7 @@ export class Loader {
         requestAnimationFrame(tick);
     }
 
-    /** Every beat the K takes a different face from the last (never the same twice running, never
+    /** Every beat the c takes a different face from the last (never the same twice running, never
      * blank), cream, orange every fifth time; settling, it rests in the base face, in cream. */
     _flicker() {
         const pick = (list, last) => {
@@ -73,7 +73,7 @@ export class Loader {
         this.target = Math.max(this.target, Math.min(1, fraction));
     }
 
-    /** Wait for the first garment, let the K settle, then wipe the screen away.
+    /** Wait for the first garment, let the c settle, then wipe the screen away.
      * Resolves as it starts to go. */
     async leave() {
         this.target = 1;

@@ -29,7 +29,7 @@ function Field() {
     const cells = [];
     for (let j = 0; j < 14; j++) for (let i = 0; i < 14; i++) {
         const k = j * 14 + i, c = LIT[k];
-        cells.push(<rect key={k} x={i * 28 + 11} y={j * 28 + 11} width="6" height="6" rx="1.7" fill={c || 'rgba(20,20,20,.09)'} />);
+        cells.push(<rect key={k} x={i * 28 + 11} y={j * 28 + 11} width="6" height="6" rx="1.7" fill={c || 'rgba(20,20,20,.05)'} opacity={c ? 0.5 : undefined} />);
     }
     return <svg className="sc-field" viewBox="0 0 400 400" aria-hidden="true">{cells}</svg>;
 }
@@ -39,7 +39,7 @@ function Send() {
     return (
         <>
             <Field />
-            <div className="sc-pic sc1-card" style={pic(8)} />
+            <div className="sc-pic sc1-card" style={pic(9)} />
             <div className="sc1-read" />
         </>
     );
@@ -58,17 +58,16 @@ function Goal() {
     );
 }
 
-// the grid: the product in the middle, its eight other looks round it, in the order they appear
-const GRID = [0, 1, 2, 3, 8, 5, 6, 7, 4];
+// the grid: the product in the middle, eight variations of it round it (each a setting of its own),
+// in the order they appear
 const ORDER = [3, 0, 5, 1, null, 6, 2, 7, 4];
-// the eight round it are variations of it, each a setting of its own
 const MAKE_VARS = [1, 6, 4, 10, null, 13, 12, 2, 15];
 function Make() {
-    return [<Field key="f" />, ...GRID.map((p, j) => {
+    return [<Field key="f" />, ...MAKE_VARS.map((v, j) => {
         const box = at(83 + (j % 3) * 80, 56 + Math.floor(j / 3) * 98, 74, 92);
-        return j === 4
-            ? <div key={j} className="sc-pic sc3-src" style={{ ...pic(p), ...box }} />
-            : <div key={j} className="sc-pic sc3-tile" style={{ ...vpic(MAKE_VARS[j]), ...box, animationDelay: `${ORDER[j] * 70}ms` }} />;
+        return v === null
+            ? <div key={j} className="sc-pic sc3-src" style={{ ...pic(10), ...box }} />
+            : <div key={j} className="sc-pic sc3-tile" style={{ ...vpic(v), ...box, animationDelay: `${ORDER[j] * 70}ms` }} />;
     })];
 }
 

@@ -3,13 +3,13 @@ import { CASES } from '../cases.js';
 
 export const PAGES = [
     { label: 'Studio', href: '/', hint: 'Home, the 3D studio' },
-    { label: 'The CRO loop', href: '/loop', hint: 'How it runs: one control, 300 variations, one winner, on repeat' },
+    { label: 'The loop', href: '/loop', hint: 'How it runs: one photo, a few hundred takes, one winner, on repeat' },
     { label: 'Work', href: '/#/work', hint: 'Case studies' },
-    { label: 'What we do', href: '/what-we-do', hint: 'What we hand you, and the Warehouse' },
-    { label: 'The Warehouse', href: '/what-we-do#warehouse', hint: 'Every picture and test, remembered' },
-    { label: 'Audit', href: '/audit', hint: 'Audit your catalog' },
+    { label: 'How it works', href: '/how-it-works', hint: 'What we hand you, and the Warehouse' },
+    { label: 'The Warehouse', href: '/how-it-works#warehouse', hint: 'Every photo and test, remembered' },
+    { label: 'Free audit', href: '/audit', hint: 'Audit my product page' },
     { label: 'Journal', href: '/journal', hint: 'Notes from the studio' },
-    { label: 'Get in touch', href: '/#/contact', hint: 'Start a loop' },
+    { label: 'Say hi', href: '/#/contact', hint: 'Send us one product' },
     { label: 'Design system', href: '/design-system', hint: 'Tokens, type, components' }
 ];
 

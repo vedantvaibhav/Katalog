@@ -4,18 +4,17 @@
 // where you are in it, and ONE thing is carried through all six steps: the trench, its pictures,
 // and the picture of it that won. In the page's words (the brand's own picture is the control,
 // ours are variations of it):
-//   1  SKU                     It starts with every SKU you sell.            the shelf of eight
-//   2  Control and variations  Each SKU keeps its control and every          the trench's drawer opens: the control,
-//                              variation of it.                              five variations fanning out beside it
-//   3  Tests                   Each variation keeps its test against         each gets the place it ran, a bar runs
-//                              the control.
+//   1  SKU                     It starts with every product you sell.        the shelf of eight
+//   2  Photo and its takes     Each product keeps its photo and every        the trench's drawer opens: the control,
+//                              take on it.                                   five variations fanning out beside it
+//   3  Tests                   Every take keeps its test result.             each gets the place it ran, a bar runs
 //   4  Winner                  Each test keeps its winner.                   one is ringed; the rest step back
-//   5  Traits                  Winners share traits. The Warehouse           the winner goes back to its place on the
-//                              finds them.                                   shelf, still ringed, and its three traits
+//   5  Traits                  Winners have things in common. The            the winner goes back to its place on the
+//                              Warehouse spots them.                         shelf, still ringed, and its three traits
 //                                                                            pass, lighting the garments that share them
 //                                                                            (a chip hovered or tapped takes over)
-//   6  Next round              So your next round starts from what           the winner steps aside and the next round's
-//                              already won.                                  three hundred (tiles.js) turn over to its
+//   6  Next round              So the next round starts from what            the winner steps aside and the next round's
+//                              already sells.                                three hundred (tiles.js) turn over to its
 //                                                                            trait and its backdrop
 // Pinned, and gliding like the wheel on /loop (src/loop/Wheel.jsx): where the page is scrolled to
 // sets a target step, and the scene glides there on its own clock (an exponential ease, time
@@ -36,12 +35,12 @@ const G = bySlug.trench;                  // the one SKU the story follows
 const HERO = GARMENTS.indexOf(G);         // its place on the shelf
 // a step: its name on the trail, and its line
 const STEPS = [
-    ['SKU', 'It starts with every SKU you sell.'],
-    ['Control and variations', 'Each SKU keeps its control and every variation of it.'],
-    ['Tests', 'Each variation keeps its test against the control.'],
+    ['SKU', 'It starts with every product you sell.'],
+    ['Photo and its takes', 'Each product keeps its photo and every take on it.'],
+    ['Tests', 'Every take keeps its test result.'],
     ['Winner', 'Each test keeps its winner.'],
-    ['Traits', 'Winners share traits. The Warehouse finds them.'],
-    ['Next round', 'So your next round starts from what already won.']
+    ['Traits', 'Winners have things in common. The Warehouse spots them.'],
+    ['Next round', 'So the next round starts from what already sells.']
 ];
 const LINES = STEPS.map((s) => s[1]);
 const N = STEPS.length;
@@ -191,7 +190,7 @@ function Still() {
                 <StillTiles />
                 <Caption from={5} />
             </figure>
-            <p className="ws-still-note"><span className="tag">An illustration, not client data</span></p>
+            <p className="ws-still-note"><span className="tag">A sample, not client data.</span></p>
         </section>
     );
 }
@@ -339,10 +338,13 @@ export function Story() {
             }
             if (ledTag.current) ledTag.current.style.opacity = (up * clamp01((now.w - 0.45) * 4)).toFixed(3);
 
-            // the words come once the scene is pinned (they never stand under the chapter's headline)
+            // the words rise in with the scene as it comes up the screen, so the left side is never
+            // left empty beside the shelf (the owner, 12 Dec 2026: "I want the warehouse written and the
+            // whole section to be there"); they are in place well before the scene pins
             if (panel.current) {
-                const inn = clamp01(1 - top / (vh * 0.14));
+                const inn = ease(clamp01((vh * 0.62 - top) / (vh * 0.32)));
                 panel.current.style.opacity = inn.toFixed(3);
+                panel.current.style.transform = inn < 1 ? `translate3d(0, ${((1 - inn) * 14).toFixed(1)}px, 0)` : '';
                 panel.current.style.pointerEvents = inn > 0.5 ? 'auto' : 'none';
             }
             // the way out: once the last step has held, the scene fades as the page carries on
@@ -410,7 +412,7 @@ export function Story() {
                             </div>
                         ))}
                         <canvas ref={canvas} className="ws-canvas" />
-                        <span ref={ledTag} className="img-tag ws-led" style={{ opacity: 0 }}><i className="wh-dot" />Next round, led by the winner</span>
+                        <span ref={ledTag} className="img-tag ws-led" style={{ opacity: 0 }}><i className="wh-dot" />Next round starts from the winner</span>
                     </div>
                 </div>
                 <div ref={panel} className="ws-panel" style={{ opacity: 0 }}>
@@ -426,7 +428,7 @@ export function Story() {
                         <button type="button" onClick={() => go(active - 1)} disabled={active === 0} aria-label="Previous step" className="ws-btn"><Arrow back /></button>
                         <button type="button" onClick={() => go(active + 1)} disabled={active === N - 1} aria-label="Next step" className="ws-btn"><Arrow /></button>
                         <span className="t-meta ws-count">{pad2(active + 1)} / {pad2(N)}</span>
-                        <span className="tag">An illustration, not client data</span>
+                        <span className="tag">A sample, not client data.</span>
                     </div>
                 </div>
             </div>

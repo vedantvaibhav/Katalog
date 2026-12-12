@@ -1,5 +1,5 @@
 // Night shoot: the page dims and a soft spotlight follows the pointer or finger.
-// On: the Konami code, seven taps on the footer's "@", the palette, ktlg.night(). Off: the same, or Esc.
+// On: the Konami code, seven taps on the footer's "@", the palette, ctrl.night(). Off: the same, or Esc.
 // The layer never takes a pointer, so scrolling, inputs and the 3D drag all work under it.
 import { css, el, toast, reduced, Z, pushLayer } from './util.js';
 

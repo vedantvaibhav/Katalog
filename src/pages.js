@@ -1,4 +1,4 @@
-// The pages: Work, a case study and Get in touch (What we do is its own page now). They share
+// The pages: Work, a case study and Get in touch (How it works is its own page now). They share
 // one white sheet: the headline on the left with a short paragraph under it (the owner always
 // wants the main text on the left), cards and cells below, the band (on a field of dots)
 // and the footer card at the foot. The sheet comes up over the home page quickly; between two
@@ -168,7 +168,7 @@ const casePage = (c) => {
         </article>
         <aside class="cs-side">
             <dl class="cs-facts">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>The work</dt><dd>${tags(c)}</dd></div></dl>
-            <div class="cs-cta"><canvas class="cs-cta-dots" aria-hidden="true"></canvas><p class="cs-cta-h">Want this for your brand?</p><p class="cs-cta-p">Send one product. We&rsquo;ll make its first variations and test them against your control.</p><a class="cta-pill" href="#/contact" data-go="contact"><span>Book a call</span><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+            <div class="cs-cta"><canvas class="cs-cta-dots" aria-hidden="true"></canvas><p class="cs-cta-h">Want this for your brand?</p><p class="cs-cta-p">Send us one product. We&rsquo;ll make its first challengers and race them against what you run today.</p><a class="cta-pill" href="#/contact" data-go="contact"><span>Book a call</span><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
         </aside>
     </div>
     <a class="block next rise" ${link(next)}>
@@ -275,7 +275,7 @@ const hero = () => {
 
     // scramble (the design system's ScrambleText): on hover the letters run through the studio's
     // glyphs and settle from left to right. Only the label scrambles, not the number beside it
-    const GLYPH = 'KTLG@#/_<>01*+';
+    const GLYPH = 'ctrl@#/_<>01*+';
     for (const a of root.querySelectorAll('[data-scramble]')) {
         const label = a.querySelector('.lbl') || a;
         const text = label.textContent;
@@ -447,8 +447,8 @@ export class Pages {
 
     _fromAddress() {
         const route = location.hash.replace(/^#\/?/, '');
-        // What we do is its own page now (/what-we-do, with the Warehouse inside it)
-        if (route === 'services') { location.replace('/what-we-do'); return 'home'; }
+        // How it works is its own page now (/how-it-works, with the Warehouse inside it)
+        if (route === 'services') { location.replace('/how-it-works'); return 'home'; }
         return this._valid(route) ? route : 'home';
     }
 

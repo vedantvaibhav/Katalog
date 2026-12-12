@@ -8,12 +8,12 @@ import { NAV_ICONS } from './nav-icons.js';
 import { startRgbHover } from './rgb-hover.js';
 import { footSnap } from './foot-snap.js';
 
-// the footer's list: the nav (CRO and the Warehouse are in it now, after What we do)
+// the footer's list: the nav (the loop and the Warehouse are in it now, after How it works)
 const FOOT_NAV = NAV;
 import { mountDotField } from './dot-field.js';
 
 // The top bar sits exactly where the home's does (src/site.css `.top`, `.logo`): the logo's top and
-// the nav's top 18px down, the mark 26px, KTLG 16px, the nav 16px/1.3. Styles: `.tb-*` in tokens.css.
+// the nav's top 18px down, the mark 26px, ctrl 16px, the nav 16px/1.3. Styles: `.tb-*` in tokens.css.
 function Logo() {
     return (
         <a href="/" className="tb-logo" aria-label={`${NAME}, home`}>
@@ -79,7 +79,7 @@ export function TopBar({ current, back }) {
 
 // The band each page ends on, before the footer: the loop drawn in ASCII (src/shared/dot-field.js)
 // turning slowly behind one line and a pill. The home's pages build the same thing in src/site.css.
-export function Band({ title = 'Start your loop.' }) {
+export function Band({ title = 'Send us one product.' }) {
     const field = useRef(null);
     useEffect(() => {
         if (!field.current) return;
@@ -90,9 +90,9 @@ export function Band({ title = 'Start your loop.' }) {
         <section className="band" aria-labelledby="band-h">
             <canvas ref={field} className="band-dots" aria-hidden="true" />
             <div className="band-copy">
-                <p className="band-label">Get in touch</p>
+                <p className="band-label">Say hi</p>
                 <h2 id="band-h" className="band-h">{title}</h2>
-                <p className="band-line">Send one product. We'll make its first variations and test them against your control.</p>
+                <p className="band-line">We'll make its first challengers and race them against what you run today.</p>
                 <a href="/#/contact" className="band-cta">Book a call<span className="band-chip" aria-hidden="true"><svg width="15" height="13" viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span></a>
             </div>
         </section>
@@ -100,8 +100,8 @@ export function Band({ title = 'Start your loop.' }) {
 }
 
 // The footer: dark, edge to edge (the owner's reference was only a starting point, 2 Dec 2026): all
-// the words on the left, the nav on the right, a faint KTLG along its foot, the ShopOS credit bottom right as a
-// terminal line, "~/ktlg $ product of ✳ shopos labs" with a blinking caret (the Design system link and the to-top button went: the owner, 2 Dec 2026). Held underneath the
+// the words on the left, the nav on the right, a faint ctrl along its foot, the ShopOS credit bottom right as a
+// terminal line, "~/ctrl $ product of ✳ shopos labs" with a blinking caret (the Design system link and the to-top button went: the owner, 2 Dec 2026). Held underneath the
 // page (sticky at the foot, z 0), which lifts off it at the end (`.sheet` above it is z 1 and opaque).
 export function Footer({ current }) {
     return (
@@ -115,14 +115,14 @@ export function Footer({ current }) {
                     </nav>
                     <div className="foot-info">
                         <Mark className="foot-mark" />
-                        <p className="foot-line">Conversion rate optimisation for catalog pictures.</p>
+                        <p className="foot-line">Conversion rate optimisation for product pages.</p>
                         <p className="foot-copy">© 2026 {NAME}</p>
                     </div>
                 </div>
                 <div className="foot-base">
                     <p className="foot-word" aria-hidden="true">{NAME}</p>
                     <a className="foot-studio" href="https://shopos.ai" target="_blank" rel="noopener" aria-label="Product of ShopOS Labs">
-                        <span className="fs-p" aria-hidden="true">~/ktlg $</span>
+                        <span className="fs-p" aria-hidden="true">~/ctrl $</span>
                         <span aria-hidden="true">product of</span>
                         <img src="/brand/shopos-mark.svg" alt="" width="240" height="255" loading="lazy" draggable="false" />
                         <b aria-hidden="true">shopos labs</b>
@@ -134,7 +134,7 @@ export function Footer({ current }) {
     );
 }
 
-// `band`: the band's headline (default "Start your loop."), or false for none.
+// `band`: the band's headline (default "Send us one product."), or false for none.
 // `back`: { href, label, onClick? } shows only a back link in the top bar instead of the nav.
 export function Shell({ current, band, back, children }) {
     // the chromatic split on every card picture, page-wide (src/shared/rgb-hover.js)

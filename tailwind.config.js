@@ -1,7 +1,7 @@
 // Tailwind is only loaded by the React pages (src/shared/tokens.css). The home keeps src/site.css.
 /** @type {import('tailwindcss').Config} */
 export default {
-    content: ['./loop.html', './what-we-do.html', './audit.html', './journal.html', './design-system.html', './src/shared/**/*.{js,jsx}', './src/loop/**/*.{js,jsx}', './src/whatwedo/**/*.{js,jsx}', './src/audit/**/*.{js,jsx}', './src/journal/**/*.{js,jsx}', './src/eggs/**/*.{js,jsx}', './src/ds/**/*.{js,jsx}'],
+    content: ['./loop.html', './how-it-works.html', './audit.html', './journal.html', './design-system.html', './src/shared/**/*.{js,jsx}', './src/loop/**/*.{js,jsx}', './src/whatwedo/**/*.{js,jsx}', './src/audit/**/*.{js,jsx}', './src/journal/**/*.{js,jsx}', './src/eggs/**/*.{js,jsx}', './src/ds/**/*.{js,jsx}'],
     theme: {
         extend: {
             colors: {

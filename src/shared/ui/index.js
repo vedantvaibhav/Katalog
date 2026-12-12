@@ -1,4 +1,4 @@
-// KTLG UI kit: React + Tailwind + framer-motion, one component per file. Shown live at
+// ctrl UI kit: React + Tailwind + framer-motion, one component per file. Shown live at
 // /design-system (Components). Every piece respects prefers-reduced-motion.
 export { ShimmerText } from './ShimmerText.jsx';
 export { ScrambleText } from './ScrambleText.jsx';

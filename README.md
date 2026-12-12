@@ -1,11 +1,11 @@
-# catalog@ktlg
+# ctrl
 
-The catalog studio's site: the 3D studio home, plus /loop (how one product becomes autonomous cataloging loops), /audit (a two-minute catalog audit that runs in the browser), /journal (ten long reads) and /design-system.
+The site of ctrl, conversion rate optimisation for product pages: the 3D studio home, plus /how-it-works (what we hand you, and the Warehouse), /loop (one product, a few hundred takes, one winner), /audit (a free product page audit that runs in the browser), /journal (ten long reads) and /design-system.
 
-Formerly Katalog.
+Formerly KTLG (catalog@ktlg) and, before that, Katalog. Renamed to ctrl on 11 Dec 2026.
 
-A site for Katalog, an agency: a home page with three captured outfits in 3D in a gradient
-studio, and pages (Work, Services, Get in touch) that come up over it.
+A home page with three captured outfits in 3D in a gradient studio, and pages (Work, Say hi)
+that come up over it.
 
 Drag to look round the figure, scroll or pinch to zoom. Left alone, the camera drifts round it
 by itself.

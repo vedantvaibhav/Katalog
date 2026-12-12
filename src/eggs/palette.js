@@ -40,11 +40,11 @@ function items() {
     return [
         ...PAGES.map((p) => ({ group: 'Pages', label: p.label, hint: p.hint, run: () => go(p.href), keys: p.href })),
         ...WORK.map((w) => ({ group: 'Case studies', label: w.label, hint: w.hint, run: () => go(w.href), keys: `work ${w.slug}` })),
-        { group: 'Terminal', label: 'Open the terminal', hint: '`  or type ktlg', run: term() },
+        { group: 'Terminal', label: 'Open the terminal', hint: '`  or type ctrl', run: term() },
         { group: 'Terminal', label: 'loop --run', hint: 'brief → generate → QC → publish → learn', run: term('loop --run') },
-        { group: 'Terminal', label: 'test --n 400', hint: 'four hundred variants, one winner', run: term('test --n 400') },
+        { group: 'Terminal', label: 'test --n 400', hint: 'four hundred takes, one winner', run: term('test --n 400') },
         { group: 'Terminal', label: 'drop', hint: 'a new drop', run: term('drop') },
-        { group: 'Terminal', label: 'refresh', hint: 'the pictures, through a few grades', run: term('refresh') },
+        { group: 'Terminal', label: 'refresh', hint: 'the photos, through a few grades', run: term('refresh') },
         { group: 'Terminal', label: 'sudo make it pop', hint: 'everything, briefly, orange', run: term('sudo make it pop') },
         ...(secret.get() ? [{ group: 'Terminal', label: 'polaroid', hint: 'you found it', run: async () => (await import('./polaroid.js')).openPolaroids() }] : []),
         { group: 'Modes', label: isNight() ? 'Night shoot: off' : 'Night shoot: on', hint: 'a spotlight that follows you', run: toggleNight, keys: 'night dark spotlight lights' }
@@ -102,7 +102,7 @@ export function openPalette() {
         if (v) shown.sort((x, y) => y.s - x.s);
         sel = Math.min(sel, Math.max(0, shown.length - 1));
         list.replaceChildren();
-        if (!shown.length) { list.appendChild(el('div', 'egg-pal-none', { text: 'Nothing catalogued under that. Try “work” or “loop”.' })); return; }
+        if (!shown.length) { list.appendChild(el('div', 'egg-pal-none', { text: 'Nothing under that. Try “work” or “loop”.' })); return; }
         let group = '';
         shown.forEach((r, i) => {
             if (!v && r.it.group !== group) { group = r.it.group; list.appendChild(el('div', 'egg-pal-g', { text: group, role: 'presentation' })); }

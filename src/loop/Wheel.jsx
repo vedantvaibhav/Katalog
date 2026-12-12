@@ -33,11 +33,11 @@ import { hand, DROP } from './hand.js';
 // respected; we make variations, test them against it, and one ships only if it beats it. Never
 // say a catalog is bad, tired or worse than anyone's.
 const STAGES = [
-    'Send us one product, and the pictures it sells with.',
+    'Send us one product and the photos it sells with.',
     'We set one goal: more sales, or more eyeballs.',
-    'Sloosh makes variations of your control.',
-    'Two AI checks and a person approve every one.',
-    'Each variation goes live against your control.',
+    'Sloosh makes new takes on your photo.',
+    'Two AI checks and a real person sign off on each one.',
+    'Each take goes live against your photo.',
     'The Warehouse remembers what won. The loop goes again.'
 ];
 const N = STAGES.length;
@@ -88,11 +88,11 @@ function layout(vw, vh, bar) {
 function Still() {
     const pics = usePics();
     return (
-        <section className="wrap section" aria-label="The CRO loop, stage by stage" style={pics}>
-            <p className="t-meta lp-still-k">The CRO loop</p>
+        <section className="wrap section" aria-label="The loop, stage by stage" style={pics}>
+            <p className="t-meta lp-still-k">The loop</p>
             <div className="intro">
-                <h1 className="intro-h hd-xl">One product.<br />Unlimited catalogs.</h1>
-                <p className="intro-p t-body">Your pictures are the control. The loop tests variations against them.</p>
+                <h1 className="intro-h hd-xl">Send one product.<br />We keep testing.</h1>
+                <p className="intro-p t-body">What you run today is the control. Everything we make has to beat it.</p>
             </div>
             <ol className="lp-mt-12 grid grid-cols-1 gap-x-4 gap-y-10 sm:grid-cols-2 md:grid-cols-3">
                 {STAGES.map((line, i) => (
@@ -247,13 +247,13 @@ export function Wheel() {
     const btn = 'grid h-11 w-11 place-items-center rounded-full bg-ink text-white transition-opacity duration-200 disabled:opacity-25';
 
     return (
-        <section ref={section} className="relative" style={{ height: `${(TALL + 1) * 100}vh` }} aria-label="The CRO loop, stage by stage">
+        <section ref={section} className="relative" style={{ height: `${(TALL + 1) * 100}vh` }} aria-label="The loop, stage by stage">
             <div ref={stage} className="sticky top-0 h-[100svh] overflow-hidden" style={pics}>
                 {/* the opening words, small, in the middle of the ring */}
                 <div ref={centre} className="lp-wheel-centre">
-                    <p className="lp-wheel-k">The CRO loop</p>
-                    <h1 className="lp-wheel-h">One product. Unlimited catalogs.</h1>
-                    <p className="lp-wheel-p">Your pictures are the control. The loop tests variations against them.</p>
+                    <p className="lp-wheel-k">The loop</p>
+                    <h1 className="lp-wheel-h">Send one product. We keep testing.</h1>
+                    <p className="lp-wheel-p">What you run today is the control. Everything we make has to beat it.</p>
                 </div>
                 <ol className="m-0 list-none p-0" aria-hidden="true">
                     {Array.from({ length: DOTS }, (_, i) => (

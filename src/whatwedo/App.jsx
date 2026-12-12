@@ -1,4 +1,4 @@
-// /what-we-do: what KTLG hands you, and the Warehouse everything is kept in (the owner, 2 Dec
+// /how-it-works (formerly /what-we-do): what ctrl hands you, and the Warehouse everything is kept in (the owner, 2 Dec
 // 2026: "What we do is the bigger land on which the Warehouse comes"; and, the same day: one
 // header, what you get shown properly, everything connected to the Warehouse,
 // then the brands, "anything not related to this, we remove"). White, the main text on the left.
@@ -10,7 +10,7 @@
 //   Warehouse  #warehouse: its headline, then one pinned scroll that tells all of it as a chain,
 //              each step leading to the next and the last handing back to the next round (Story.jsx)
 //   Brands     the logos, then the band and the footer (Shell)
-// /warehouse forwards to /what-we-do#warehouse (warehouse.html); the address lands on the chapter.
+// /warehouse forwards to /how-it-works#warehouse (warehouse.html); the address lands on the chapter.
 import { MotionConfig } from 'framer-motion';
 import { Shell } from '../shared/Shell.jsx';
 import { useLenis, useHashLanding } from './fx.jsx';
@@ -23,7 +23,7 @@ export default function App() {
     useHashLanding(['warehouse']);
     return (
         <MotionConfig reducedMotion="user">
-            <Shell current="/what-we-do" band="Give it something to remember.">
+            <Shell current="/how-it-works" band="Give it something to remember.">
                 <Hero />
                 <Outcomes />
                 <Bridge />

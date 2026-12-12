@@ -1,5 +1,5 @@
-// The terminal: a full-screen glassy shell, ktlg:~$, with a blinking block cursor.
-// Opens on the backtick key, on typing "ktlg" anywhere outside a field, or a long press on the K.
+// The terminal: a full-screen glassy shell, ctrl:~$, with a blinking block cursor.
+// Opens on the backtick key, on typing "ctrl" anywhere outside a field, or a long press on the K.
 // Tab completes, ↑ ↓ walk the history, Esc or `exit` leaves. On a phone a row of command chips
 // sits above the keyboard. Loaded on first use only.
 import { css, el, go, reduced, finePointer, Z, pushLayer, lockScroll, secret } from './util.js';
@@ -50,7 +50,7 @@ const CSS = `
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const PROMPT = '<span class="egg-p">ktlg<b>:~$</b></span> ';
+const PROMPT = '<span class="egg-p">ctrl<b>:~$</b></span> ';
 const fx = () => import('./fx.js');
 
 // The commands people see in `help`, in order. polaroid stays hidden until `ls -a`.
@@ -59,13 +59,13 @@ const HELP = [
     ['whoami', 'who is on either side of this screen'],
     ['ls skus', 'a few SKUs from the studio floor'],
     ['loop --run', 'brief → generate → QC → publish → learn'],
-    ['test --n 400', 'four hundred variants, one winner'],
+    ['test --n 400', 'four hundred takes, one winner'],
     ['drop', 'a new drop'],
-    ['refresh', 'the page\'s pictures, through a few grades'],
+    ['refresh', 'the page\'s photos, through a few grades'],
     ['sudo make it pop', 'you know you want to'],
     ['night', 'night shoot: dim the lights'],
     ['work', 'the case studies'],
-    ['audit', 'audit your catalog'],
+    ['audit', 'audit my product page'],
     ['journal', 'notes from the studio'],
     ['contact', 'start a loop of your own'],
     ['clear', 'clear the screen'],
@@ -91,9 +91,9 @@ export function openTerminal(first) {
     const line = el('div', 'egg-term-line', null, el('span', '', { html: PROMPT }), mirror, input);
     const body = el('div', 'egg-term-body', { 'data-lenis-prevent': '' }, out, line);
     const x = el('button', 'egg-term-x', { type: 'button', text: 'Exit', 'aria-label': 'Close the terminal' });
-    const bar = el('div', 'egg-term-bar', null, el('span', 'egg-term-title', { html: 'ktlg<i>:</i>~' }), x);
+    const bar = el('div', 'egg-term-bar', null, el('span', 'egg-term-title', { html: 'ctrl<i>:</i>~' }), x);
     const chips = el('div', 'egg-chips', { role: 'toolbar', 'aria-label': 'Commands' });
-    const root = el('div', 'egg-term', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'KTLG terminal', 'data-lenis-prevent': '' }, bar, body, chips);
+    const root = el('div', 'egg-term', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'ctrl terminal', 'data-lenis-prevent': '' }, bar, body, chips);
     document.body.appendChild(root);
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('egg-in')));
     const unlock = lockScroll();
@@ -139,8 +139,8 @@ export function openTerminal(first) {
             say('tab completes, ↑ ↓ walk your history. some things are hidden.', 'egg-dim');
             return;
         case 'whoami':
-            say('you: someone who reads catalogs closely.');
-            say('me:  KTLG. Conversion rate optimisation for catalogs. Your pictures are the control; Sloosh makes the variations; we test them against it with real shoppers and ship only what beats it. The Warehouse remembers every control, variation and win.', 'egg-dim');
+            say('you: someone who reads product pages closely.');
+            say('me:  ctrl. Conversion rate optimisation for product pages. We start from the photo you run today; Sloosh makes the takes; we test them against it with real shoppers and ship only what beats it. The Warehouse remembers every photo, take and win.', 'egg-dim');
             return;
         case 'pwd': say('/studio/after-dark'); return;
         case 'cd': say('cd: you are already where the work is.', 'egg-dim'); return;
@@ -178,10 +178,10 @@ export function openTerminal(first) {
             const m = /--n[ =]?(\d+)/.exec(arg) || /^(\d+)$/.exec(arg);
             const n = m ? Math.max(4, Math.min(900, +m[1])) : 400;
             if (m && +m[1] !== n) say(`test: kept it to ${n}. the real thing runs bigger.`, 'egg-dim');
-            say(`testing ${n} variants of one hero image…`, 'egg-dim');
+            say(`testing ${n} takes on one hero photo…`, 'egg-dim');
             const { testN } = await fx();
             const w = await testN(n);
-            say(`winner: variant #${w}. it becomes the next brief.`, 'egg-or');
+            say(`winner: take #${w}. it becomes the next brief.`, 'egg-or');
             return;
         }
         case 'drop': {
@@ -192,7 +192,7 @@ export function openTerminal(first) {
             return;
         }
         case 'refresh': {
-            say('refreshing every picture on this page…', 'egg-dim');
+            say('refreshing every photo on this page…', 'egg-dim');
             const { refresh } = await fx();
             await peek(() => refresh());
             say('refreshed. same SKUs, new light.', 'egg-or');
@@ -224,7 +224,7 @@ export function openTerminal(first) {
         case 'work': return leave(arg ? `/#/work/${arg}` : '/#/work', arg ? `work/${arg}` : 'work');
         case 'audit': return leave('/audit', '/audit');
         case 'journal': return leave('/journal', '/journal');
-        case 'contact': return leave('/#/contact', 'get in touch');
+        case 'contact': return leave('/#/contact', 'say hi');
         case 'studio': case 'home': return leave('/', 'the studio');
         case 'clear': out.replaceChildren(); return;
         case 'exit': case 'quit': case 'logout': closeTerminal(); return;
@@ -282,7 +282,7 @@ export function openTerminal(first) {
         }
     };
 
-    say('KTLG — conversion rate optimisation for catalogs.', 'egg-or');
+    say('ctrl — conversion rate optimisation for product pages.', 'egg-or');
     say(finePointer() ? 'type help. tab completes, ↑ ↓ for history, esc to leave.' : 'tap a command below, or tap here to type.', 'egg-dim');
     if (finePointer()) t.focus();
     if (first) exec(first);

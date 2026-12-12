@@ -1,9 +1,9 @@
-/* KTLG tokens for the React pages (the loop, the audit, the journal reader, the design system).
+/* ctrl tokens for the React pages (the loop, the audit, the journal reader, the design system).
    White pages after zypsy.com: ink type, grey body copy, hairlines, soft-fill cards, orange used
    sparingly, one orange band and an ink footer. Geist only. The home's own pages use the same
    values in src/site.css. The old night tokens (cream, night, line-dark, the studio) stay for the
    audit's story cards and the design system page (.ds-night).
-   The rules these styles follow are written down in CLAUDE.md ("KTLG design rules") and on
+   The rules these styles follow are written down in CLAUDE.md ("ctrl design rules") and on
    /design-system (src/ds/data.js). */
 @tailwind base;
 @tailwind components;
@@ -106,7 +106,7 @@ body { background: var(--paper); color: var(--ink); font: 400 15px/1.55 Geist, "
 .sheet { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; background: #fff; }
 
 /* The top bar, in the same place and size as the home's (src/site.css .top / .logo): not fixed, the
-   logo's top and the nav's top 18px down, the mark 26px beside KTLG at 16px, the nav 16px/1.3. */
+   logo's top and the nav's top 18px down, the mark 26px beside ctrl at 16px, the nav 16px/1.3. */
 .tb { position: relative; z-index: 40; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: calc(18px + env(safe-area-inset-top, 0px)) var(--edge) 0; background: var(--paper); }
 /* the logo, Menu and the back link are small: padding (taken back by a negative margin, so nothing moves) makes each at least 44px to a finger */
 .tb-logo { display: inline-flex; align-items: center; gap: 10px; padding: 9px 12px 9px 0; margin: -9px -12px -9px 0; color: var(--ink); text-decoration: none; }
@@ -116,7 +116,7 @@ body { background: var(--paper); color: var(--ink); font: 400 15px/1.55 Geist, "
 .tb-logo { position: relative; }
 .tb-logo::after { content: ""; position: absolute; left: 0; top: 50%; width: 26px; height: 26px; margin-top: -13px; pointer-events: none;
     background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .9) 50%, transparent 65%) 130% 0 / 300% 100% no-repeat;
-    -webkit-mask: url(/brand/katalog-mark.svg) center / contain no-repeat; mask: url(/brand/katalog-mark.svg) center / contain no-repeat; }
+    -webkit-mask: url(/brand/ctrl-mark.svg) center / contain no-repeat; mask: url(/brand/ctrl-mark.svg) center / contain no-repeat; }
 .tb-logo:hover::after { animation: k-shimmer .9s cubic-bezier(.2, .7, .1, 1); }
 @keyframes k-shimmer { from { background-position: 130% 0; } to { background-position: -30% 0; } }
 /* the nav's icons (Lucide, src/shared/nav-icons.js): beside the link on hover, in the link's colour, drawn in */
@@ -172,7 +172,7 @@ body { background: var(--paper); color: var(--ink); font: 400 15px/1.55 Geist, "
 
 /* The footer: one dark card (after the owner's reference, 2 Dec 2026), held under the page and
    revealed as the page lifts off it. The nav on the left, the studio's line and links on the
-   right, a faint sharp KTLG along the foot, the ShopOS credit as a terminal line bottom right. */
+   right, a faint sharp ctrl along the foot, the ShopOS credit as a terminal line bottom right. */
 .foot { position: sticky; bottom: 0; z-index: 0; background: #151515; }
 .foot-card { display: grid; grid-template-rows: auto 1fr; min-height: clamp(420px, 66vh, 600px); overflow: hidden; color: #f4f2ee;
     padding: clamp(28px, 3vw, 44px) var(--edge) 0; background: linear-gradient(180deg, #1e1e1e 0%, #141414 45%, #080808 100%); }
@@ -188,7 +188,7 @@ body { background: var(--paper); color: var(--ink); font: 400 15px/1.55 Geist, "
 .foot-word { margin: 0 0 -0.1em -0.04em; font-family: Geist, sans-serif; font-weight: 300; font-size: min(26vw, 44vh); line-height: .8; letter-spacing: 0.03em; white-space: nowrap;
     color: rgba(244, 242, 238, .16); }
 /* bottom right, level with the foot of the letters: the ShopOS credit as a terminal line (the owner,
-   5 Dec 2026, option F of eight): "~/ktlg $ product of ✳ shopos labs" in Geist Mono, the prompt in
+   5 Dec 2026, option F of eight): "~/ctrl $ product of ✳ shopos labs" in Geist Mono, the prompt in
    orange, the star in the line's own cream (not orange), a blinking orange caret after it */
 /* as far from the bottom as from the right: the page edge both ways (the owner) */
 .foot-studio { display: flex; align-items: center; flex: none; padding-bottom: var(--edge); white-space: nowrap; font: 400 13px/1 "Geist Mono", ui-monospace, monospace; color: rgba(244, 242, 238, 0.55); text-decoration: none; transition: color 0.25s cubic-bezier(.2, .7, .1, 1); }

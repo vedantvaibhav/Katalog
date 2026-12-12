@@ -1,6 +1,6 @@
 // The heart of /loop, held on screen while you scroll, straight after the wheel. It opens on ONE
-// picture, the control, in the middle of the board, with the headline under it ("One control.
-// Three hundred variations."): the winner that left the wheel's last scene (hand.js) comes down
+// picture, the control, in the middle of the board, with the headline under it ("Your photo.
+// Hundreds of takes."): the winner that left the wheel's last scene (hand.js) comes down
 // the page as the board comes up and lands there, never crossing the words, which sit under the
 // board. Then, as you scroll, the words under the board change step by step: three variations
 // appear beside the control; the four go to their places and the board grows out of them to three
@@ -30,17 +30,16 @@ import { useStill } from './fx.jsx';
 import { useLooks } from './pics.js';
 import { hand, DROP } from './hand.js';
 
-// what the words say: the headline first, then for each step the count and one line (`d`: how
-// many figures the count settles on, which sets its width so the pair stays centred)
+// what the words say: the headline first, then for each step the count and one line
 // (the owner's positioning, 2 Dec 2026: the brand's pictures are the control, we test variations
 // against it, and one ships only if it beats it)
-const HEAD = 'One control. Three hundred variations.';
+const HEAD = 'Your photo. Hundreds of takes.';
 const STEPS = [
     { line: HEAD },
-    { n: 3, line: 'Make three variations of it.' },
-    { n: 300, line: 'Then three hundred.' },
+    { n: 3, line: 'Make three takes on it.' },
+    { n: LEVELS[0], line: 'Then a few hundred.' },
     { n: 40, line: 'Two AI checks and a person pass forty.' },
-    { n: 8, line: 'Eight go live against your control.' },
+    { n: 8, line: 'Eight go live against your photo.' },
     { n: 1, line: 'One beats it. That one ships.' }
 ];
 
@@ -198,7 +197,7 @@ export function Board() {
             // the count: 3, up with the board, then down through the cuts (the headline has none)
             let count;
             if (s >= 0.004) { const i = Math.min(2, Math.floor(s)); count = between(LEVELS[i], LEVELS[i + 1], s - i); }
-            else count = Math.round(3 + 297 * g);
+            else count = Math.round(3 + (LEVELS[0] - 3) * g);
             if (count !== put.count && countRef.current) { countRef.current.textContent = String(count); put.count = count; }
 
             // the first four. The control: alone and big, then first of a row of four as the three
@@ -265,7 +264,7 @@ export function Board() {
     const pic = (i) => (looks ? <img src={looks[i]} alt="" draggable="false" /> : null);
 
     return (
-        <section ref={section} className="relative" style={{ height: `${(TALL + 1) * 100}vh` }} aria-label="One control, three hundred variations, down to one">
+        <section ref={section} className="relative" style={{ height: `${(TALL + 1) * 100}vh` }} aria-label="Your photo, hundreds of takes, down to one">
             <div className="lp-held lp-fit">
                 <div className="lp-stack">
                     <div ref={boardRef} className="lp-board" aria-hidden="true">
@@ -281,10 +280,14 @@ export function Board() {
                             <div ref={tagRef} className="img-tags" style={{ opacity: 0 }}><span className="img-tag">The winner</span></div>
                         </div>
                     </div>
-                    {/* the words: the headline, then the count and its line as one pair, centred */}
+                    {/* the words: the headline, then the count and its line as one pair, centred. The pair
+                        holds still from step to step (the owner, 12 Dec 2026: "when we change the numbers, the
+                        whole thing sort of moves"): the count's box is always three figures wide (loop.css), and the
+                        line's column is as wide as the longest line (every line sits unseen in the same cell) */}
                     <div className="lp-words">
-                        <p className={`lp-count${step === 0 ? ' is-off' : ''}`} aria-hidden="true" style={{ '--d': String(S.n ?? 1).length }}><span ref={countRef}>3</span></p>
+                        <p className={`lp-count${step === 0 ? ' is-off' : ''}`} aria-hidden="true"><span ref={countRef}>3</span></p>
                         <div aria-live="polite" className="lp-words-swap">
+                            {step > 0 && STEPS.slice(1).map((t, i) => <span key={`z${i}`} className="lp-held-h lp-sizer" aria-hidden="true">{t.line}</span>)}
                             <h2 key={step} className={`lp-swap ${step === 0 ? 'lp-held-head' : 'lp-held-h'}`}>{S.line}</h2>
                         </div>
                     </div>

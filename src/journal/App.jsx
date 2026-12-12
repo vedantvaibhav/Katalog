@@ -16,7 +16,7 @@ const readHash = () => {
     return m ? decodeURIComponent(m[1]).replace(/\/+$/, '') : '';
 };
 
-const DEFAULT_DESC = 'Long reads on brands as visual-first media: catalogs, merchandising and the emotions pictures create.';
+const DEFAULT_DESC = 'Long reads on brands as visual-first media: product pages, merchandising and the emotions photos create.';
 function setMeta(title, desc) {
     document.title = title;
     const m = document.querySelector('meta[name="description"]');

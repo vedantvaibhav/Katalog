@@ -31,7 +31,7 @@ export async function drawSummary(r) {
 
     const X = 80;
     ctx.fillStyle = 'rgba(246,239,230,.7)'; ctx.font = '400 56px "Bebas Neue"'; ctx.textBaseline = 'alphabetic';
-    ctx.fillText('MY CATALOG FEELS LIKE', X, 200);
+    ctx.fillText('MY PRODUCT PHOTOS FEEL LIKE', X, 200);
     let fs = 300; ctx.font = `400 ${fs}px "Bebas Neue"`;
     const fitW = W - 2 * X - 40, tw = ctx.measureText(r.today.toUpperCase() + '.').width;
     if (tw > fitW) { fs = Math.floor(fs * fitW / tw); ctx.font = `400 ${fs}px "Bebas Neue"`; }
@@ -77,13 +77,11 @@ export async function drawSummary(r) {
 
     // loop
     ctx.fillStyle = '#f6efe6'; ctx.font = '400 32px Geist';
-    wrap(ctx, `The loop: ${r.loop.refresh} hero SKUs, a new drop ${r.loop.cadenceWord}, ${r.loop.tests} variations a month against the control.`, X, 1690, W - 2 * X, 42);
+    wrap(ctx, `The loop: ${r.loop.refresh} hero SKUs, a new drop ${r.loop.cadenceWord}, ${r.loop.tests} takes a month against what you run today.`, X, 1690, W - 2 * X, 42);
 
     // foot: mark and name
     ctx.save(); ctx.translate(X, H - 128); ctx.scale(70 / 563, 70 / 563); ctx.fillStyle = '#ff5b0f'; ctx.fill(new Path2D(MARK_PATH)); ctx.restore();
-    ctx.font = '400 40px Geist'; ctx.fillStyle = '#f6efe6'; ctx.fillText('catalog', X + 96, H - 78);
-    let w1 = ctx.measureText('catalog').width; ctx.fillStyle = '#ff5b0f'; ctx.fillText('@', X + 96 + w1, H - 78);
-    w1 += ctx.measureText('@').width; ctx.fillStyle = 'rgba(246,239,230,.7)'; ctx.fillText('ktlg', X + 96 + w1, H - 78);
+    ctx.font = '400 40px Geist'; ctx.fillStyle = '#f6efe6'; ctx.fillText('ctrl', X + 96, H - 78);
     ctx.textAlign = 'right'; ctx.font = '400 28px Geist'; ctx.fillStyle = 'rgba(246,239,230,.6)';
     ctx.fillText('Read on my device. Nothing uploaded.', W - X, H - 78);
     return cv;
@@ -92,13 +90,13 @@ export async function drawSummary(r) {
 export async function savePNG(r) {
     const cv = await drawSummary(r);
     const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
-    const file = new File([blob], 'my-catalog-audit.png', { type: 'image/png' });
+    const file = new File([blob], 'my-product-page-audit.png', { type: 'image/png' });
     // On phones, the share sheet puts it straight into the camera roll or a story
     if (navigator.canShare?.({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
-        try { await navigator.share({ files: [file], title: 'My catalog' }); return 'shared'; } catch (e) { if (e?.name === 'AbortError') return 'cancelled'; }
+        try { await navigator.share({ files: [file], title: 'My product page audit' }); return 'shared'; } catch (e) { if (e?.name === 'AbortError') return 'cancelled'; }
     }
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = 'my-catalog-audit.png';
+    const a = document.createElement('a'); a.href = url; a.download = 'my-product-page-audit.png';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     return 'saved';

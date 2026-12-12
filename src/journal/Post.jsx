@@ -110,9 +110,9 @@ function Share({ post }) {
 function AuditCard({ className = '' }) {
     return (
         <div className={`card-fill p-4 ${className}`}>
-            <p className="text-[17px] leading-snug tracking-[-0.01em] text-ink">See what your pictures are doing.</p>
-            <p className="mt-2 text-[14px] leading-[1.5] text-body">Drop 6 to 30 product pictures. They stay on your device.</p>
-            <a href="/audit" className="band-cta j-pill">Audit your catalog<span className="band-chip" aria-hidden="true"><svg width="13" height="11" viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span></a>
+            <p className="text-[17px] leading-snug tracking-[-0.01em] text-ink">See what your photos are doing.</p>
+            <p className="mt-2 text-[14px] leading-[1.5] text-body">Drop in 6 to 30 product photos. They stay on your device.</p>
+            <a href="/audit" className="band-cta j-pill">Audit my product page<span className="band-chip" aria-hidden="true"><svg width="13" height="11" viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span></a>
         </div>
     );
 }

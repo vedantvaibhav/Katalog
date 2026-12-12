@@ -1,5 +1,5 @@
-// The audit's second door (was /deep-dive): drop a URL instead of pictures and we write back with
-// a deep dive. Since 2 Dec 2026 it floats free beside the drop (the owner: "on the other side… a
+// The audit's second door (was /deep-dive): send a store link instead of photos and we write back
+// within 24 hours. Since 2 Dec 2026 it floats free beside the drop (the owner: "on the other side… a
 // free-floating form"): one short line, two underline fields one under the other, the ink pill. It sends nothing yet (the owner's choice): a valid entry swaps the form for a
 // thank-you line. Field handling after the earlier round's src/deepdive/Form.jsx.
 import { useId, useRef, useState } from 'react';
@@ -51,7 +51,7 @@ export function UrlDoor() {
 
     return (
         <section className="ud" aria-labelledby={`${id}-h`}>
-            <h2 id={`${id}-h`} className="ud-h">Or drop a URL. We’ll deep dive in 24 hours.</h2>
+            <h2 id={`${id}-h`} className="ud-h">Or send your store link. We’ll reply in 24 hours.</h2>
 
             <AnimatePresence mode="wait" initial={false}>
                 {sent ? (
@@ -81,7 +81,7 @@ export function UrlDoor() {
                                 aria-invalid={err.email ? 'true' : undefined} aria-describedby={`${id}-email-err`} />
                             <p id={`${id}-email-err`} className="ud-err" aria-live="polite">{err.email || ''}</p>
                         </div>
-                        <button type="submit" className="ud-send">Get my deep dive <span className="ud-chip"><Arrow /></span></button>
+                        <button type="submit" className="ud-send">Send my audit <span className="ud-chip"><Arrow /></span></button>
                     </motion.form>
                 )}
             </AnimatePresence>
