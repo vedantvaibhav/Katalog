@@ -215,13 +215,15 @@ was "control and variations", the owner, 2 Dec 2026)**
 
 **Motion**
 - **Between pages** (the owner, 2 Dec 2026): **to or from the home's studio, the slide; from one
-  white page to another, a simple fade.** The slide: the new page up from the bottom over the old
-  one, 0.38s, `cubic-bezier(.16, 1, .3, 1)`, a soft shadow on its edge, the old sinking back a
-  little. Home to a page and any page to Home both slide; going home from Work or the contact page
+  white page to another, a simple fade.** Smooth, not snappy (the owner, 12 Dec 2026: "make sure
+  that the transitions are not that snappy"). The slide: the new page up from the bottom over the
+  old one, 0.7s, `cubic-bezier(.22, 1, .36, 1)`, a soft shadow on its edge, the old sinking back a
+  little (0.7s, `cubic-bezier(.45, 0, .2, 1)`). Home to a page and any page to Home both slide; going home from Work or the contact page
   (sheets inside the home document) the studio, garments and hero rise up over the sheet
   (`body.home-rising` in site.css; the old springy `wave-out` is gone). Between white pages (Work,
-  How it works, The loop, Free audit, Journal, the contact page, a case study, a post): a 0.3s
-  ease-in-out fade. Home to Work or the contact page keeps the sheet rising (`wave-in`).
+  How it works, The loop, Free audit, Journal, the contact page, a case study, a post): a 0.5s
+  ease-in-out fade. Home to Work or the contact page keeps the sheet rising (`wave-in`, 0.7s); Work
+  to the contact page and back, a 0.25s swap (`SWAP`, `LEAVE`, `WAVE` in `src/pages.js` match the CSS).
   `src/shared/page-slide.css` and `page-slide.head.js` hold it; `vite.config.js` (`page-slide`)
   puts both inline in every page's `<head>` (a stylesheet added later is too late for the first
   frame). A click on a site link notes `from|to|time` in `sessionStorage` (`ktlg-from`; `studio`

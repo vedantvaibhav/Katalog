@@ -19,11 +19,11 @@ import { footSnap } from './shared/foot-snap.js';
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
 
 /** How long a page takes to fade out before the next fades in: `.scroller` in site.css. */
-const SWAP = 150;
+const SWAP = 250;
 /** How long the studio takes to rise over the sheet, going home: `home-rising` in site.css. */
-const LEAVE = 380;
+const LEAVE = 700;
 /** How long the sheet takes to come up over the home page: `wave-in` in site.css. */
-const WAVE = 420;
+const WAVE = 700;
 /** How long what is in view on a page reached from another stays plain: until it has been seen. */
 const PLAIN = 400;
 
