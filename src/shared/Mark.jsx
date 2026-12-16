@@ -9,7 +9,7 @@ export function Mark({ className = '', title, gradient = false }) {
     const id = useId();
     return (
         <svg viewBox="0 0 564 564" className={className} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
-            {gradient && <defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#c8f25a" /><stop offset="0.55" stopColor="#4fd36b" /><stop offset="1" stopColor="#169c4a" /></linearGradient></defs>}
+            {gradient && <defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#b0d36a" /><stop offset="0.55" stopColor="#95bf47" /><stop offset="1" stopColor="#5e8e3e" /></linearGradient></defs>}
             <path fill={gradient ? `url(#${id})` : 'currentColor'} d={MARK_PATH} />
         </svg>
     );

@@ -79,7 +79,7 @@ export function Scan({ images, onDone }) {
                             animate={done.includes(i) ? { opacity: 1, filter: 'grayscale(0)' } : i === cur ? { opacity: 0.8, filter: 'grayscale(.4)' } : {}}
                             transition={{ duration: 0.4 }} />
                         {i === cur && !done.includes(i) && <div className="sweep" />}
-                        {i === cur && !done.includes(i) && <div className="pointer-events-none absolute inset-0 rounded-[6px] shadow-[inset_0_0_0_2px_#22c55e]" />}
+                        {i === cur && !done.includes(i) && <div className="pointer-events-none absolute inset-0 rounded-[6px] shadow-[inset_0_0_0_2px_#95bf47]" />}
                         <span className="au-sku absolute bottom-1 left-1 rounded-full bg-white/90 px-[5px] tabular-nums text-ink">SKU {String(i + 1).padStart(3, '0')}</span>
                     </li>
                 ))}

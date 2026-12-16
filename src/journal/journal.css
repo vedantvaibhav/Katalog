@@ -45,7 +45,7 @@
 .j-code pre { margin: 0; padding: 10px 16px 16px; overflow-x: auto; font-size: 14px; line-height: 1.6; color: var(--ink); tab-size: 4; -webkit-overflow-scrolling: touch; }
 .j-code pre:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; border-radius: 10px; }
 .j-code code { font-size: inherit; background: none; padding: 0; white-space: pre; }
-.j-code .t-k { color: #15803d; }
+.j-code .t-k { color: #4a7530; }
 .j-code .t-f { color: var(--ink); font-weight: 600; }
 .j-code .t-s { color: #3f6b4f; }
 .j-code .t-n { color: #9a4a12; }
