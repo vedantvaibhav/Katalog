@@ -29,7 +29,8 @@
     if (!note) return;
     var parts = note.split('|'), from = parts[0] === 'studio' ? 'studio' : 'paper', to = parts[1] === 'studio' ? 'studio' : 'paper';
     if (Date.now() - Number(parts[2]) > 8000) return;
-    var kind = from === 'paper' && to === 'paper' ? 'fade' : 'slide';
+    // every move is the simple fade now (the owner, 17 Dec 2026); the slide is kept in page-slide.css, unused
+    var kind = 'fade';
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     var ran = false;

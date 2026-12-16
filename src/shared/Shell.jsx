@@ -130,7 +130,6 @@ export function Footer({ current }) {
                         <span aria-hidden="true">product of</span>
                         <img src="/brand/shopos-mark.svg" alt="" width="240" height="255" loading="lazy" draggable="false" />
                         <b aria-hidden="true">shopos labs</b>
-                        <i className="fs-caret" aria-hidden="true" />
                     </a>
                 </div>
             </div>
