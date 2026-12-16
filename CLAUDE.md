@@ -126,6 +126,7 @@ and the C stay as placeholders. On this branch these override the rules below:
   is green with a lime "SKU" label; the hero's main pill sits on the right ("How it works", then "Audit
   my product page"); **"A team that never sleeps." is off the home** (`src/home/night.js` and the
   `.nf-*`/`.ns-*` styles kept, unused).
+  The home's sections have no subtext: the headline and the button only (the owner, 17 Dec 2026).
 - Every page is white (`--paper #fff`; the owner, 16 Dec 2026: the home's white on every page), with
   light grey cards (`--fill #f3f3f0`); inside a colour panel cards are white. (Light grey `#f2f2ef`
   pages with white cards, after Ploy, came first.)
