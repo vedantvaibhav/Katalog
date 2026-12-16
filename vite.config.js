@@ -4,13 +4,61 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { parseFrontMatter, slugify, orderPosts } from './src/journal/order.js';
 
 const r = (p) => resolve(import.meta.dirname, p);
+const JOURNAL_DIR = r('content/journal');
+const JOURNAL_ID = 'virtual:journal-index';
+
+// The journal's first three posts (title, dek, series, picture, read time) as a small module for the
+// home, made from the same front matter and ordering as the reader (src/journal/order.js), so the home
+// never loads marked or the posts' bodies. Drafts (_name.md) are left out.
+function journalIndex() {
+    const build = () => {
+        const list = [];
+        for (const file of readdirSync(JOURNAL_DIR)) {
+            if (!file.endsWith('.md') || file.startsWith('_')) continue;
+            const { data, body } = parseFrontMatter(readFileSync(resolve(JOURNAL_DIR, file), 'utf8'));
+            if (!body.trim() && !data.title) continue;
+            const words = body.replace(/:::.*$/gm, '').split(/\s+/).filter(Boolean).length;
+            list.push({
+                slug: slugify(data.slug || file.replace(/\.md$/, '')),
+                title: data.title || file.replace(/\.md$/, ''),
+                dek: data.dek || '',
+                series: String(data.series || '').trim() || 'Brands and pictures',
+                order: Number.isFinite(parseFloat(data.order)) ? parseFloat(data.order) : 999,
+                draft: false,
+                readMinutes: Math.max(1, Math.round(parseFloat(data.readMinutes)) || Math.round(words / 230) || 1)
+            });
+        }
+        return list;
+    };
+    return {
+        name: 'journal-index',
+        resolveId: (id) => (id === JOURNAL_ID ? '\0' + JOURNAL_ID : null),
+        load(id) {
+            if (id !== '\0' + JOURNAL_ID) return null;
+            const first = orderPosts(build()).slice(0, 3)
+                .map(({ slug, title, dek, series, thumb, readMinutes }) => ({ slug, title, dek, series, thumb, readMinutes }));
+            return `export default ${JSON.stringify(first)}`;
+        },
+        configureServer(server) {
+            server.watcher.add(JOURNAL_DIR);
+            const stale = (file) => {
+                if (!file.startsWith(JOURNAL_DIR)) return;
+                const mod = server.moduleGraph.getModuleById('\0' + JOURNAL_ID);
+                if (mod) server.moduleGraph.invalidateModule(mod);
+            };
+            for (const ev of ['add', 'change', 'unlink']) server.watcher.on(ev, stale);
+        }
+    };
+}
+
 const ROUTES = ['design-system', 'loop', 'how-it-works', 'what-we-do', 'cro', 'warehouse', 'audit', 'journal'];
 
 export default defineConfig({
-    plugins: [react(), {
+    plugins: [react(), journalIndex(), {
         // the slide between pages: its styles and its small script go inline in every page's <head>, so
         // they are there for the first frame (src/shared/page-slide.css, page-slide.head.js)
         name: 'page-slide',

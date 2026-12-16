@@ -17,9 +17,9 @@ export const SECTIONS = [
 ];
 
 export const RULES = [
-    ['White pages, one studio', 'Every page but the home is white (#ffffff), ink #141414, set in Geist only. The home is the studio: one gradient (#1f0504 → #8f0f08 → #cc330a → #eb6312, dark at the top, never yellow), the garments, cream type. Orange #ff5b0f is the one accent, used sparingly.'],
+    ['White pages, one studio', 'Every page but the home is white (#ffffff), ink #141414, set in Geist only. The home is a scrolling page on white: the pale lime studio as a rounded box after Ploy’s hero, a big headline, one sentence and two pills centred in it and four of our Blender garments floating round them, then colour panels (brands, the idea, the loop, numbers, work, journal, audit), the band and the footer. Green #22c55e is the one accent, used sparingly.'],
     ['Headlines', 'Geist 300, sentence case, a full stop at the end, about eight words at most. Page headline clamp(32px, 6.2vw, 104px)/0.98, -0.035em; section headline clamp(26px, 3.4vw, 56px)/1.04, -0.03em. Two lines at most at every width: measure at 1440, 1280 and 375.'],
-    ['Logo and nav', 'In the same place on every page, 18px down. Left: the C mark 26px in orange and “ctrl” in Geist 500 16px. Right: the nav stacked, Geist 16px/1.3, 7px apart, grey; the page you are on in ink with a 5px orange dot before it. On hover a 15px Lucide icon in the link’s colour, and one underline under icon and word. Order: Work, How it works, The loop, Free audit, Journal, Say hi.'],
+    ['Logo and nav', 'One row on every page, after Ploy’s: the K mark 26px and “KTLG” in Geist 500 16px, then Work, How it works, The loop and Journal, each with its 16px Lucide icon always shown, Geist 15px, grey; then “Say hi” (grey pill) and “Free audit” (ink pill) at the right. 38px tall, 12px down; the bar is 62px. The page you are on sits on a soft grey pill. Phones: Menu.'],
     ['Detail pages', 'A case study, a journal post and the contact page (Say hi) show only “← back” where the nav sits (← All work, ← Journal, ← Home). No nav, no Menu.'],
     ['Where a headline starts', 'Every page’s headline starts at the logo’s left edge (the page edge: 35px at 1440 wide) and, on a standard page, at the same height (235px down at 1440×900: Work, the contact page, Free audit, Journal, How it works). A narrower column hangs from that left edge, never centred, except a case study’s, which is centred. A case study’s headline sits on its picture and a post’s in its header band, in its centred column.'],
     ['Intro', 'A 12-column grid. The headline on the left in columns 1–7; the subtext on the right in 9–12, level with the headline’s last line, 38ch at most. A headline with no subtext takes the full width. Subtext only where it earns its place: Work, the Journal and the Free audit have none. 32–72px above the headline: clamp(32px, 4vw, 72px). Stacked on phones.'],
@@ -131,6 +131,6 @@ export const PIECES = [
     ['Wheel and board', 'src/loop/Wheel.jsx · Board.jsx', 'Pinned scenes that glide to where the scroll points. Words left, picture right; on phones picture above, words below.']
 ];
 
-export const rulesMarkdown = () => '# ctrl design rules (11 Dec 2026)\n\n' + RULES.map(([k, v]) => `- **${k}.** ${v}`).join('\n') +
+export const rulesMarkdown = () => '# KTLG design rules (16 Dec 2026)\n\n' + RULES.map(([k, v]) => `- **${k}.** ${v}`).join('\n') +
     '\n\n## Never\n\n' + NEVER.map((n) => `- ${n}`).join('\n') +
-    '\n\n## Voice\n\n- The name is ctrl, always in lower case.\n' + VOICE.map((v) => `- Say: ${v[1]} Never: ${v[3]}`).join('\n') + '\n';
+    '\n\n## Voice\n\n- The name is KTLG, in capitals.\n' + VOICE.map((v) => `- Say: ${v[1]} Never: ${v[3]}`).join('\n') + '\n';

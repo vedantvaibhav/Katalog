@@ -11,6 +11,93 @@ the owner's request, after two detours: its outfits were first dropped for a gen
 figure, which the owner later said they did not like ("I don't like the 3D that we've built").
 The git remote still points at the original author's repository; nothing here has been committed.
 
+## v2 reskin (branch v2/reskin, 16 Dec 2026): read this before the rules below
+
+Sai asked for a V2: the branding closer to Ploy (ploy.ai), less fashion-heavy (brands across every
+category, CPG included), simpler and more playful, and green rather than orange (many of the brands
+are on Shopify). The owner: keep our structure, take only Ploy's design language, recreate pictures
+in the new colours with Sloosh or Blender as needed. The name is not final (Sai will give it): ctrl
+and the C stay as placeholders. On this branch these override the rules below:
+
+- Colour: the accent is green `#22c55e` (`--green`; small text `--green-ink #15803d`), not
+  Shopify's own greens. `--orange`/`--orange-ink` are kept as the old names, pointing at the green.
+  Big fills and the chips on the ink pills are lime `--lime #d4f55a`. Panels: `--p-lime #dcf78a`,
+  `--p-lilac #e4dcff`, `--p-sky #cfe2ff`, `--p-butter #fbf0a4`, `--p-pink #ffd6ec`.
+- **The call with Sai (16 Dec 2026)**: the name is **KTLG** again (capitals), with the owner's K
+  (`public/brand/ktlg-mark.svg`, the K from `katalog-mark.svg` in the green; `MARK_PATH` in
+  `src/shared/Mark.jsx` and `#mark` in `index.html`); "ctrl" and the C are gone from the site
+  (`ctrl-mark.svg` kept, unused; the easter eggs still answer to both). Copy two or three lines a
+  section, open to any category (jewellery, protein, skincare, sneakers). The home follows variation
+  D of the "KTLG site variations" artifact (Sai leaned toward it; "reduce, way reduce"): the hero
+  "Your store should never clock out.", the brands, "Your store launched. Then it stopped." with
+  three moves (Watch, Make, Ship), "Outcomes. Done for you." (three numbers), "A team that never
+  sleeps." (a night's log, a sample), the work, the band. The takes board, the six-step loop, the
+  journal and the audit panel left the home. Green stays for Sai's review (it was not agreed on the
+  call). Still open: who buys KTLG.ai (about 8,000); new journal pictures (quote first).
+- Every page is white (`--paper #fff`; the owner, 16 Dec 2026: the home's white on every page), with
+  light grey cards (`--fill #f3f3f0`); inside a colour panel cards are white. (Light grey `#f2f2ef`
+  pages with white cards, after Ploy, came first.)
+- **The top bar, every page: one row after Ploy's** (the owner: "don't keep it vertical", then the
+  same on every page, then "icons to all navbar items"). The logo, then Work · How it works · The
+  loop · Journal, each with its Lucide icon (`src/shared/nav-icons.js`) always shown, then "Say hi"
+  (grey pill) and "Free audit" (ink pill, lime icon) at the right; the page you are on sits on a soft
+  grey pill. 38px tall, 12px down, so the bar is 62px and the row's middle is the logo's. `.rownav`
+  in site.css (the home's `#nav` and the sheets' `.top nav`) and `.tb-nav` in tokens.css (the React
+  `TopBar`, which puts the two pills last whatever `NAV`'s order) carry the same numbers; under
+  960px the links sit closer. Phones keep Menu; its sheet lists the row's order. Detail pages keep
+  only their back link. A page's headline now starts at **(35, 134) at 1440×900** (the bar's 62px,
+  then `clamp(44px, 5vw, 88px)`); this replaces (35, 235) and the stacked nav in the rules below.
+- Headlines (page, section, band, footer word, big numbers, the phone menu's links) are **Bebas Neue
+  capitals** (the owner picked it from a sheet of free condensed faces; FK Screamer, Ploy's, is
+  paid). Everything else stays Geist. `.hd-xl` `clamp(48px, 9vw, 148px)/.86`, `.hd-2`
+  `clamp(38px, 5vw, 84px)/.88`; on phones h1 `clamp(44px, 13vw, 64px)`, the band 46px. Still two
+  lines at most.
+- Colour panels (`.panel .panel-lilac` etc. in tokens.css): a section on one flat colour, 24px
+  corners, inside the page's edges; a hairline grid on one becomes white cards. Used on /loop's
+  numbers (lilac) and How it works' brands (sky). The band on every page is white (the owner, 16 Dec 2026: "keep this section white"), its dots and lime chip as before.
+- The home (16 Dec 2026, rebuilt as a scrolling page; the rail is retired, `src/wardrobe.js` is kept,
+  unused). `index.html`: `.home-top` (logo, nav, Menu; scrolls away with the page), `#hero` (white, and in it
+  `.studio-box`, the pale lime studio `--studio #f0fac6 → #e2f59c` as **a box after Ploy's hero** (the
+  owner, 16 Dec 2026: "can we do exactly like Ploy"): 24px corners, inside the page's edges, from just
+  under the top bar to `clamp(100px, 13svh, 128px)` above the window's foot, so the brands peek in
+  under it; in its middle a big headline (Bebas `min(10.2vw, 15.5vh)`, up to 196px, thickened with a
+  0.022em text stroke: the owner asked for "richer text like this"), one sentence in Geist 500 ink,
+  and two pills, "Audit my product page" (ink, lime chip) and "How it works" (white). Round them
+  float **the garments rendered in Blender** (the owner, 16 Dec 2026: "use the 3Ds we built before.
+  Less of these… these are not the best ones"), playing their loops: `src/home/layout.js`
+  `HERO_WIDE` four (the maxi and the trench big at the sides, the liquid puffer and the satin gown
+  small above them), `HERO_PHONE` the same four in the corners; a prop is sized by the box's height but capped by its width
+  (`cqw`), so a narrow box shrinks them; a little pointer movement on fine pointers, `startProps` in
+  `src/home/props.js`). The nav is the row above. Shadows on the home are faint (the owner found them harsh twice),
+  then `.home-sheet` (since the call, D's flow above; what follows is the version before it): brands (the label centred, bigger logos
+  drifting, non-fashion first), the idea (sky panel: two blocks of the same height holding pictures
+  only (the owner): your photo, the trench on the studio's lime, and a board of a hundred takes after
+  GitHub's contribution graph, each square the trench set a little differently on its shade, darker
+  the closer it came, the winner in green ink with a ring, filled by `src/home/sections.js` from a
+  fixed seed; the key and "The winner ships." under the blocks; "A sample, not client data."),
+  the loop (butter panel: six step cards, each with a garment's still floating at its top), numbers (lilac: five figures), work
+  (three case cards), journal (the front page's first three posts, read at build time through
+  `virtual:journal-index`, so the reader's bundle stays off the home), audit (pink panel with the
+  button, the maxi's still hanging off its corner and drifting with the scroll, `startDrift`; the
+  other panels lost their props), then the band (white) and the footer. Work, a case study and Say hi still open as sheets over the home, which keeps
+  its scroll position under them. The sixteen product stills from every aisle, now unused on the home
+  (`public/wardrobe/products.json`, `public/wardrobe/products/`), cut from one Sloosh sheet,
+  `gen/sheets/products-v2-sheet.jpg`, on flat grey and keyed out; a still floats (CSS), its shadow (light, the owner asked for less) at
+  its own base (`foot`, `width` in the json). Full lime behind the products was tried: the green
+  products vanished into it.
+- Transition from the home: it is "the studio" (the slide) only with no sheet open and scrolled less
+  than 0.6 of a screen (`page-slide.head.js`); further down it counts as a page, so a link out of the
+  journal section fades like any white page to white page.
+- The journal's sixteen still lifes and its featured picture were repainted in Sloosh with green
+  where they had orange (`gen/sheets/journal-dots-sheet-green.jpg`,
+  `journal-featured-wide-green.jpg`; the orange originals are in `gen/journal-orange/`). A hue
+  shift in code was tried first and left orange in the shadows.
+- Not yet reskinned: the case study pictures (client work, left as they are), the one-product sheet
+  and its variations that How it works and /loop are built on (still the fashion two-piece), the
+  audit's result story cards and PNG export (their own dark orange look), /design-system and
+  `src/ds/data.js`, the easter eggs.
+- Sloosh spent on v2: 5.085 credits (three sheets at 1.695).
+
 ## ctrl design rules (source of truth, 2 Dec 2026; 11 Dec 2026: renamed to ctrl, copy from Sai's brief)
 
 **Read this first. It is current, and it wins over anything older below** (the sections after it

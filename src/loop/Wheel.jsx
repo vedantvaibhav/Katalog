@@ -264,7 +264,7 @@ export function Wheel() {
                 </ol>
                 {/* the stage's line: on the left in columns 1-5 on desktop, under the circle on phones (white behind, since circles pass under) */}
                 <div ref={panel} style={{ opacity: 0 }}
-                    className="absolute z-20 max-[759px]:inset-x-0 max-[759px]:bottom-0 max-[759px]:bg-white max-[759px]:px-[var(--edge)] max-[759px]:pb-6 max-[759px]:pt-2 min-[760px]:left-[var(--edge)] min-[760px]:top-0 min-[760px]:flex min-[760px]:h-full min-[760px]:w-[min(600px,calc((100vw-2*var(--edge))*5/12))] min-[760px]:flex-col min-[760px]:justify-center">
+                    className="absolute z-20 max-[759px]:inset-x-0 max-[759px]:bottom-0 max-[759px]:bg-paper max-[759px]:px-[var(--edge)] max-[759px]:pb-6 max-[759px]:pt-2 min-[760px]:left-[var(--edge)] min-[760px]:top-0 min-[760px]:flex min-[760px]:h-full min-[760px]:w-[min(600px,calc((100vw-2*var(--edge))*5/12))] min-[760px]:flex-col min-[760px]:justify-center">
                     <div aria-live="polite" className="min-h-[130px] md:min-h-[136px]">
                         {/* keyed, so each stage's words fade up afresh (a CSS fade: it cannot be left half done however fast the stages go by) */}
                         <div key={active} className="lp-swap">

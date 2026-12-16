@@ -20,9 +20,9 @@ import { Section, SideIndex, ChipIndex, useActiveSection, Swatch, CodeLine, Curv
 const IMPORT = (names) => `import { ${names} } from '../shared/ui/index.js';`;
 
 const TERMINAL = [
-    { cmd: 'ctrl loop --product "your product" --goal "more sales"', out: 'Deconstructed into one outcome. Building the loop.' },
-    { cmd: 'ctrl run --batch next', out: 'Made in Sloosh. Two AI QC layers, then a human check.' },
-    { cmd: 'ctrl test --all', out: 'Several hundred image tests at once. The Warehouse remembers the winner.' }
+    { cmd: 'ktlg loop --product "your product" --goal "more sales"', out: 'Deconstructed into one outcome. Building the loop.' },
+    { cmd: 'ktlg run --batch next', out: 'Made in Sloosh. Two AI QC layers, then a human check.' },
+    { cmd: 'ktlg test --all', out: 'Several hundred image tests at once. The Warehouse remembers the winner.' }
 ];
 
 function Hero() {
@@ -82,7 +82,7 @@ function Overview() {
                     ['src/shared/rgb-hover.js · dot-field.js · foot-snap.js', 'The card hover, the band’s dots, the footer’s snap'],
                     ['src/shared/copy.js', 'The name, the nav and the positioning'],
                     ['tailwind.config.js', 'The same colours and curves as utilities'],
-                    ['public/brand/ctrl-mark.svg', 'The C']
+                    ['public/brand/ktlg-mark.svg', 'The K']
                 ].map(([f, l]) => (
                     <div key={f} className="min-w-0 p-[var(--pad)]">
                         <p className="mono-prompt break-words text-[13px] text-cream">{f}</p>

@@ -11,7 +11,7 @@ export function Scan({ images, onDone }) {
     const reduce = useReducedMotion();
     const [cur, setCur] = useState(0);
     const [done, setDone] = useState([]);
-    const [lines, setLines] = useState(['ctrl:~$ open ./photos --local']);
+    const [lines, setLines] = useState(['ktlg:~$ open ./photos --local']);
     const [pixels, setPixels] = useState(0);
     const [colours, setColours] = useState(0);
     const started = useRef(false);
@@ -26,7 +26,7 @@ export function Scan({ images, onDone }) {
             const items = [];
             for (let i = 0; i < images.length; i++) {
                 setCur(i);
-                log(`ctrl:~$ ${VERBS.slice(0, 3).join('… ')}… [${String(i + 1).padStart(2, '0')}/${images.length}]`);
+                log(`ktlg:~$ ${VERBS.slice(0, 3).join('… ')}… [${String(i + 1).padStart(2, '0')}/${images.length}]`);
                 await wait(per * 0.4);
                 try {
                     const img = await loadImage(images[i].src);
@@ -42,11 +42,11 @@ export function Scan({ images, onDone }) {
                 setDone((d) => [...d, i]);
                 await wait(per * 0.6);
             }
-            log('ctrl:~$ weaving the emotion map…');
+            log('ktlg:~$ weaving the emotion map…');
             const agg = aggregate(items);
             const left = (reduce ? 300 : 4800) - (performance.now() - t0);
             if (left > 0) await wait(left);
-            log('ctrl:~$ done. your photos are ready ✦');
+            log('ktlg:~$ done. your photos are ready ✦');
             await wait(reduce ? 100 : 700);
             onDone(items, agg);
         })();
@@ -79,7 +79,7 @@ export function Scan({ images, onDone }) {
                             animate={done.includes(i) ? { opacity: 1, filter: 'grayscale(0)' } : i === cur ? { opacity: 0.8, filter: 'grayscale(.4)' } : {}}
                             transition={{ duration: 0.4 }} />
                         {i === cur && !done.includes(i) && <div className="sweep" />}
-                        {i === cur && !done.includes(i) && <div className="pointer-events-none absolute inset-0 rounded-[6px] shadow-[inset_0_0_0_2px_#ff5b0f]" />}
+                        {i === cur && !done.includes(i) && <div className="pointer-events-none absolute inset-0 rounded-[6px] shadow-[inset_0_0_0_2px_#22c55e]" />}
                         <span className="au-sku absolute bottom-1 left-1 rounded-full bg-white/90 px-[5px] tabular-nums text-ink">SKU {String(i + 1).padStart(3, '0')}</span>
                     </li>
                 ))}
@@ -87,8 +87,8 @@ export function Scan({ images, onDone }) {
 
             <div className="card-fill relative mt-[6px] min-h-[180px] flex-1 overflow-hidden p-4 mono-prompt text-[12px] leading-relaxed text-body md:text-[13px]">
                 {lines.map((l, i) => (
-                    <p key={i + l} className={`${l.startsWith('ctrl:') ? 'text-ink' : 'text-quiet'} ${i === lines.length - 1 ? 'caret' : ''} truncate`}>
-                        {l.startsWith('ctrl:') ? <><span className="text-orange">ctrl</span>{l.slice(4)}</> : l}
+                    <p key={i + l} className={`${l.startsWith('ktlg:') ? 'text-ink' : 'text-quiet'} ${i === lines.length - 1 ? 'caret' : ''} truncate`}>
+                        {l.startsWith('ktlg:') ? <><span className="text-orange">ktlg</span>{l.slice(4)}</> : l}
                     </p>
                 ))}
             </div>

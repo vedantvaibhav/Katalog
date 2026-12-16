@@ -26,6 +26,16 @@ const LEAVE = 700;
 const WAVE = 700;
 /** How long what is in view on a page reached from another stays plain: until it has been seen. */
 const PLAIN = 400;
+/** What rises over the sheet going home: `body.home-rising` in site.css. */
+const HOME_RISING = '.home-top, #hero, .home-sheet, .home-sheet + .foot';
+// what a sheet covers is made inert, so Tab and Shift+Tab stay in the sheet and focus cannot
+// scroll the covered home. The top (logo, nav, Menu) is the exception while the phone's full-screen
+// menu is open: that menu lives in it
+const HOME_COVERED = '#hero, .home-sheet, .home-sheet + .foot';
+const coverHome = (on, menuOpen = false) => {
+    for (const el of document.querySelectorAll(HOME_COVERED)) el.toggleAttribute('inert', on);
+    document.querySelector('.home-top')?.toggleAttribute('inert', on && !menuOpen);
+};
 
 /** The country codes the phone field offers: India first, then by name. */
 const COUNTRIES = [
@@ -120,9 +130,11 @@ const formatLike = (sample, value) => {
 /** The figure at a fraction of the way up (0: all its numbers at nought, 1: as written). */
 const tickAt = (text, t) => text.split(NUMBER).map((part, i) => (i % 2 ? formatLike(part, Number(part.replace(/,/g, '')) * t) : part)).join('');
 const ticks = (text) => NUMBER.test(text) && !REDUCED.matches;
-const ticked = (text) => (ticks(text) ? tickAt(text, 0) : text);
+/** The figure as it first shows: at nought if it will tick, as written if not (reduced motion). The
+ * home's numbers (src/home/sections.js) start from it too. */
+export const ticked = (text) => (ticks(text) ? tickAt(text, 0) : text);
 const tickAttrs = (text) => (ticks(text) ? ` data-tick="${esc(text)}" aria-label="${esc(text)}"` : '');
-const runTick = (node) => {
+export const runTick = (node) => {
     const text = node.dataset.tick;
     delete node.dataset.tick;
     const started = performance.now();
@@ -134,9 +146,13 @@ const runTick = (node) => {
     requestAnimationFrame(step);
 };
 
-/** Work's cards: the picture with what the work was laid on it as glass pills, the name, one line
- * (no number: the owner found the title said enough). */
-const workRows = () => CASES.map((c, i) => `
+/**
+ * Work's cards: the picture with what the work was laid on it as glass pills, the name, one line
+ * (no number: the owner found the title said enough). The home's work section shows a few of them.
+ *
+ * @param {string[]} [slugs] - The cases to show, in this order; every case when left out.
+ */
+export const workRows = (slugs) => (slugs ? slugs.map(bySlug).filter(Boolean) : CASES).map((c, i) => `
     <a class="case rise" style="--i:${i % 3}" ${link(c)}>
         <span class="shot">${shot(c, i > 2)}${tags(c)}</span>
         <span class="name"><span>${esc(c.name)}</span><span class="arr" aria-hidden="true">&rarr;</span></span>
@@ -275,7 +291,7 @@ const hero = () => {
 
     // scramble (the design system's ScrambleText): on hover the letters run through the studio's
     // glyphs and settle from left to right. Only the label scrambles, not the number beside it
-    const GLYPH = 'ctrl@#/_<>01*+';
+    const GLYPH = 'KTLG@#/_<>01*+';
     for (const a of root.querySelectorAll('[data-scramble]')) {
         const label = a.querySelector('.lbl') || a;
         const text = label.textContent;
@@ -300,9 +316,6 @@ const hero = () => {
         a.addEventListener('pointerenter', run);
         a.addEventListener('focus', run);
     }
-
-    // the show takes the camera in close: let the stage have the screen while it runs
-    setInterval(() => document.body.classList.toggle('in-show', Boolean(window.demo?.director?.active)), 500);
 };
 
 export class Pages {
@@ -327,14 +340,15 @@ export class Pages {
                 .map(b => `<li>${brandLogo(b, '', true)}</li>`).join('');
             startBrandSwap(brandList);
         }
-        // near the end of a page the scroll settles on the footer, or back off it
+        // near the end of a page the scroll settles on the footer, or back off it: on a sheet, and
+        // on the home itself, which scrolls as a page now
         footSnap(this.scroller, () => document.querySelector('#page .foot'));
-        // a small line icon beside each nav link, drawn in on hover
-        addNavIcons(document.querySelectorAll('#nav a, #page .top nav a'));
-        // the field of dots behind the band at the foot of every page
-        const dots = document.querySelector('#page .band-dots');
-        if (dots) mountDotField(dots);
-        // back to the top, from the footer
+        // (not while a sheet is up: the home under it keeps the place it was left at)
+        footSnap(window, () => (this.current ? null : document.querySelector('.home-sheet + .foot')));
+        // a small line icon beside each nav link, drawn in on hover (the home's footer too)
+        addNavIcons(document.querySelectorAll('#nav a, #page .top nav a, .home-sheet + .foot nav a'));
+        // the field of dots behind the band at the foot of every page, and of the home
+        for (const dots of document.querySelectorAll('#page .band-dots, .home-sheet .band-dots')) mountDotField(dots);
 
         // the menu: on phones (and on a page's top bar in a narrow window) the nav as a full-screen sheet
         this.menuButton = document.getElementById('menu');
@@ -377,6 +391,28 @@ export class Pages {
             // 12px added to the foot of the window it is seen once its own place is 36px in view:
             // enough for something standing at the very foot of a page that does not scroll
         }, { root: this.scroller, rootMargin: '0px 0px 12px 0px' });
+        // and on the home's sections, which scroll with the window, the same
+        const homeSeen = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add('seen');
+                homeSeen.unobserve(entry.target);
+                for (const n of entry.target.querySelectorAll('[data-tick]')) runTick(n);
+            }
+        }, { root: null, rootMargin: '0px 0px 12px 0px' });
+        // the sections are filled in after this (the work and journal cards), so whatever arrives
+        // in them later is watched too
+        const homeSheet = document.querySelector('.home-sheet');
+        if (homeSheet) {
+            const watch = (root) => {
+                if (root.matches?.('.rise')) homeSeen.observe(root);
+                for (const item of root.querySelectorAll?.('.rise') ?? []) homeSeen.observe(item);
+            };
+            watch(homeSheet);
+            new MutationObserver((records) => {
+                for (const r of records) for (const node of r.addedNodes) if (node.nodeType === Node.ELEMENT_NODE) watch(node);
+            }).observe(homeSheet, { childList: true, subtree: true });
+        }
 
         // the form goes nowhere yet: it thanks the sender and stops there
         for (const form of document.querySelectorAll('#page form')) {
@@ -424,6 +460,7 @@ export class Pages {
     menu(open) {
         if (open === this.body.classList.contains('menu-open')) return;
         this.body.classList.toggle('menu-open', open);
+        if (this.current !== null) coverHome(true, open);
         if (!this.menuButton) return;
         this.menuButton.setAttribute('aria-expanded', String(open));
         this.menuButton.firstElementChild.textContent = open ? 'Close' : 'Menu';
@@ -477,12 +514,20 @@ export class Pages {
             // once the sheet is up the home is covered. This has a timer of its own: going on to
             // another page before the sheet is up must not stop the home being told
             this._cover = setTimeout(() => this.onChange?.(true), instant ? 0 : WAVE);
+            // the home is out of reach at once, not when the sheet has finished rising
+            coverHome(true);
+            // and focus starts in the sheet, so the next Tab is its first link. Not when the address opened on it
+            if (!instant) { const h = [...this.sections.values()].find(x => !x.hidden)?.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
         } else if (to === null) {
             // home: the studio slides up over the sheet, the same slide as every way home (site.css
             // `home-rising`); the home is already running under it
             this.body.classList.remove('page-instant');
             clearTimeout(this._cover);
+            coverHome(false);
             this.onChange?.(false);
+            // the home comes back at the place it was left (it may be scrolled down): what lies above
+            // that place is cut away while it rises (--above, site.css), so the sheet shows over its edge
+            for (const el of document.querySelectorAll(HOME_RISING)) el.style.setProperty('--above', `${Math.max(0, -el.getBoundingClientRect().top)}px`);
             this.body.classList.add('home-rising');
             this._timer = setTimeout(() => this.body.classList.remove('page-open', 'home-rising'), LEAVE);
         } else {

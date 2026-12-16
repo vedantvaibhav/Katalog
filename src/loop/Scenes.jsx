@@ -24,7 +24,7 @@ const pic = (i) => ({ backgroundImage: `var(--p${i})` });
 const vpic = (n) => ({ backgroundImage: `url(/work/variations/v${String(n).padStart(2, '0')}.jpg)` });
 
 // the field of dots behind every scene, as the band's: faint grey squares, a few lit in colour
-const LIT = { 17: '#ff5b0f', 40: '#f472d0', 58: '#2584eb', 91: '#8cdc6e', 120: '#a855be', 151: '#ff5b0f', 176: '#141414' };
+const LIT = { 17: '#22c55e', 40: '#f472d0', 58: '#2584eb', 91: '#8cdc6e', 120: '#a855be', 151: '#22c55e', 176: '#141414' };
 function Field() {
     const cells = [];
     for (let j = 0; j < 14; j++) for (let i = 0; i < 14; i++) {

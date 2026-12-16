@@ -10,7 +10,7 @@
 const FACES = ['f-base', 'f-serif', 'f-bebas', 'f-bric', 'f-light', 'f-mono'];
 /** The c is cream; every fifth change it turns orange for that beat (the owner: orange only, and
  * not every time). */
-const CREAM = '#f4f2ee', ORANGE = '#ff5b0f', ORANGE_EVERY = 5;
+const CREAM = '#f4f2ee', ORANGE = '#d4f55a', ORANGE_EVERY = 5;   // v2: the accent is lime now (the name is the old one)
 /** How often the c changes, in ms: every beat it takes a new face. */
 const BEAT = 130;
 /** The least time the screen stays, in ms, so the name has a moment even when the garment is cached. */
