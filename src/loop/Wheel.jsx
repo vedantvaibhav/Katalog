@@ -7,9 +7,9 @@
 // the board) is gone. What is left:
 //   on landing  the ring turns slowly on its own, and one circle at a time swells and plays its
 //               scene, going round; a pointer on a circle swells and plays that one instead
-//   scrolling   the ring spins on and bursts outward, every circle at its own pace, growing as it
-//               goes, off the edges of the screen, the words in the middle lifting away, while the
-//               board comes up from below. A short hold (HOLD), and the burst runs on as the page moves on.
+//   scrolling   the ring steps back a little (it draws in, lifts and fades, keeping its shape; the
+//               owner: "it should not burst. It should move a little away, and then the whole thing
+//               should start"), and the page carries it off as the board comes up and starts.
 // As before, the scroll only sets a target and the ring glides to it on its own clock (an
 // exponential ease, time constant 0.45 s). The board no longer takes a picture from the wheel
 // (hand.el stays null), so its control simply appears in place.
@@ -39,16 +39,13 @@ const GAP = (Math.PI * 2) / DOTS;
 /** A scene is drawn in a box this wide (Scenes.jsx) and scaled to its circle. */
 const BOX = 400;
 
-/** How long the ring is held, in viewport heights, and how much scrolling the burst takes: it runs
- * on past the hold, so the ring is still bursting as the page carries it off and the board comes up. */
-const HOLD = 0.3, EXIT = 1.05;
+/** How long the ring is held, in viewport heights, and how much scrolling its step back takes. */
+const HOLD = 0.2, EXIT = 0.55;
 /** How quickly the ring catches up with its target: the time constant of the ease, in seconds
  * (offmenu.design's, measured: ~0.45). */
 const TAU = 0.45;
 /** The ring's own turn, radians a second, and how long each circle holds the light, seconds. */
 const DRIFT = 0.06, BEAT = 2.4;
-/** How far out each circle bursts, in ring radii: each its own, so the ring opens unevenly. */
-const BURST = Array.from({ length: DOTS }, (_, i) => 2.4 + ((i * 7) % 5) * 0.32);
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -121,25 +118,27 @@ export function Wheel() {
             now.e += (clamp01(y / EXIT) - now.e) * k;
             now.mid += (mid - now.mid) * k;
             now.live = true;
-            // the ring's own turn, a little faster while it bursts
-            now.spin += dt * DRIFT * (1 + now.e * 6);
+            // the ring's own turn
+            now.spin += dt * DRIFT;
             now.clock += dt;
             const e = now.e, eb = e * e * (3 - 2 * e);
             const L = layout(vw, vh, bar);
-            const rot = Math.PI * 0.45 + now.spin + eb * Math.PI * 0.6;
-            const cx = vw / 2, cy = now.mid;
+            const rot = Math.PI * 0.45 + now.spin + eb * Math.PI * 0.12;
+            // the step back: drawn in a little and lifted
+            const back = 1 - eb * 0.14;
+            const cx = vw / 2, cy = now.mid - eb * vh * 0.06;
             // which circle has the light: the one under the pointer, or the next one round every BEAT
-            const lit = e > 0.15 ? -1 : hover.current >= 0 ? hover.current : Math.floor(now.clock / BEAT) % DOTS;
+            const lit = e > 0.3 ? -1 : hover.current >= 0 ? hover.current : Math.floor(now.clock / BEAT) % DOTS;
             const ku = 1 - Math.exp(-dt / 0.35);
             for (let i = 0; i < DOTS; i++) {
                 const node = items.current[i], was = put[i];
                 if (!node) continue;
                 was.up += ((i === lit ? 1 : 0) - was.up) * (now.live ? ku : 1);
                 const a = rot - i * GAP;
-                const R = L.r1 * (1 + eb * (BURST[i] - 1));
-                const size = L.dot1 * (1 + was.up * 0.42) * (1 + eb * 1.6);
+                const R = L.r1 * back;
+                const size = L.dot1 * (1 + was.up * 0.42) * back;
                 const x = cx + R * Math.cos(a), yy = cy + R * Math.sin(a);
-                const op = 1 - clamp01((e - 0.6) / 0.4);
+                const op = 1 - eb * 0.55;
                 const shown = op > 0.004 && x + size / 2 > -8 && x - size / 2 < vw + 8 && yy + size / 2 > -8 && yy - size / 2 < vh + 8;
                 if (shown !== was.shown) { node.style.visibility = shown ? 'visible' : 'hidden'; was.shown = shown; }
                 if (!shown) continue;
@@ -152,13 +151,13 @@ export function Wheel() {
                 const live = was.up > 0.5;
                 if (live !== was.live) { node.classList.toggle('is-live', live); was.live = live; }
             }
-            // the words in the middle of the ring lift away as it bursts
+            // the words in the middle of the ring go with it
             if (centre.current) {
                 const c = centre.current.style, inside = (L.r1 - L.dot1 * 0.71) * 2;
                 const wide = Math.round(Math.min(300, inside * 0.84));
-                c.opacity = String(1 - clamp01(e * 2.4));
-                c.filter = e > 0.02 ? `blur(${(e * 10).toFixed(1)}px)` : '';
-                const ty = now.mid - e * 60;
+                c.opacity = String(1 - eb * 0.8);
+                c.transform = `translate(-50%, -50%) scale(${back.toFixed(4)})`;
+                const ty = cy;
                 if (Math.abs(ty - words.top) > 0.3) { c.top = `${ty.toFixed(1)}px`; words.top = ty; }
                 if (wide !== words.width) { c.width = `${wide}px`; centre.current.classList.toggle('is-tight', inside < 200); words.width = wide; }
             }
