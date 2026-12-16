@@ -18,6 +18,10 @@ const iOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.ma
 const safari = /Safari\//.test(ua) && !/Chrome|Chromium|Edg|OPR|Firefox|Android/.test(ua);
 const EXT = iOS || safari ? 'mp4' : 'webm';
 
+/** Where each kind's files are, under public/wardrobe/: a garment's loop, a product from every aisle
+ * built in Blender (gen/props/, 16 Dec 2026), a still. */
+const DIR = { garment: '', object: 'props/', still: 'products/' };
+
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(hover: hover) and (pointer: fine)');
 const phone = matchMedia(PHONE_QUERY);
@@ -79,7 +83,7 @@ export function startProps({ hero, looks, base }) {
         img.alt = '';
         img.decoding = 'async';
         img.draggable = false;
-        img.src = `${base}wardrobe/${spot.kind === 'still' ? 'products/' : ''}${spot.slug}.webp`;
+        img.src = `${base}wardrobe/${DIR[spot.kind] || ''}${spot.slug}.webp`;
         // a picture that does not come is left out, shadow and all, rather than shown broken
         const loaded = new Promise(resolve => {
             const done = ok => { fig.classList.remove('wait'); if (!ok) fig.classList.add('failed'); resolve(); };
@@ -92,7 +96,7 @@ export function startProps({ hero, looks, base }) {
         fig.append(shadow, img);
 
         let video = null;
-        if (spot.kind === 'garment') {
+        if (spot.kind === 'garment' || spot.kind === 'object') {
             video = document.createElement('video');
             video.muted = true;
             video.loop = true;
@@ -115,7 +119,7 @@ export function startProps({ hero, looks, base }) {
             if (!v) continue;
             if (play) {
                 // the loop is fetched the first time it is wanted, not before: it never holds up the splash
-                if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = `${base}wardrobe/${p.spot.slug}.${EXT}`; }
+                if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = `${base}wardrobe/${DIR[p.spot.kind] || ''}${p.spot.slug}.${EXT}`; }
                 if (v.paused) v.play().catch(() => {});
             } else if (!v.paused) v.pause();
         }

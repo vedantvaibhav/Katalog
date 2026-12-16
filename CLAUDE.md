@@ -39,6 +39,19 @@ and the C stay as placeholders. On this branch these override the rules below:
   handbag, phone, bottle, succulent) on the dot paper with a touch of green
   (`gen/sheets/journal-aisles-sheet.jpg`; the clothes-and-objects set before it is in
   `gen/journal-dots-green/`). The featured card's wide picture is still the phone from before.
+- **After the call, the owner's pass (16 Dec 2026)**: the top bar's K is a gradient, lime `#c8f25a`
+  into green `#169c4a` (the flat green was "horrendous"; `#mark-grad` in index.html, `<Mark gradient>`
+  in React, the favicon). Free audit has no icon. The hero: the box shorter, no sentence under the
+  line, the line on two lines ("Your store should / never clock out."), no glow (a flat studio, no
+  shadows under props), and packed after Ploy's hero: products from every aisle built in Blender
+  (`gen/props/build_props.py` models them from primitives; `encode.sh` renders a 4 s turn and encodes
+  it to `public/wardrobe/props/<slug>.webm|mp4|webp`; kind `object` in `src/home/layout.js`) with the
+  maxi and the trench, all behind the words and bouncing (`prop-bounce`). Every section has a CTA
+  (`.sec-cta`, the hero's ink pill). Watch, Make and Ship each show what they do (a page being
+  scanned with two notes, nine takes with one ringed, your photo against the take that beat it with
+  "Approve and ship"); the outcomes are SHEIN, Derby and Crafeed cards with a picture of what it took,
+  two more of the case's numbers and a link into it (all from `src/cases.js`); the night's log has the
+  headphones bouncing beside it.
 - Every page is white (`--paper #fff`; the owner, 16 Dec 2026: the home's white on every page), with
   light grey cards (`--fill #f3f3f0`); inside a colour panel cards are white. (Light grey `#f2f2ef`
   pages with white cards, after Ploy, came first.)

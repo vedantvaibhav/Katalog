@@ -17,7 +17,7 @@ import { mountDotField } from './dot-field.js';
 function Logo() {
     return (
         <a href="/" className="tb-logo" aria-label={`${NAME}, home`}>
-            <Mark className="tb-mark" />
+            <Mark className="tb-mark" gradient />
             <span className="tb-name">{NAME}</span>
         </a>
     );

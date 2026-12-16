@@ -58,7 +58,7 @@ a { color: inherit; }
 .brand { font-family: var(--display); font-weight: 400; letter-spacing: 0.01em; text-transform: uppercase; }
 
 /* ---- the hero: one screen of the studio gradient, the products floating in it ---------------- */
-#backdrop { position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 50%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 70%), var(--studio); }
+#backdrop { position: absolute; inset: 0; background: var(--studio); }   /* flat: no glow (the owner, 16 Dec 2026) */
 /* a still floats, bobbing and leaning a touch, its shadow breathing under it (the hero's props use these) */
 @keyframes still-float { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-2.4%) rotate(1.2deg); } }
 @keyframes still-shadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.86); opacity: 0.7; } }
@@ -144,7 +144,7 @@ a { color: inherit; }
    TopBar uses the same numbers) */
 /* padding, taken back by a negative margin so nothing moves, makes the logo 44px tall to a finger */
 .logo { display: inline-flex; align-items: center; gap: 10px; padding: 9px 12px 9px 0; margin: -9px -12px -9px 0; text-decoration: none; }
-.logo svg { flex: none; width: 26px; height: 26px; display: block; color: var(--orange); }
+.logo svg { flex: none; width: 26px; height: 26px; display: block; color: var(--orange); --mark-fill: url(#mark-grad); }
 .logo .name-mark { font: 500 16px/1 var(--text); letter-spacing: 0.02em; white-space: nowrap; }
 .logo { position: relative; }
 /* the K on hover: no move, no turn; a band of light runs across it (masked to the mark) */
@@ -181,7 +181,8 @@ body.menu-open #nav .nav-ic { display: none; }
 .rownav .nav-hi + .nav-go { margin-left: 2px; }
 .rownav a.nav-go { background: var(--ink); color: var(--white); }
 .rownav a.nav-go:hover { background: #000; }
-.rownav .nav-go .nav-ic { color: var(--lime); }
+.rownav .nav-go .nav-ic { display: none; }   /* Free audit: words only (the owner, 16 Dec 2026) */
+.rownav a.nav-go { padding: 0 18px; }
 .rownav a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 /* a narrow window (761 to 960px): the links closer, so the row still fits beside the logo */
 @media (max-width: 960px) { .rownav a { padding: 0 9px; } .rownav a.nav-pill { padding: 0 13px 0 11px; } }
@@ -230,10 +231,18 @@ body.menu-open #menu { display: block; position: fixed; z-index: 31; }
    page's edges, from under the top bar (--hero-top) to --edge above the window's foot. The white is
    the hero's own (it covers the footer waiting under the home, which a shadow round the box let
    through at its edges). The line and the button in the box's middle, the products round them */
-#hero { --hero-top: calc(18px + 26px + 18px + env(safe-area-inset-top, 0px)); position: relative; z-index: 1; box-sizing: border-box; height: calc(100svh - clamp(100px, 13svh, 128px)); min-height: 540px; padding: var(--hero-top) var(--edge) 0; background: var(--white); }
+#hero { --hero-top: calc(18px + 26px + 18px + env(safe-area-inset-top, 0px)); position: relative; z-index: 1; box-sizing: border-box; height: calc(100svh - clamp(150px, 21svh, 210px)); min-height: 480px; padding: var(--hero-top) var(--edge) 0; background: var(--white); }
 .studio-box { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(18px, 2vw, 26px); height: 100%; padding: 0 var(--edge); box-sizing: border-box; border-radius: 24px; overflow: hidden; isolation: isolate; }
 /* the products floating round the line (filled by the home's script): over the line, under the button */
-.hero-props { position: absolute; inset: 0; z-index: 2; pointer-events: none; container-type: size; }
+.hero-props { position: absolute; inset: 0; z-index: 0; pointer-events: none; container-type: size; }   /* behind the words: the box is packed, after Ploy's hero */
+.hero-props .shadow { display: none; }
+/* every prop in the hero bounces (the owner, 16 Dec 2026: "different bouncy elements"), each on its
+   own clock (--dur, --delay from props.js): up easing out, down easing in, a small squash where it turns */
+.hero-props .prop img, .hero-props .prop video { transform-origin: 50% 85%; animation: prop-bounce calc(var(--dur, 5s) * 0.52) var(--delay, 0s) infinite; }
+@keyframes prop-bounce {
+    0%, 100% { transform: translateY(0) scale(1.035, 0.965); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+    50% { transform: translateY(-7%) scale(0.99, 1.01); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+}
 /* a prop's height is a share of the box's height, but no more than the same share of 56% of its
    width: in a narrow or tall box (a tablet, a small window) the products shrink rather than spill */
 .hero-props .prop { height: min(calc(var(--h, 0.3) * 100cqh), calc(var(--h, 0.3) * 56cqw)); }
@@ -256,7 +265,7 @@ body.menu-open #menu { display: block; position: fixed; z-index: 31; }
 .prop video { opacity: 0; transition: opacity 0.25s; }
 .prop.playing video { opacity: 1; }
 .prop.playing img { opacity: 0; transition: opacity 0.25s 0.15s; }
-.hero-line { position: relative; z-index: 1; margin: 0; font: 400 clamp(56px, min(10.2vw, 15.5vh), 196px)/0.84 var(--display); letter-spacing: -0.004em; -webkit-text-stroke: 0.022em currentColor; paint-order: stroke fill; text-align: center; text-transform: uppercase; color: var(--ink); white-space: nowrap; pointer-events: none; transition: opacity 0.5s ease; }
+.hero-line { position: relative; z-index: 3; margin: 0; font: 400 clamp(56px, min(10.6vw, 16.5vh), 204px)/0.84 var(--display); letter-spacing: -0.004em; -webkit-text-stroke: 0.022em currentColor; paint-order: stroke fill; text-align: center; text-transform: uppercase; color: var(--ink); white-space: nowrap; pointer-events: none; transition: opacity 0.5s ease; }
 .hero-line i { font-style: normal; color: var(--ink); }
 /* split text: each word rises out of its own slot, one after another, as the loader wipes away */
 .hero-line .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0.06em 0.1em 0; margin: -0.06em -0.06em -0.1em 0; }
@@ -271,18 +280,18 @@ body:not(.loading) .hero-sub { opacity: 1; translate: none; }
 /* the second way in: a white pill beside the ink one */
 .hero-cta .cta-b { height: 48px; padding: 0 22px; border-radius: 999px; background: var(--white); color: var(--ink); transition: background 0.35s var(--ease); }
 .hero-cta .cta-b:hover { background: var(--paper); }
-.hero-cta a, .audit-go .cta-a { pointer-events: auto; display: inline-flex; align-items: center; box-sizing: border-box; font: 500 15px/1 var(--text); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+.hero-cta a, .audit-go .cta-a, .sec-cta .cta-a { pointer-events: auto; display: inline-flex; align-items: center; box-sizing: border-box; font: 500 15px/1 var(--text); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
 /* the audit: a near-black pill, an orange chip with the arrow. On hover it eases: the pill
    deepens, the chip slides on and the arrow inside it runs through and comes back round. The
    home's audit section (.audit-go) has the same button */
-:is(.hero-cta, .audit-go) .cta-a { gap: 14px; height: 48px; padding: 0 6px 0 22px; border-radius: 999px; background: var(--ink); color: var(--cream); box-shadow: none; transition: background 0.45s var(--ease), box-shadow 0.45s var(--ease), transform 0.45s var(--ease); }
-:is(.hero-cta, .audit-go) .cta-a .chip { position: relative; display: grid; place-items: center; width: 36px; height: 36px; overflow: hidden; border-radius: 50%; background: var(--lime); color: var(--ink); transition: transform 0.45s var(--ease); }
-:is(.hero-cta, .audit-go) .cta-a .chip svg { width: 14px; height: 12px; transition: transform 0.45s var(--ease); }
-:is(.hero-cta, .audit-go) .cta-a:hover { background: #000; transform: translateY(-1px); }
-:is(.hero-cta, .audit-go) .cta-a:hover .chip { transform: translateX(4px); }
-:is(.hero-cta, .audit-go) .cta-a:hover .chip svg { animation: run-through 0.55s var(--ease); }
+:is(.hero-cta, .audit-go, .sec-cta) .cta-a { gap: 14px; height: 48px; padding: 0 6px 0 22px; border-radius: 999px; background: var(--ink); color: var(--cream); box-shadow: none; transition: background 0.45s var(--ease), box-shadow 0.45s var(--ease), transform 0.45s var(--ease); }
+:is(.hero-cta, .audit-go, .sec-cta) .cta-a .chip { position: relative; display: grid; place-items: center; width: 36px; height: 36px; overflow: hidden; border-radius: 50%; background: var(--lime); color: var(--ink); transition: transform 0.45s var(--ease); }
+:is(.hero-cta, .audit-go, .sec-cta) .cta-a .chip svg { width: 14px; height: 12px; transition: transform 0.45s var(--ease); }
+:is(.hero-cta, .audit-go, .sec-cta) .cta-a:hover { background: #000; transform: translateY(-1px); }
+:is(.hero-cta, .audit-go, .sec-cta) .cta-a:hover .chip { transform: translateX(4px); }
+:is(.hero-cta, .audit-go, .sec-cta) .cta-a:hover .chip svg { animation: run-through 0.55s var(--ease); }
 @keyframes run-through { 45% { transform: translateX(150%); } 46% { transform: translateX(-150%); } 100% { transform: none; } }
-.hero-cta a:focus-visible, .audit-go .cta-a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.hero-cta a:focus-visible, .audit-go .cta-a:focus-visible, .sec-cta .cta-a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* ---- pages: one white sheet, laid out after zypsy.com (the owner's reference, 1 Dec 2026).
    It comes up over the home quickly, and drops away again ------------------------------------ */
@@ -605,6 +614,85 @@ form.sent .thanks { display: block; }
 .steps.three .step-name { font: 400 clamp(32px, 2.8vw, 44px)/0.9 var(--display); letter-spacing: 0.004em; text-transform: uppercase; }
 .steps.three .step-line { font-size: 16px; }
 
+/* every section's way on (the owner, 16 Dec 2026: "everything has a CTA"): the hero's ink pill, under
+   the intro's line */
+.sec-cta { margin: 18px 0 0; }
+.intro .aside .sec-cta { margin-top: 18px; }
+.brands-go { margin: 20px 0 0; text-align: center; }
+.sample-tag { margin: 14px 0 0; }
+
+/* the moves' pictures: what each move does, drawn small (a sample) */
+.viz { position: relative; height: clamp(190px, 16vw, 230px); margin: -4px -4px 10px; border-radius: 10px; background: var(--fill); overflow: hidden; }
+.viz img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Watch: a product page, a scan running down it, two notes it found */
+.vw-page { position: absolute; left: 10%; right: 10%; top: 14%; bottom: 14%; display: grid; grid-template-columns: 44% 1fr; gap: 10px; padding: 10px; border-radius: 10px; background: var(--white); box-shadow: 0 1px 2px rgba(20, 20, 20, 0.05); overflow: hidden; }
+.vw-pic { border-radius: 6px; background: #eef3e0; overflow: hidden; }
+.vw-pic img { padding: 6%; box-sizing: border-box; }
+.vw-lines { display: flex; flex-direction: column; gap: 7px; padding-top: 6px; }
+.vw-lines i { display: block; height: 7px; border-radius: 999px; background: #e6e5e1; }
+.vw-lines i:nth-child(2) { width: 70%; }
+.vw-lines .vw-price { width: auto; height: auto; background: none; font: 600 15px/1 var(--text); font-style: normal; color: var(--ink); }
+.vw-lines .vw-buy { height: 20px; margin-top: auto; background: var(--ink); }
+.vw-scan { position: absolute; left: 0; right: 0; top: 0; height: 30%; background: linear-gradient(180deg, rgba(34, 197, 94, 0), rgba(34, 197, 94, 0.16)); border-bottom: 2px solid var(--green); animation: vw-scan 3.2s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes vw-scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(340%); } }
+.vw-alert { position: absolute; display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px 6px; border-radius: 999px; background: var(--white); box-shadow: 0 4px 14px rgba(20, 20, 20, 0.08); font: 500 12px/1 var(--text); color: var(--ink); white-space: nowrap; animation: vw-pop 3.2s var(--ease) infinite; }
+.vw-alert i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+.vw-alert.a1 { right: 5%; top: 8%; }
+.vw-alert.a2 { left: 5%; bottom: 8%; animation-delay: 1.1s; }
+@keyframes vw-pop { 0%, 18% { opacity: 0; transform: translateY(6px) scale(0.96); } 28%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+/* Make: nine takes of one product, each set differently, one ringed */
+.vm-grid { position: absolute; inset: 12px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.vm-grid li { position: relative; border-radius: 6px; background: var(--bg); overflow: hidden; animation: vm-in 4.8s var(--ease) infinite; animation-delay: calc(var(--n, 0) * 90ms); }
+.vm-grid li img { padding: 6%; box-sizing: border-box; rotate: var(--r); }
+.vm-grid li:nth-child(1) { --n: 0; } .vm-grid li:nth-child(2) { --n: 1; } .vm-grid li:nth-child(3) { --n: 2; } .vm-grid li:nth-child(4) { --n: 3; } .vm-grid li:nth-child(5) { --n: 4; } .vm-grid li:nth-child(6) { --n: 5; } .vm-grid li:nth-child(7) { --n: 6; } .vm-grid li:nth-child(8) { --n: 7; } .vm-grid li:nth-child(9) { --n: 8; }
+.vm-grid li.won { box-shadow: inset 0 0 0 2px var(--green-ink); }
+@keyframes vm-in { 0% { opacity: 0; transform: scale(0.85); } 12%, 100% { opacity: 1; transform: none; } }
+/* Ship: your photo against the take that beat it, and the approval */
+.viz-ship { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 0 14px; }
+.vs-row { display: grid; grid-template-columns: 38px 72px 1fr 38px; align-items: center; gap: 10px; padding: 7px 10px 7px 7px; border-radius: 10px; background: var(--white); }
+.vs-pic { width: 38px; height: 38px; border-radius: 6px; background: var(--fill); overflow: hidden; }
+.vs-take { background: #dcf78a; }
+.vs-pic img { padding: 8%; box-sizing: border-box; }
+.vs-name { font: 500 13px/1.2 var(--text); color: var(--ink); }
+.vs-row b { height: 8px; border-radius: 999px; background: #e1e0db; width: var(--w); animation: vs-grow 3.6s var(--ease) infinite; transform-origin: left; }
+.vs-row.win b { background: var(--green); }
+.vs-row em { font: 600 13px/1 var(--text); font-style: normal; color: var(--ink); text-align: right; }
+.vs-row.win { box-shadow: inset 0 0 0 2px var(--green-ink); }
+@keyframes vs-grow { 0% { transform: scaleX(0); } 30%, 100% { transform: none; } }
+.vs-btn { align-self: flex-end; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px 0 11px; border-radius: 999px; background: var(--ink); color: var(--white); font: 500 13px/1 var(--text); }
+.vs-btn svg { width: 15px; height: 15px; color: var(--lime); }
+
+/* the outcomes: a case's number, a picture of what it took, two more numbers, the way in */
+.nums.three .num { gap: 0; }
+.nums.three .num-who { order: -1; margin: 0 0 14px; font: 500 12px/1 var(--text); color: var(--ink); }
+.nums.three .num-who::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--green); vertical-align: 1px; }
+.nv { display: flex; flex-direction: column; gap: 8px; margin: 20px 0 0; padding: 14px; border-radius: 10px; background: var(--fill); }
+.nv > span { font: 400 13px/1.3 var(--text); color: var(--quiet); }
+.nv-tiles { display: grid; grid-template-columns: repeat(5, 1fr); align-items: start; gap: 6px; }
+.nv-tiles img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 8%; box-sizing: border-box; border-radius: 6px; background: var(--white); }
+.nv-tiles > span { grid-column: 1 / -1; }
+.nv-bars > div { display: grid; grid-template-columns: 56px 1fr 54px; align-items: center; gap: 10px; }
+.nv-bars > div span { font: 500 12px/1 var(--text); color: var(--ink); }
+.nv-bars b { height: 10px; width: var(--w); border-radius: 999px; background: #d9d8d3; }
+.nv-bars .win b { background: var(--green); }
+.nv-bars em { font: 600 13px/1 var(--text); font-style: normal; color: var(--ink); text-align: right; }
+.nv-climb ol { display: flex; align-items: flex-end; gap: 5px; height: 64px; margin: 0; padding: 0; list-style: none; }
+.nv-climb li { flex: 1; height: var(--h); border-radius: 3px 3px 1px 1px; background: #d9d8d3; }
+.nv-climb li:last-child { background: var(--green); }
+.num-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 0; }
+.num-mini div { min-width: 0; }
+.num-mini dt { font: 400 30px/0.95 var(--display); color: var(--ink); }
+.num-mini dd { margin: 4px 0 0; font: 400 13px/1.35 var(--text); color: var(--body); }
+.num-go { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--hair); font: 500 14px/1.3 var(--text); color: var(--ink); text-decoration: none; }
+.num-go span { display: inline-block; transition: transform 0.35s var(--ease); }
+.num-go:hover span { transform: translateX(4px); color: var(--green-ink); }
+
+/* a night's work: one big product behind the log, bouncing (Ploy's night has its inflatable) */
+.night { position: relative; overflow: hidden; }
+.night-copy, .log { position: relative; z-index: 1; }
+.night-prop { position: absolute; left: 31%; bottom: -16%; width: min(26%, 360px); margin: 0; rotate: -12deg; pointer-events: none; }
+.night-prop img { display: block; width: 100%; height: auto; transform-origin: 50% 85%; animation: prop-bounce 2.8s infinite; }
+
 /* a night's work: the words on the left, the log on the right, its cards rising in one by one */
 .night { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
 .night-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
@@ -708,8 +796,8 @@ body.on-contact #page .band { display: none; }
     #nav { display: none; }
     /* the front door on a phone: the line over the garment, the two links at the foot */
     /* three lines at most here too (it ran to four at 8.4vw): smaller, and balanced */
-    #hero { height: calc(100svh - 96px); min-height: 500px; }
-    .hero-line { font-size: clamp(40px, 11.6vw, 76px); white-space: normal; text-wrap: balance; }
+    #hero { height: calc(100svh - 150px); min-height: 460px; }
+    .hero-line { font-size: clamp(30px, 13.4vw, 68px); }   /* two lines, as on wide screens */
     /* a phone's box is tall: its products are sized by its height, the width cap let well out */
     .hero-props .prop { height: min(calc(var(--h, 0.3) * 100cqh), calc(var(--h, 0.3) * 130cqw)); }
     .hero-sub { max-width: 30ch; font-size: 15px; }
@@ -782,7 +870,7 @@ body.on-contact #page .band { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .send:hover .chip svg, .send:focus-visible .chip svg, .cta-pill:hover .chip svg, .cta-pill:focus-visible .chip svg, :is(.hero-cta, .audit-go) .cta-a:hover .chip svg { animation: none; }
+    .send:hover .chip svg, .send:focus-visible .chip svg, .cta-pill:hover .chip svg, .cta-pill:focus-visible .chip svg, :is(.hero-cta, .audit-go, .sec-cta) .cta-a:hover .chip svg { animation: none; }
     *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation: none !important; }
 }
 

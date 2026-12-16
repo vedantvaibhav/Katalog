@@ -11,27 +11,41 @@
 // they may overlap each other's edges and the words' corners a little without the product itself
 // coming near the words (the overlap check trims a frame to its product first).
 //
-// Only the garments rendered in Blender (the owner, 16 Dec 2026: "use the 3Ds we built before. Less
-// of these"), four of them, the two big ones at the sides. The ones with orange in them (the bomber's
-// old K, the hood puffer's lining) are left out: the accent is green now.
+// The garments rendered in Blender (the owner, 16 Dec 2026: "use the 3Ds we built before. Less of
+// these"); the ones with orange in them (the bomber's old K, the hood puffer's lining) are left out.
 
-/** @typedef {{ slug: string, kind: 'still'|'garment', x: number, y: number, h: number, depth: number, rot?: number }} Spot */
+/** @typedef {{ slug: string, kind: 'still'|'garment'|'object', x: number, y: number, h: number, depth: number, rot?: number }} Spot */
 
-/** Wide screens: the garment loop at the left, six products round the words. @type {Spot[]} */
+// After the call (16 Dec 2026) the box is shorter and the line two lines, and the owner asked to
+// move "a little bit away from just fashion": two garments at the sides, and round them products
+// from every aisle built in Blender (gen/props/: kind 'object'), all bouncing.
+
+/** Wide screens: packed, after Ploy's hero (the owner: "not looking packed like that"). The big
+ * ones sit behind the words and run off the box's edges; the words and buttons sit over them. @type {Spot[]} */
 export const HERO_WIDE = [
-    { slug: 'maxi-dress', kind: 'garment', x: 0.105, y: 0.68, h: 0.52, depth: 1 },
-    { slug: 'trench', kind: 'garment', x: 0.895, y: 0.68, h: 0.52, depth: 0.9 },
-    { slug: 'puffer-gloss', kind: 'garment', x: 0.1, y: 0.2, h: 0.3, depth: 0.4 },
-    { slug: 'satin-dress', kind: 'garment', x: 0.9, y: 0.2, h: 0.3, depth: 0.35 },
+    { slug: 'maxi-dress', kind: 'garment', x: 0.05, y: 0.74, h: 0.66, depth: 1 },
+    { slug: 'trench', kind: 'garment', x: 0.955, y: 0.72, h: 0.66, depth: 0.95 },
+    { slug: 'protein', kind: 'object', x: 0.2, y: 0.3, h: 0.44, depth: 0.5, rot: -8 },
+    { slug: 'headphones', kind: 'object', x: 0.81, y: 0.28, h: 0.46, depth: 0.55, rot: 10 },
+    { slug: 'lipstick', kind: 'object', x: 0.055, y: 0.18, h: 0.34, depth: 0.7, rot: -14 },
+    { slug: 'perfume', kind: 'object', x: 0.955, y: 0.12, h: 0.3, depth: 0.65, rot: 10 },
+    { slug: 'watch', kind: 'object', x: 0.39, y: 0.08, h: 0.24, depth: 0.3, rot: -12 },
+    { slug: 'ring', kind: 'object', x: 0.6, y: 0.07, h: 0.24, depth: 0.35, rot: 14 },
+    { slug: 'serum', kind: 'object', x: 0.3, y: 0.88, h: 0.34, depth: 0.8, rot: 8 },
+    { slug: 'phone', kind: 'object', x: 0.7, y: 0.88, h: 0.38, depth: 0.85, rot: -10 },
 ];
 
-/** Phones, and any window 3:4 or taller: four products in the box's corners, the words in its
- * middle. @type {Spot[]} */
+/** Phones, and any window 3:4 or taller: three across the top, three across the foot, the words in
+ * the middle. @type {Spot[]} */
 export const HERO_PHONE = [
-    { slug: 'puffer-gloss', kind: 'garment', x: 0.25, y: 0.12, h: 0.2, depth: 0.8 },
-    { slug: 'satin-dress', kind: 'garment', x: 0.76, y: 0.12, h: 0.2, depth: 0.4 },
-    { slug: 'trench', kind: 'garment', x: 0.75, y: 0.87, h: 0.22, depth: 0.9 },
-    { slug: 'maxi-dress', kind: 'garment', x: 0.25, y: 0.87, h: 0.22, depth: 0.55 },
+    { slug: 'lipstick', kind: 'object', x: 0.12, y: 0.12, h: 0.24, depth: 0.6, rot: -14 },
+    { slug: 'ring', kind: 'object', x: 0.47, y: 0.08, h: 0.17, depth: 0.4, rot: 12 },
+    { slug: 'headphones', kind: 'object', x: 0.84, y: 0.17, h: 0.24, depth: 0.55, rot: 10 },
+    { slug: 'protein', kind: 'object', x: 0.12, y: 0.31, h: 0.15, depth: 0.35, rot: -8 },
+    { slug: 'serum', kind: 'object', x: 0.85, y: 0.66, h: 0.2, depth: 0.45, rot: 8 },
+    { slug: 'perfume', kind: 'object', x: 0.15, y: 0.88, h: 0.24, depth: 0.7, rot: -8 },
+    { slug: 'phone', kind: 'object', x: 0.5, y: 0.94, h: 0.2, depth: 0.5 },
+    { slug: 'trench', kind: 'garment', x: 0.88, y: 0.9, h: 0.3, depth: 0.9 },
 ];
 
 /** The phone layout's rule, the same as site.css's and the rest of the site's. */
