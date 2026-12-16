@@ -139,6 +139,12 @@ and the C stay as placeholders. On this branch these override the rules below:
   favicon `public/brand/ktlg-mark.svg` had been an empty file since efd1770; it is the K in that
   gradient again (`?v=k2`). The studio's background is smoothed: eased gradients with many stops
   and a soft-light grain over them, so no bands show.
+- **Page changes are a plain cut (the owner, 17 Dec 2026: "quicker, simple cut")**: this replaces the
+  fade above. No view transition (`@view-transition { navigation: none; }`), `page-slide.head.js`
+  returns at once, and the sheets over the home appear and go with no animation (`WAVE`, `LEAVE`,
+  `SWAP` 0). The home's links now start where every page's do (131px at 1440 wide; `#nav` left is
+  `--edge + 96.2px`, the pages' `.tb-nav`/`.top nav` no margin: about 32px from "KTLG" to "Work"
+  after "too much gap"), so the bar does not jump between pages.
 - Every page is white (`--paper #fff`; the owner, 16 Dec 2026: the home's white on every page), with
   light grey cards (`--fill #f3f3f0`); inside a colour panel cards are white. (Light grey `#f2f2ef`
   pages with white cards, after Ploy, came first.)

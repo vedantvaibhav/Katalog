@@ -10,7 +10,9 @@
       sinks back a little under the new one.
    2. Everywhere else (the app's own browser pane, Firefox, older Safari), page-slide.head.js marks
       <html> and the page slides itself in over the colour of the page you came from. */
-@view-transition { navigation: auto; }
+/* since 17 Dec 2026 a page change is a plain cut (the owner: "quicker, simple cut"): the browser is not
+   asked to animate between documents, and page-slide.head.js does nothing. The rules below are kept, unused */
+@view-transition { navigation: none; }
 ::view-transition-group(root) { animation-duration: 0.7s; }
 ::view-transition-old(root) { mix-blend-mode: normal; z-index: 0; animation: vt-under 0.7s cubic-bezier(.45, 0, .2, 1) both; }
 ::view-transition-new(root) { mix-blend-mode: normal; z-index: 1; box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.16); animation: vt-slide 0.7s cubic-bezier(.22, 1, .36, 1) both; }

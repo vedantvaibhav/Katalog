@@ -18,12 +18,12 @@ import { footSnap } from './shared/foot-snap.js';
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
 
-/** How long a page takes to fade out before the next fades in: `.scroller` in site.css. */
-const SWAP = 250;
-/** How long the sheet takes to fade away, going home: `home-rising` in site.css. */
-const LEAVE = 500;
-/** How long the sheet takes to fade in over the home page: `sheet-fade-in` in site.css. */
-const WAVE = 500;
+/** Between two sheets: a plain cut. */
+const SWAP = 0;
+/** Going home: a plain cut (`home-rising` in site.css). */
+const LEAVE = 0;
+/** Over the home page: a plain cut. */
+const WAVE = 0;
 /** How long what is in view on a page reached from another stays plain: until it has been seen. */
 const PLAIN = 400;
 // what a sheet covers is made inert, so Tab and Shift+Tab stay in the sheet and focus cannot
