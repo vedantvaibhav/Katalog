@@ -62,22 +62,28 @@ and the C stay as placeholders. On this branch these override the rules below:
   headphones bouncing beside it.
 - **The owner's pass after that (16 Dec 2026, Lusion's hero as the reference, "the 3D thing, and then
   I can play around it")**: the hero is a **real-time three.js scene** (`src/home/hero3d.js`, loaded
-  only with WebGL2 and no reduced motion, `src/home/webgl.js`; otherwise the old looped videos,
-  `startProps`). Then the owner: "do exactly what Lusion does… pick one shape, do it nicely" (Lusion
-  piles one shape, a six-armed pipe joint, in three finishes). Ours is **one shape, the K** (the
-  logo's path, read from `#mark` in index.html, extruded thick with a rounded bevel), 38 on wide
-  screens and 22 on phones, in glossy green `#22c55e`, glossy ink and soft white (Neutral tone
-  mapping: AgX turned the green pastel). All are drawn to a line across the box and pile up round
-  the words: the headline and its buttons are a soft wall the Ks slide off, so the words stay
-  readable. They knock into each other and tumble; the pointer is a big unseen ball that ploughs
-  through the pile; a click throws everything near it. They shade each other (one shadow-casting
-  key light, no floor). The products tried first in the hero (Blender GLBs in
-  `public/models/props/`) are no longer loaded. `window.__hero3d` in dev.
-  **"A team that never sleeps."** is now a dark night panel (`.night-shift`, `src/home/night.js`):
-  a clock runs 11 PM → 8 AM in 10 s once it is on screen, a moon crosses the night to a lime sun, each
-  line of the log lights up as its time passes, three counts climb (pages watched, takes made, tests
-  run), the 7:55 AM winner comes up in lime, it holds 5 s and runs again; twinkling dots behind;
-  reduced motion shows the morning. The bouncing headphones left it. The last orange on the site was
+  in the background only with WebGL2 and no reduced motion, `src/home/webgl.js`; nothing waits for
+  it, the splash 2.5 s at most; otherwise the old looped videos, `startProps`). A pile of one shape
+  (the K) came between; then the owner: "reverse engineer the first part… their whole physics…
+  make a bunch of products… keep the text outside like Lusion". So: **the words sit above the box**
+  (`.hero-head`: the line on the left, the two pills at the right, level with its foot; stacked on
+  phones) and **the box is only for playing**: 48 products on wide screens (six each of the eight
+  Blender GLBs in `public/models/props/`), 24 on phones, each a **Rapier rigid body** colliding by a
+  convex hull of its own model (`@dimforge/rapier3d-compat`), no gravity, pulled to a line across
+  the box so they heap up and fill it; the pointer is a solid kinematic ball that ploughs through
+  with real contacts; a click throws everything near it. Walls in front and behind keep the heap
+  shallow. Neutral tone mapping, one shadow-casting key light (desktop). Lusion's own site runs its
+  own physics code; ours copies the behaviour, not their code. `window.__hero3d` in dev.
+  **"A team that never sleeps."** (the owner: no clock, nothing that looks like dummy data, our
+  colour, a plain background, and on the right "a story video playing in 2D" like the loop's
+  scenes) is a flat lime panel: the words and the CTA on the left, and on the right a short film
+  (`src/home/night.js`, styles `.nf-*` in site.css): six scenes of 4.6 s on our dot grid (reads
+  every page; a rival cuts a price; new takes of your best seller; a title rewritten letter by
+  letter; the size guide lifted above the fold; a take beats your photo, approved and shipped),
+  a bar for each along the top (a tap plays it), the time and line in an ink pill at the foot. It
+  plays while on screen, from the first scene; with reduced motion each scene shows its end.
+  **No "A sample, not client data." on the home** any more (the owner: "this is gonna go live").
+  The last orange on the site was
   `public/work/variations/v01.jpg` (the orange studio, now the lime studio, recoloured round a person
   mask) and `v14.jpg`'s dots (green); the originals are in `gen/variations-orange/`. /loop's ring sits
   still on landing (no shadow, no hover); the scroll zooms and swings it left, then hands over to the

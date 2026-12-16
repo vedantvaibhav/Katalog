@@ -42,8 +42,20 @@ try {
 // after lusion.co, 16 Dec 2026); without, the rendered loops float as before.
 const heroEl = document.getElementById('hero');
 const play = !matchMedia('(prefers-reduced-motion: reduce)').matches && webglOK();
+// The 3D hero (three.js, Rapier and the models: about 1 MB) loads in the background: nothing on the
+// page waits for it, and the splash waits 2.5s at most.
+let hero3d = null, coveredNow = false;
+const heroP = play
+    ? import('./home/hero3d.js')
+        .then((m) => m.startHero3D({ hero: heroEl, base }))
+        .then((h) => { hero3d = h; h.pause(coveredNow); return h; })
+        .catch((err) => { console.error(err); return null; })
+    : null;
 const props = play
-    ? (await import('./home/hero3d.js')).startHero3D({ hero: heroEl, base })
+    ? {
+        ready: (onProgress) => Promise.race([heroP.then((h) => h?.ready(onProgress)), new Promise((r) => setTimeout(r, 2500))]),
+        pause: (c) => { coveredNow = !!c; hero3d?.pause(c); },
+    }
     : startProps({ hero: heroEl, looks, base });
 
 // The loading screen is a splash, once a visit. After that (coming back from /loop, a reload) the
