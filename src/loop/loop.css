@@ -221,5 +221,3 @@ html.lenis, html.lenis body { height: auto; }
 
 /* under an intro: the same on /what-we-do (kept here rather than as a Tailwind utility: the dev server's Tailwind only knows the classes its content list had when it started) */
 .lp-mt-12 { margin-top: clamp(40px, 4.4vw, 64px); }
-.lp-ring-dot { box-shadow: 0 1px 2px rgba(20, 20, 20, 0.04); transition: box-shadow 0.4s var(--ease); }
-.lp-ring-dot.is-live { box-shadow: 0 10px 30px rgba(20, 20, 20, 0.12); }

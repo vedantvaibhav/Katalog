@@ -1,25 +1,38 @@
 // The opening of /loop, after offmenu.design (the owner's reference, 1 Dec 2026): the loop as a
-// ring of round scenes (Scenes.jsx), twelve circles, each stage twice, round the opening words.
+// wheel. Six stages tell the whole idea (one product, a goal, the pictures, the checks, the test,
+// the memory), each a round scene and ONE line (the owner, 2 Dec 2026: "only one text per stage").
 //
-// 16 Dec 2026, the owner: "when I scroll, I don't think we should explain all the loops. It should
-// just move away to the section below, so you can do some nice things on the loop image." So the
-// stage-by-stage wheel (the swing out, one line a stage, the arrows, the picture handed down into
-// the board) is gone. What is left:
-//   on landing  the ring turns slowly on its own, and one circle at a time swells and plays its
-//               scene, going round; a pointer on a circle swells and plays that one instead
-//   scrolling   the ring steps back a little (it draws in, lifts and fades, keeping its shape; the
-//               owner: "it should not burst. It should move a little away, and then the whole thing
-//               should start"), and the page carries it off as the board comes up and starts.
-// As before, the scroll only sets a target and the ring glides to it on its own clock (an
-// exponential ease, time constant 0.45 s). The board no longer takes a picture from the wheel
-// (hand.el stays null), so its control simply appears in place.
+// 16 Dec 2026, the owner: no waiting for the stages "to run one by one". The ring sits still on
+// landing (no turning on its own, nothing lit); the scroll zooms it in and swings it out as before,
+// turning it as it goes so the last stage lands in place, and after a short hold its picture goes
+// down into the board as before. No line on the left and no arrows: the stages are not explained.
+//
+// 1 The ring. The scenes sit twice round a ring, the opening words small in its centre ("bring
+//   back the text in the centre, and the whole loop goes all around it"), and the ring turns as
+//   you scroll. Each circle is a still of its stage (Scenes.jsx). The ring is sized and placed so
+//   that all twelve circles are inside the screen on landing, under the top bar ("all the items
+//   visible properly"): it sits in the middle of what is left under the bar, and settles to the
+//   middle of the screen once the bar has scrolled away.
+// 2 The six stages. The ring swings out into a wheel far bigger than the screen, its middle off to
+//   the right, so one stage at a time sits right of centre, big and playing its scene, while its
+//   line sits on the left, clear of every circle: the neighbours pass above and below on the right
+//   only. Arrows under the line step through. On phones the circle is above and the line below it.
+// 3 The hand-over. Once the last stage has held, one picture, the winner on the last scene's
+//   shelf, leaves it and goes down the page into the board, which follows directly: it lands in
+//   the middle of the board, the control the board starts from (hand.js; Board.jsx draws the
+//   picture). The line and the other circles fade; the circle itself stays and leaves with the page.
+//
+// As on offmenu.design, the wheel does not follow the scroll one-to-one. Where the page is
+// scrolled to sets a target (a turn of the ring, how far it has swung out, which stage is in
+// place, how far the picture has gone), and the wheel glides to it on its own clock: an
+// exponential ease, time constant 0.45 s. So each stage holds while you scroll, then slides.
 //
 // Reduced motion gets the six stages as a still grid.
 import { useEffect, useRef } from 'react';
 import { useStill } from './fx.jsx';
 import { Scene } from './Scenes.jsx';
 import { usePics } from './pics.js';
-import { hand } from './hand.js';
+import { hand, DROP } from './hand.js';
 
 // The words follow the owner's positioning (2 Dec 2026): the brand's own pictures are the control,
 // respected; we make variations, test them against it, and one ships only if it beats it. Never
@@ -39,25 +52,42 @@ const GAP = (Math.PI * 2) / DOTS;
 /** A scene is drawn in a box this wide (Scenes.jsx) and scaled to its circle. */
 const BOX = 400;
 
-/** How long the ring is held, in viewport heights, and how much scrolling its step back takes. */
-const HOLD = 0.2, EXIT = 0.55;
-/** How quickly the ring catches up with its target: the time constant of the ease, in seconds
+// The scroll, in viewport heights: the ring turning, the swing out, one stage a step, the last
+// stage's hold, then DROP (hand.js) while the picture sets off for the board and the line fades
+const SWING = 1.1, HOLD = 0.35;
+/** How quickly the wheel catches up with its target: the time constant of the ease, in seconds
  * (offmenu.design's, measured: ~0.45). */
 const TAU = 0.45;
-/** The ring's own turn, radians a second, and how long each circle holds the light, seconds. */
-const DRIFT = 0.06, BEAT = 2.4;
+const LAST = SWING;
+const TALL = LAST + HOLD + DROP;
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp01 = (t) => Math.max(0, Math.min(1, t));
+/** The angle between two angles, -PI..PI. */
+const diff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 
-/** The ring, for a viewport and the height of the top bar above the scene: it fits, circles and
- * all, in the height left under the top bar on landing, 12px clear. */
+/** Where things go, for a viewport and the height of the top bar above the scene: the ring
+ * (phase 1), the wheel (phase 2), the words. */
 function layout(vw, vh, bar) {
+    const small = vw < 768;     // Tailwind's md, so the ring and its words switch layout together
+    // the ring, circles and all, fits the height left under the top bar on landing, 12px clear
     const room = Math.max(220, vh - bar - 24);
-    if (vw < 768) return { r1: Math.min(vw * 0.395, (room - 50) / 2), dot1: 50 };
+    if (small) {
+        // (small circles on a wide ring, so the words have the most room the screen's width allows)
+        const r1 = Math.min(vw * 0.395, (room - 50) / 2);
+        const big = Math.min(vw * 0.62, vh * 0.34);
+        // the circle and the words under it (about 270px) sit as one block in the middle of the screen
+        const ay = Math.max(20, (vh - (big + 18 + 270)) / 2) + big / 2;
+        return { small, r1, dot1: 50, big1: 60, r2: vh * 0.78, ax: vw / 2, ay, dot2: Math.min(112, vh * 0.15), big, textTop: ay + big / 2 + 18 };
+    }
+    // the stage in place sits right of centre (its middle at 66% of the width) and the wheel's middle
+    // further right still, so the neighbours pass above and below it on the right only; the line
+    // sits on the left (columns 1-5), clear of every circle
+    const big = Math.min(vh * 0.6, vw * 0.36, 560);
     const dot1 = Math.max(56, Math.min(108, room * 0.15));
-    return { r1: Math.min(Math.min(vw, vh) * 0.37, (room - dot1) / 2), dot1 };
+    const r1 = Math.min(Math.min(vw, vh) * 0.37, (room - dot1) / 2);
+    return { small, r1, dot1, big1: Math.min(132, dot1 * 1.22), r2: vh * 1.05, ax: vw * 0.66, ay: vh / 2, dot2: Math.min(280, vh * 0.32), big };
 }
 
 function Still() {
@@ -89,17 +119,15 @@ export function Wheel() {
     const stage = useRef(null);
     const items = useRef([]);
     const centre = useRef(null);
-    /** The circle under the pointer, if any: it takes the light from the one going round. */
-    const hover = useRef(-1);
 
     useEffect(() => {
         if (reduce) return;
-        hand.el = null;     // nothing is handed down to the board any more
         let raf = 0, last = 0;
-        // where the ring is now: its own turn, how far it has burst (0 a ring, 1 gone), its middle
-        const now = { spin: 0, e: 0, mid: 0, live: false, clock: 0 };
-        // each circle: how swollen it is (0..1), and what it was last given
-        const put = Array.from({ length: DOTS }, () => ({ up: 0, shown: null, live: false, op: -1 }));
+        // where the wheel is now: its turn, how far it has swung out (0 a ring, 1 a great wheel),
+        // how far the picture has gone into the board (0 on the shelf, 1 there), and the ring's height
+        const now = { rot: 0, swing: 0, out: 0, mid: 0, live: false };
+        // what each circle was last given, so a frame only writes what has changed
+        const put = Array.from({ length: DOTS }, () => ({ shown: null, live: false, given: false, op: -1 }));
         const words = { top: -1, width: -1 };
         const frame = (t) => {
             raf = requestAnimationFrame(frame);
@@ -110,55 +138,76 @@ export function Wheel() {
             const vw = window.innerWidth;
             const top = el.getBoundingClientRect().top;
             const vh = box.offsetHeight || window.innerHeight;
-            if (top > vh || top < -(HOLD + 1.1) * vh) { now.live = false; return; }
-            const y = Math.max(0, -top) / vh;
-            const bar = Math.max(0, top + window.scrollY);
+            // off screen: nothing to draw (Board.jsx keeps track of the picture on its way: hand.js)
+            if (top > vh || top < -(TALL + 1.1) * vh) { now.live = false; return; }
+            const y = Math.max(0, -top) / vh;                     // how far in, in viewport heights
+            const bar = Math.max(0, top + window.scrollY);        // the top bar's height: what is above the scene on landing
+
+            // the target: still until the scroll starts; then it zooms in and swings out, turning so
+            // the last stage comes into place
+            const swing = ease(clamp01(y / SWING));
+            let rot = Math.PI + swing * (N - 1) * GAP;
+            const out = clamp01((y - LAST - HOLD) / (DROP * 0.9));
+            // the ring's middle: the middle of what shows of the scene (under the top bar on landing,
+            // the whole screen once the bar has gone)
             const mid = (vh - Math.max(0, top)) / 2;
+            // the wheel glides there on its own clock (and jumps there when it first comes on screen)
             const k = now.live ? 1 - Math.exp(-dt / TAU) : 1;
-            now.e += (clamp01(y / EXIT) - now.e) * k;
+            now.rot += (rot - now.rot) * k;
+            now.swing += (swing - now.swing) * k;
+            now.out += (out - now.out) * k;
             now.mid += (mid - now.mid) * k;
             now.live = true;
-            // the ring's own turn
-            now.spin += dt * DRIFT;
-            now.clock += dt;
-            const e = now.e, eb = e * e * (3 - 2 * e);
+            rot = now.rot;
+            // the swing: from a ring round the middle to a great wheel whose stage in place sits at
+            // (ax, ay), its middle off to the right
+            const s = now.swing, o = now.out;
             const L = layout(vw, vh, bar);
-            const rot = Math.PI * 0.45 + now.spin + eb * Math.PI * 0.12;
-            // the step back: drawn in a little and lifted
-            const back = 1 - eb * 0.14;
-            const cx = vw / 2, cy = now.mid - eb * vh * 0.06;
-            // which circle has the light: the one under the pointer, or the next one round every BEAT
-            const lit = e > 0.3 ? -1 : hover.current >= 0 ? hover.current : Math.floor(now.clock / BEAT) % DOTS;
-            const ku = 1 - Math.exp(-dt / 0.35);
+            const R = lerp(L.r1, L.r2, s);
+            const cx = lerp(vw / 2, L.ax + L.r2, s);
+            const cy = lerp(now.mid, L.ay, s);
+            const dot = lerp(L.dot1, L.dot2, s);
+            const big = lerp(L.big1, L.big, s);
+
+            let nearest = 0, best = 9;
+            for (let i = 0; i < DOTS; i++) {
+                const off = Math.abs(diff(rot - i * GAP, Math.PI));
+                if (off < best) { best = off; nearest = i; }
+            }
+            // the way out: the other circles and the line go, and the winner leaves the last scene's
+            // shelf for the board (Board.jsx draws it from there on: hand.js)
+            const sixth = nearest % N === N - 1 && s > 0.9;
+            hand.el = sixth ? (items.current[nearest]?.querySelector('.sc6-win') ?? null) : null;
             for (let i = 0; i < DOTS; i++) {
                 const node = items.current[i], was = put[i];
                 if (!node) continue;
-                was.up += ((i === lit ? 1 : 0) - was.up) * (now.live ? ku : 1);
                 const a = rot - i * GAP;
-                const R = L.r1 * back;
-                const size = L.dot1 * (1 + was.up * 0.42) * back;
+                const near = Math.max(0, 1 - Math.abs(diff(a, Math.PI)) / GAP);
+                const size = lerp(dot, big, near * near * (3 - 2 * near));
                 const x = cx + R * Math.cos(a), yy = cy + R * Math.sin(a);
-                const op = 1 - eb * 0.55;
+                const op = i === nearest ? 1 : 1 - clamp01(o * 12);
+                // a circle off the screen, or faded out, is left alone
                 const shown = op > 0.004 && x + size / 2 > -8 && x - size / 2 < vw + 8 && yy + size / 2 > -8 && yy - size / 2 < vh + 8;
                 if (shown !== was.shown) { node.style.visibility = shown ? 'visible' : 'hidden'; was.shown = shown; }
                 if (!shown) continue;
                 node.style.transform = `translate3d(${(x - size / 2).toFixed(1)}px, ${(yy - size / 2).toFixed(1)}px, 0)`;
                 node.style.width = node.style.height = `${size.toFixed(1)}px`;
-                node.style.zIndex = String(Math.round(was.up * 10));
+                node.style.zIndex = String(Math.round(near * 10));
                 if (node.firstChild) node.firstChild.style.transform = `scale(${(size / BOX).toFixed(4)})`;
                 if (Math.abs(op - was.op) > 0.003) { node.style.opacity = op.toFixed(3); was.op = op; }
-                // the lit circle plays its scene; the rest are stills
-                const live = was.up > 0.5;
+                // only the circle in place plays its scene; the rest are stills
+                const given = i === nearest && sixth && hand.p > 0.003;
+                const live = i === nearest && near > 0.6 && s > 0.6 && !given;
                 if (live !== was.live) { node.classList.toggle('is-live', live); was.live = live; }
+                // the shelf's winner has left for the board
+                if (given !== was.given) { node.classList.toggle('is-given', given); was.given = given; }
             }
-            // the words in the middle of the ring go with it
+            // the words in the middle of the ring (no wider than the ring's inside) go as the wheel swings out
             if (centre.current) {
-                const c = centre.current.style, inside = (L.r1 - L.dot1 * 0.71) * 2;
+                const c = centre.current.style, inside = (L.r1 - L.big1 / 2) * 2;
                 const wide = Math.round(Math.min(300, inside * 0.84));
-                c.opacity = String(1 - eb * 0.8);
-                c.transform = `translate(-50%, -50%) scale(${back.toFixed(4)})`;
-                const ty = cy;
-                if (Math.abs(ty - words.top) > 0.3) { c.top = `${ty.toFixed(1)}px`; words.top = ty; }
+                c.opacity = String(1 - clamp01(s * 2.2));
+                if (Math.abs(now.mid - words.top) > 0.3) { c.top = `${now.mid.toFixed(1)}px`; words.top = now.mid; }
                 if (wide !== words.width) { c.width = `${wide}px`; centre.current.classList.toggle('is-tight', inside < 200); words.width = wide; }
             }
         };
@@ -169,7 +218,7 @@ export function Wheel() {
     if (reduce) return <Still />;
 
     return (
-        <section ref={section} className="relative" style={{ height: `${(HOLD + 1) * 100}vh` }} aria-label="The loop">
+        <section ref={section} className="relative" style={{ height: `${(TALL + 1) * 100}vh` }} aria-label="The loop">
             <div ref={stage} className="sticky top-0 h-[100svh] overflow-hidden" style={pics}>
                 {/* the opening words, small, in the middle of the ring */}
                 <div ref={centre} className="lp-wheel-centre">
@@ -179,14 +228,14 @@ export function Wheel() {
                 </div>
                 <ol className="m-0 list-none p-0" aria-hidden="true">
                     {Array.from({ length: DOTS }, (_, i) => (
-                        <li key={i} ref={(n) => (items.current[i] = n)} className="lp-dot lp-ring-dot absolute left-0 top-0 will-change-transform" style={{ width: 0, height: 0 }}
-                            onPointerEnter={(ev) => { if (ev.pointerType === 'mouse') hover.current = i; }}
-                            onPointerLeave={() => { if (hover.current === i) hover.current = -1; }}>
+                        <li key={i} ref={(n) => (items.current[i] = n)} className="lp-dot absolute left-0 top-0 will-change-transform" style={{ width: 0, height: 0 }}>
                             <Scene i={i % N} />
                         </li>
                     ))}
                 </ol>
             </div>
+            {/* for screen readers: the stages as a list */}
+            <ol className="sr-only">{STAGES.map((line, i) => <li key={i}>{line}</li>)}</ol>
         </section>
     );
 }
