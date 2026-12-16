@@ -6,10 +6,10 @@ export default {
         extend: {
             colors: {
                 // v2 (16 Dec 2026): the accent is green; `orange` is its old name, kept so the classes still work
-                orange: { DEFAULT: '#22c55e', ink: '#15803d', glow: '#86efac' },
-                green: { DEFAULT: '#22c55e', ink: '#15803d' },
-                lime: '#d4f55a',
-                panel: { lime: '#dcf78a', lilac: '#e4dcff', sky: '#cfe2ff', butter: '#fbf0a4', pink: '#ffd6ec' },
+                orange: { DEFAULT: '#95bf47', ink: '#4a7530', glow: '#86efac' },
+                green: { DEFAULT: '#95bf47', ink: '#4a7530' },
+                lime: '#c0de85',
+                panel: { lime: '#dcecbf', lilac: '#e4dcff', sky: '#cfe2ff', butter: '#fbf0a4', pink: '#ffd6ec' },
                 ink: { DEFAULT: '#141414', 2: 'rgba(20,20,20,.68)', 3: 'rgba(20,20,20,.44)' },
                 cream: { DEFAULT: '#f6efe6', 2: 'rgba(246,239,230,.68)', 3: 'rgba(246,239,230,.42)' },
                 // cream and night: only the audit's story cards and the design system page (.ds-night) use them now

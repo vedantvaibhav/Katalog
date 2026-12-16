@@ -132,6 +132,13 @@ and the C stay as placeholders. On this branch these override the rules below:
   CSS is kept, unused), and Work, a case study and Say hi fade in over the home and fade away going
   home (`sheet-fade-in`/`sheet-fade-out` in site.css; `WAVE`/`LEAVE` 500 in `src/pages.js`). This
   replaces the slide in the Motion rules below. The footer's terminal line has no blinking caret.
+- **Shopify's green (the owner, 17 Dec 2026: "make the green more closer to Shopify green only")**:
+  this replaces the green above. `--green #95bf47` (the bag's light green), `--green-ink #4a7530`
+  for small text (Shopify's dark `#5e8e3e` is under 4.5:1 on white), the K's gradient `#b0d36a →
+  #95bf47 → #5e8e3e`, `--lime #c0de85` (chips on the ink pills, the band), `--p-lime #dcecbf`. The
+  favicon `public/brand/ktlg-mark.svg` had been an empty file since efd1770; it is the K in that
+  gradient again (`?v=k2`). The studio's background is smoothed: eased gradients with many stops
+  and a soft-light grain over them, so no bands show.
 - Every page is white (`--paper #fff`; the owner, 16 Dec 2026: the home's white on every page), with
   light grey cards (`--fill #f3f3f0`); inside a colour panel cards are white. (Light grey `#f2f2ef`
   pages with white cards, after Ploy, came first.)

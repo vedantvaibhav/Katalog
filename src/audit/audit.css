@@ -61,7 +61,7 @@
 .au-drop { position: relative; display: flex; flex-direction: column; min-height: var(--drop-h); border: 1.5px dashed #d4d2ce; border-radius: 10px; background: var(--fill); cursor: pointer;
     transition: border-color .2s var(--ease), background-color .2s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease); }
 .au-drop:hover { border-color: #b9b6b0; }
-.au-drop.is-over { border-color: var(--orange); background: #f1fbe6; transform: scale(1.01); box-shadow: 0 18px 50px rgba(34, 197, 94, .14); }
+.au-drop.is-over { border-color: var(--orange); background: #f1fbe6; transform: scale(1.01); box-shadow: 0 18px 50px rgba(149, 191, 71, .14); }
 .au-drop-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: clamp(40px, 5vw, 72px) 24px 24px; text-align: center; }
 .au-drop-ico { color: var(--ink); margin-bottom: 22px; transition: transform .3s var(--rise); }
 .au-drop.is-over .au-drop-ico { transform: translateY(-6px); color: var(--orange); }

@@ -26,19 +26,19 @@
     --glass: rgba(255, 255, 255, .82);   /* a tag on a picture, frosted */
     --dash: #d9d9d9;
     /* the accent is green now; --orange is its old name, kept so nothing breaks */
-    --green: #22c55e;
-    --green-ink: #15803d;       /* the green, for small text on the page */
-    --lime: #d4f55a;            /* big fills: the home, chips on the ink pills, a highlight */
+    --green: #95bf47;
+    --green-ink: #4a7530;       /* the green, for small text on the page */
+    --lime: #c0de85;            /* big fills: the home, chips on the ink pills, a highlight */
     --orange: var(--green);
     --orange-ink: var(--green-ink);
     /* colour panels, after Ploy: whole sections on a flat colour, rounded */
-    --p-lime: #dcf78a;
+    --p-lime: #dcecbf;
     --p-lilac: #e4dcff;
     --p-sky: #cfe2ff;
     --p-butter: #fbf0a4;
     --p-pink: #ffd6ec;
     --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
-    --band: linear-gradient(180deg, #d4f55a 0%, #c2ee3a 100%);
+    --band: linear-gradient(180deg, #c0de85 0%, #a9cf66 100%);
     /* night, kept for the story cards and the design system page */
     --cream: #f6efe6;
     --night: #1f0504;

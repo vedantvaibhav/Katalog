@@ -1,6 +1,6 @@
 /* The hero lab (lab.html, dev only). The home's look: white page, Bebas headline, Geist, lime box. */
 :root {
-    --ink: #141414; --body: #5c5c5c; --quiet: #8a8a8a; --fill: #f3f3f0; --green: #22c55e; --lime: #d4f55a;
+    --ink: #141414; --body: #5c5c5c; --quiet: #8a8a8a; --fill: #f3f3f0; --green: #95bf47; --lime: #c0de85;
     --edge: clamp(16px, 2.4vw, 36px);
 }
 * { box-sizing: border-box; }

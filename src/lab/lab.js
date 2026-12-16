@@ -22,7 +22,7 @@ const AISLES = [
     { slug: 'lipstick', aisle: 'Beauty', name: 'Satin lipstick', price: '$24', k: 0.9 },
     { slug: 'phone', aisle: 'Tech', name: 'Smartphone', price: '$799', k: 1 },
 ];
-const PANELS = ['#dcf78a', '#e4dcff', '#cfe2ff', '#fbf0a4', '#ffd6ec'];
+const PANELS = ['#dcecbf', '#e4dcff', '#cfe2ff', '#fbf0a4', '#ffd6ec'];
 const ease = (t) => 1 - Math.pow(1 - t, 3);
 const back = (t) => { const c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
 const clamp01 = (t) => Math.min(1, Math.max(0, t));
@@ -236,17 +236,17 @@ function drawPage(g, { bg, name, price, meter, win, lose }) {
     g.clearRect(0, 0, W, H);
     const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
     rr(0, 0, W, H, 40); g.fillStyle = '#ffffff'; g.fill();
-    if (win) { g.lineWidth = 10; g.strokeStyle = '#22c55e'; rr(5, 5, W - 10, H - 10, 36); g.stroke(); }
+    if (win) { g.lineWidth = 10; g.strokeStyle = '#95bf47'; rr(5, 5, W - 10, H - 10, 36); g.stroke(); }
     rr(26, 26, W - 52, 450, 24); g.fillStyle = bg; g.fill();
     g.fillStyle = '#141414'; g.font = '600 34px Geist'; g.fillText(name, 30, 532);
     g.font = '500 30px Geist'; g.fillStyle = '#141414'; g.fillText(price, 30, 578);
     g.fillStyle = '#8a8a8a'; g.font = '500 21px Geist'; g.fillText(win ? 'Beat your photo' : 'Tested on shoppers', 30, 628);
     rr(30, 644, W - 60, 12, 6); g.fillStyle = '#ecebe8'; g.fill();
-    rr(30, 644, Math.max(12, (W - 60) * meter), 12, 6); g.fillStyle = win ? '#22c55e' : lose ? '#b9b9b4' : '#141414'; g.fill();
+    rr(30, 644, Math.max(12, (W - 60) * meter), 12, 6); g.fillStyle = win ? '#95bf47' : lose ? '#b9b9b4' : '#141414'; g.fill();
     rr(30, 682, W - 60, 52, 26); g.fillStyle = '#141414'; g.fill();
     g.fillStyle = '#fff'; g.font = '500 22px Geist'; g.textAlign = 'center'; g.fillText(win ? 'Ships tonight' : 'Add to cart', W / 2, 716); g.textAlign = 'left';
     if (win) {
-        rr(46, 46, 132, 44, 22); g.fillStyle = '#22c55e'; g.fill();
+        rr(46, 46, 132, 44, 22); g.fillStyle = '#95bf47'; g.fill();
         g.fillStyle = '#fff'; g.font = '600 21px Geist'; g.fillText('✓ Winner', 64, 75);
     }
 }

@@ -52,7 +52,7 @@ const SCENES = [
     {
         key: 'make', time: '01:15 AM', line: 'Makes new takes on your best seller.',
         html: (() => {
-            const bgs = ['#dcf78a', '#e4dcff', '#cfe2ff', '#fbf0a4', '#ffd6ec', '#f3f3f0', '#141414', '#c8f25a', '#ffffff', '#e4dcff', '#fbf0a4', '#cfe2ff', '#ffd6ec', '#22c55e', '#f3f3f0'];
+            const bgs = ['#dcecbf', '#e4dcff', '#cfe2ff', '#fbf0a4', '#ffd6ec', '#f3f3f0', '#141414', '#b0d36a', '#ffffff', '#e4dcff', '#fbf0a4', '#cfe2ff', '#ffd6ec', '#95bf47', '#f3f3f0'];
             let t = '';
             for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) {
                 const i = r * 5 + c;
@@ -88,7 +88,7 @@ const SCENES = [
         key: 'winner', time: '07:55 AM', line: 'A take beats your photo. You approve, it ships.',
         html: `
             <div class="nf-vs" style="left:12%">${pic('serum')}<span class="nf-tag">Your photo</span></div>
-            <div class="nf-vs is-win" style="left:40%;--bg:#dcf78a">${pic('serum')}<span class="nf-tag">A take</span></div>
+            <div class="nf-vs is-win" style="left:40%;--bg:#dcecbf">${pic('serum')}<span class="nf-tag">A take</span></div>
             <span class="nf-meter" style="left:12%"><b style="--w:46%"></b></span>
             <span class="nf-meter" style="left:40%"><b style="--w:88%;--c:var(--green)"></b></span>
             <span class="nf-ship"><i>${TICK}</i>Approve and ship</span>

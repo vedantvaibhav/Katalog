@@ -6,12 +6,12 @@
     color-scheme: light;
     /* v2 (16 Dec 2026): green, a lime for big fills, a light grey page with white cards. --orange
        is the accent's old name, kept so nothing breaks (src/shared/tokens.css the same) */
-    --green: #22c55e;
-    --green-ink: #15803d;    /* the green, for small text on the page */
-    --lime: #d4f55a;
+    --green: #95bf47;
+    --green-ink: #4a7530;    /* the green, for small text on the page */
+    --lime: #c0de85;
     --orange: var(--green);
     --orange-ink: var(--green-ink);
-    --p-lime: #dcf78a;
+    --p-lime: #dcecbf;
     --p-lilac: #e4dcff;
     --p-sky: #cfe2ff;
     --p-butter: #fbf0a4;
@@ -285,11 +285,12 @@ body.menu-open #menu { display: block; position: fixed; z-index: 31; }
    near-white light across the middle, leaning a little. The products pass through it from right to left */
 .studio-box { --px: 0px; --py: 0px; background: #54627c; }
 .st-glow { position: absolute; inset: 0; z-index: -1; background:
-    linear-gradient(180deg, rgba(170, 172, 186, 0.5) 0%, rgba(170, 172, 186, 0) 32%),
-    radial-gradient(ellipse 82% 120% at 50% 54%, #a6b5d3 0%, #90a0bf 34%, #7988a6 62%, #54627c 100%); }
+    linear-gradient(180deg, rgb(170 172 186 / 0.45) 0%, rgb(170 172 186 / 0.3) 10%, rgb(170 172 186 / 0.12) 22%, rgb(170 172 186 / 0) 36%),
+    radial-gradient(ellipse 82% 120% at 50% 54%, rgb(166 181 211) 0%, rgb(163 178 208) 10%, rgb(156 171 202) 20%, rgb(147 163 195) 30%, rgb(142 158 190) 40%, rgb(140 156 187) 50%, rgb(131 146 177) 60%, rgb(116 132 161) 70%, rgb(101 116 144) 80%, rgb(89 103 130) 90%, rgb(84 98 124) 100%); }
 .st-glow::before { content: ''; position: absolute; inset: -25%; transform: rotate(-8deg);
-    background: radial-gradient(ellipse 32% 29% at 50% 50%, #fbfcff 0%, rgba(246, 248, 255, 0.97) 24%, rgba(220, 228, 247, 0.68) 50%, rgba(180, 193, 222, 0.24) 76%, rgba(160, 176, 210, 0) 100%); }
-.st-glow::after { content: ''; position: absolute; inset: 0; opacity: 0.06; mix-blend-mode: multiply;
+    background: radial-gradient(ellipse 40% 30% at 50% 50%, rgb(251 252 255 / 1.000) 0%, rgb(250 251 255 / 0.985) 6%, rgb(248 250 254 / 0.940) 12%, rgb(244 247 252 / 0.870) 19%, rgb(240 243 250 / 0.780) 25%, rgb(235 239 248 / 0.678) 31%, rgb(229 234 245 / 0.571) 38%, rgb(222 228 242 / 0.465) 44%, rgb(216 223 240 / 0.366) 50%, rgb(209 218 237 / 0.278) 56%, rgb(202 212 234 / 0.203) 62%, rgb(196 207 231 / 0.142) 69%, rgb(191 203 229 / 0.094) 75%, rgb(187 199 227 / 0.058) 81%, rgb(183 196 225 / 0.031) 88%, rgb(181 195 224 / 0.013) 94%, rgb(180 194 224 / 0.000) 100%); }
+/* a fine grain over it all: it dithers the gradients' 8-bit steps so no bands show (the owner, 17 Dec 2026: "background more smoother") */
+.st-glow::after { content: ''; position: absolute; inset: 0; opacity: 0.09; mix-blend-mode: soft-light;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 /* one loop in its 4:5 frame: the script places and sizes it (transform); `translate` is the pointer's, and
    .bob floats it */
@@ -662,7 +663,7 @@ form.sent .thanks { display: block; }
 .vw-lines i:nth-child(2) { width: 70%; }
 .vw-lines .vw-price { width: auto; height: auto; background: none; font: 600 15px/1 var(--text); font-style: normal; color: var(--ink); }
 .vw-lines .vw-buy { height: 20px; margin-top: auto; background: var(--ink); }
-.vw-scan { position: absolute; left: 0; right: 0; top: 0; height: 30%; background: linear-gradient(180deg, rgba(34, 197, 94, 0), rgba(34, 197, 94, 0.16)); border-bottom: 2px solid var(--green); animation: vw-scan 3.2s cubic-bezier(.45, 0, .55, 1) infinite; }
+.vw-scan { position: absolute; left: 0; right: 0; top: 0; height: 30%; background: linear-gradient(180deg, rgba(149, 191, 71, 0), rgba(149, 191, 71, 0.16)); border-bottom: 2px solid var(--green); animation: vw-scan 3.2s cubic-bezier(.45, 0, .55, 1) infinite; }
 @keyframes vw-scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(340%); } }
 .vw-alert { position: absolute; display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px 6px; border-radius: 999px; background: var(--white); box-shadow: 0 4px 14px rgba(20, 20, 20, 0.08); font: 500 12px/1 var(--text); color: var(--ink); white-space: nowrap; animation: vw-pop 3.2s var(--ease) infinite; }
 .vw-alert i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
@@ -680,7 +681,7 @@ form.sent .thanks { display: block; }
 .viz-ship { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 0 14px; }
 .vs-row { display: grid; grid-template-columns: 38px 72px 1fr 38px; align-items: center; gap: 10px; padding: 7px 10px 7px 7px; border-radius: 10px; background: var(--white); }
 .vs-pic { width: 38px; height: 38px; border-radius: 6px; background: var(--fill); overflow: hidden; }
-.vs-take { background: #dcf78a; }
+.vs-take { background: #dcecbf; }
 .vs-pic img { padding: 8%; box-sizing: border-box; }
 .vs-name { font: 500 13px/1.2 var(--text); color: var(--ink); }
 .vs-row b { height: 8px; border-radius: 999px; background: #e1e0db; width: var(--w); animation: vs-grow 3.6s var(--ease) infinite; transform-origin: left; }
@@ -784,7 +785,7 @@ form.sent .thanks { display: block; }
 .nf-scene.is-on .nf-tile { animation: nf-pop 0.45s var(--d, 0s) cubic-bezier(.3, 1.5, .5, 1) both; }
 .nf-tile.is-best { box-shadow: 0 0 0 0.35cqw var(--green); }
 .nf-scene.is-on .nf-tile.is-best { animation: nf-pop 0.45s var(--d, 0s) cubic-bezier(.3, 1.5, .5, 1) both, nf-best 0.6s 3.1s var(--ease) both; }
-@keyframes nf-best { from { box-shadow: 0 0 0 0 var(--green); } to { box-shadow: 0 0 0 0.45cqw var(--green), 0 1.2cqw 3cqw rgba(34, 197, 94, 0.35); } }
+@keyframes nf-best { from { box-shadow: 0 0 0 0 var(--green); } to { box-shadow: 0 0 0 0.45cqw var(--green), 0 1.2cqw 3cqw rgba(149, 191, 71, 0.35); } }
 .nf-hero-tile { position: absolute; left: 37%; top: 14%; width: 26%; height: 61%; border-radius: 1.4cqw; background: var(--white); box-shadow: 0 0.8cqw 2.6cqw rgba(30, 50, 10, 0.13); overflow: hidden; }
 .nf-hero-tile img { position: absolute; left: 50%; top: 50%; height: 92%; width: auto; max-width: none; transform: translate(-50%, -50%); }
 .nf-scene.is-on .nf-hero-tile { animation: nf-away 0.5s 0.9s var(--ease) both; }
@@ -796,7 +797,7 @@ form.sent .thanks { display: block; }
 .nf-title { position: absolute; left: 48%; right: 6%; top: 22%; min-height: 6cqw; font: 600 2.3cqw/1.2 var(--text); color: var(--ink); letter-spacing: -0.01em; }
 .nf-title .caret { display: inline-block; width: 0.2cqw; height: 2.3cqw; margin-left: 0.1cqw; vertical-align: -0.35cqw; background: var(--green); animation: nf-caret 0.9s steps(1) infinite; }
 @keyframes nf-caret { 50% { opacity: 0; } }
-.nf-title .gone { background: rgba(34, 197, 94, 0.25); }
+.nf-title .gone { background: rgba(149, 191, 71, 0.25); }
 .nf-copy .nf-tick { right: 6%; top: 21%; transform: scale(0); }
 /* 5 page: the size guide lifts from under the fold to above it */
 .nf-pagecard { left: 32%; top: 7%; width: 36%; height: 84%; }
