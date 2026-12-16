@@ -10,6 +10,8 @@ import { startEggs } from './eggs/index.js';
 import { Loader } from './loader.js';
 import { Pages } from './pages.js';
 import { startProps, startDrift } from './home/props.js';
+import { webglOK } from './home/webgl.js';
+import { startNight } from './home/night.js';
 import { renderSections } from './home/sections.js';
 
 startEggs();
@@ -36,7 +38,13 @@ try {
 
 // The hero's floating props, made from `looks` (src/home/props.js): ready(onProgress) resolves once
 // their posters have arrived (or 3.5s at most), pause(covered) stops them while a sheet covers the home.
-const props = startProps({ hero: document.getElementById('hero'), looks, base });
+// With WebGL and motion, the hero is a real-time 3D scene you can play with (src/home/hero3d.js,
+// after lusion.co, 16 Dec 2026); without, the rendered loops float as before.
+const heroEl = document.getElementById('hero');
+const play = !matchMedia('(prefers-reduced-motion: reduce)').matches && webglOK();
+const props = play
+    ? (await import('./home/hero3d.js')).startHero3D({ hero: heroEl, base })
+    : startProps({ hero: heroEl, looks, base });
 
 // The loading screen is a splash, once a visit. After that (coming back from /loop, a reload) the
 // home is simply there, and the props arrive under it.
@@ -51,6 +59,7 @@ if (splash) {
     props.ready();
 }
 startDrift(document.querySelector('.home-sheet'));
+startNight(document.querySelector('[data-night]'));
 pages.onChange = open => props.pause(open);
 if (pages.current) props.pause(true);
 

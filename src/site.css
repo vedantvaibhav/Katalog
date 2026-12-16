@@ -236,6 +236,11 @@ body.menu-open #menu { display: block; position: fixed; z-index: 31; }
 /* the products floating round the line (filled by the home's script): over the line, under the button */
 .hero-props { position: absolute; inset: 0; z-index: 0; pointer-events: none; container-type: size; }   /* behind the words: the box is packed, after Ploy's hero */
 .hero-props .shadow { display: none; }
+/* the 3D hero (src/home/hero3d.js): one canvas filling the box, under the words, faded in once the
+   models are there */
+.hero-props.is-3d { inset: 0; }
+.hero-props .hero-3d { position: absolute; inset: 0; display: block; opacity: 0; transition: opacity 0.9s var(--ease); }
+.hero-props.is-ready .hero-3d { opacity: 1; }
 /* every prop in the hero bounces (the owner, 16 Dec 2026: "different bouncy elements"), each on its
    own clock (--dur, --delay from props.js): up easing out, down easing in, a small squash where it turns */
 .hero-props .prop img, .hero-props .prop video { transform-origin: 50% 85%; animation: prop-bounce calc(var(--dur, 5s) * 0.52) var(--delay, 0s) infinite; }
@@ -687,24 +692,45 @@ form.sent .thanks { display: block; }
 .num-go span { display: inline-block; transition: transform 0.35s var(--ease); }
 .num-go:hover span { transform: translateX(4px); color: var(--green-ink); }
 
-/* a night's work: one big product behind the log, bouncing (Ploy's night has its inflatable) */
-.night { position: relative; overflow: hidden; }
-.night-copy, .log { position: relative; z-index: 1; }
-.night-prop { position: absolute; left: 31%; bottom: -16%; width: min(26%, 360px); margin: 0; rotate: -12deg; pointer-events: none; }
-.night-prop img { display: block; width: 100%; height: auto; transform-origin: 50% 85%; animation: prop-bounce 2.8s infinite; }
-
-/* a night's work: the words on the left, the log on the right, its cards rising in one by one */
-.night { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
-.night-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-.night-copy p { margin: 0; max-width: 36ch; font: 400 17px/1.5 var(--text); color: var(--ink-2); text-wrap: pretty; }
-.night-copy .sample-tag { margin: 4px 0 0; }
-.log { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.log li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px 16px; padding: 16px 18px; border-radius: 10px; background: var(--white); }
-.log time { font: 400 12px/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--quiet); white-space: nowrap; }
-.log span { font: 500 15px/1.35 var(--text); color: var(--ink); }
-.log b { padding: 6px 10px 5px; border-radius: 999px; background: var(--pill); font: 500 12px/1 var(--text); color: var(--ink); white-space: nowrap; }
-.log .win b { background: var(--green-ink); color: var(--white); }
-.log .win { box-shadow: 0 0 0 2px var(--green-ink); }
+/* a night's work, as it happens (src/home/night.js): a dark panel with a faint field of dots, the
+   clock and its night on the left with three counts, the log on the right lighting up in time */
+.night-shift { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 72px); align-items: stretch; background: linear-gradient(160deg, #10131c 0%, #151b2e 60%, #1a2238 100%); color: var(--white); --pill: rgba(255, 255, 255, 0.1); }
+.night-shift.is-dawn { background: linear-gradient(160deg, #10131c 0%, #19223a 55%, #2b3a2a 100%); }
+.ns-stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ns-left, .ns-right { position: relative; z-index: 1; display: flex; flex-direction: column; }
+.ns-left { gap: 18px; align-items: flex-start; }
+.night-shift h2 { color: var(--white); }
+.ns-line { margin: 0; max-width: 36ch; font: 400 17px/1.5 var(--text); color: rgba(255, 255, 255, 0.68); text-wrap: pretty; }
+.sec-cta.on-dark { margin: 4px 0 0; }
+.sec-cta.on-dark .cta-a { background: var(--lime); color: var(--ink); }
+.sec-cta.on-dark .cta-a .chip { background: var(--ink); color: var(--lime); }
+.sec-cta.on-dark .cta-a:hover { background: #e2ff7a; }
+.ns-clock { width: 100%; margin-top: auto; padding-top: clamp(18px, 3vw, 40px); }
+.ns-time { display: flex; align-items: baseline; gap: 10px; margin: 0; font: 400 clamp(72px, 9vw, 150px)/0.82 var(--display); color: var(--white); font-variant-numeric: tabular-nums; }
+.ns-ap { font-size: 0.32em; color: var(--lime); }
+.ns-sky { position: relative; display: flex; justify-content: space-between; margin-top: 16px; padding-top: 18px; font: 500 12px/1 var(--text); color: rgba(255, 255, 255, 0.5); }
+.ns-sky::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)) no-repeat, linear-gradient(90deg, #7c8cff, var(--lime)) 0 0 / calc(var(--p, 0) * 100%) 100% no-repeat; }
+.ns-orb { position: absolute; top: 0; left: calc(var(--p, 0) * 100%); width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #e8ecff; box-shadow: 0 0 0 4px rgba(232, 236, 255, 0.12), inset -3px -2px 0 #b9c1ef; transition: background 0.6s, box-shadow 0.6s; }
+.is-dawn .ns-orb { background: var(--lime); box-shadow: 0 0 0 5px rgba(212, 245, 90, 0.22), 0 0 22px rgba(212, 245, 90, 0.5); }
+.ns-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; margin: 6px 0 0; }
+.ns-stats div { padding: 14px 14px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); }
+.ns-stats dt { font: 400 clamp(28px, 2.6vw, 40px)/0.9 var(--display); color: var(--white); font-variant-numeric: tabular-nums; }
+.ns-stats dd { margin: 6px 0 0; font: 400 13px/1.3 var(--text); color: rgba(255, 255, 255, 0.6); }
+.ns-right { gap: 14px; justify-content: center; }
+.ns-feed { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ns-feed li { display: grid; grid-template-columns: 34px auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); opacity: 0.32; transform: translateY(4px); transition: opacity 0.5s var(--ease), transform 0.6s var(--rise), background 0.5s var(--ease); }
+.ns-feed li.is-done { opacity: 1; transform: none; background: rgba(255, 255, 255, 0.09); }
+.ns-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.85); }
+.ns-ic svg { width: 17px; height: 17px; }
+.ns-feed li.is-done .ns-ic { background: rgba(212, 245, 90, 0.16); color: var(--lime); }
+.ns-feed time { font: 400 12px/1 ui-monospace, "SF Mono", Menlo, monospace; color: rgba(255, 255, 255, 0.5); white-space: nowrap; }
+.ns-what { font: 500 15px/1.35 var(--text); color: var(--white); }
+.ns-feed b { padding: 6px 10px 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); font: 500 12px/1 var(--text); color: var(--white); white-space: nowrap; }
+.ns-feed li.ns-win.is-done { background: var(--lime); transform: scale(1.02); box-shadow: 0 14px 40px rgba(212, 245, 90, 0.22); }
+.ns-win.is-done .ns-what, .ns-win.is-done time { color: var(--ink); }
+.ns-feed li.ns-win.is-done .ns-ic { background: var(--ink); color: var(--lime); }
+.ns-win.is-done b { background: var(--ink); color: var(--lime); }
+.night-shift .sample-tag .pill { background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.78); }
 
 /* the audit: one line and the button (the hero's, .cta-a above) */
 .audit-go { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
@@ -774,7 +800,12 @@ body.on-contact #page .band { display: none; }
     .nums > :last-child { grid-column: span 2; }
     .nums.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .nums.three > :last-child { grid-column: auto; }
-    .night { grid-template-columns: minmax(0, 1fr); }
+    .night-shift { grid-template-columns: minmax(0, 1fr); }
+    .ns-feed li { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px 12px; padding: 12px; }
+    .ns-feed time { grid-column: 2; grid-row: 1; }
+    .ns-what { grid-column: 2; grid-row: 2; font-size: 14px; }
+    .ns-feed b { grid-column: 3; grid-row: 1 / span 2; }
+    .ns-ic { grid-row: 1 / span 2; width: 30px; height: 30px; }
 }
 @media (max-width: 759px) {
     .steps, .steps.three, .nums.three { grid-template-columns: minmax(0, 1fr); }

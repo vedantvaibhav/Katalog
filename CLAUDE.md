@@ -60,6 +60,25 @@ and the C stay as placeholders. On this branch these override the rules below:
   "Approve and ship"); the outcomes are SHEIN, Derby and Crafeed cards with a picture of what it took,
   two more of the case's numbers and a link into it (all from `src/cases.js`); the night's log has the
   headphones bouncing beside it.
+- **The owner's pass after that (16 Dec 2026, Lusion's hero as the reference, "the 3D thing, and then
+  I can play around it")**: the hero's products are a **real-time three.js scene** (`src/home/hero3d.js`,
+  loaded only with WebGL2 and no reduced motion, `src/home/webgl.js`; otherwise the old looped videos,
+  `startProps`). Twelve products on wide screens, eight on phones (`WIDE`/`PHONE`), the GLBs from
+  Blender in `public/models/props/` (headphones, lipstick, perfume, phone, protein, ring, serum,
+  watch). Each sits on a spring to its place; the pointer clears a space round itself, carries and
+  spins what it sweeps through, and a click throws everything near it outward; they knock into each
+  other and settle back. The canvas paints the studio's lime itself (`scene.background`), because
+  three's glass refracts only what is drawn behind it (a transparent canvas made the perfume a white
+  block); glass is front side only, the juice and oil inside it solid. `window.__hero3d` in dev.
+  **"A team that never sleeps."** is now a dark night panel (`.night-shift`, `src/home/night.js`):
+  a clock runs 11 PM → 8 AM in 10 s once it is on screen, a moon crosses the night to a lime sun, each
+  line of the log lights up as its time passes, three counts climb (pages watched, takes made, tests
+  run), the 7:55 AM winner comes up in lime, it holds 5 s and runs again; twinkling dots behind;
+  reduced motion shows the morning. The bouncing headphones left it. The last orange on the site was
+  `public/work/variations/v01.jpg` (the orange studio, now the lime studio, recoloured round a person
+  mask) and `v14.jpg`'s dots (green); the originals are in `gen/variations-orange/`. /loop's ring sits
+  still on landing (no shadow, no hover); the scroll zooms and swings it left, then hands over to the
+  board, without stepping through the six stages.
 - Every page is white (`--paper #fff`; the owner, 16 Dec 2026: the home's white on every page), with
   light grey cards (`--fill #f3f3f0`); inside a colour panel cards are white. (Light grey `#f2f2ef`
   pages with white cards, after Ploy, came first.)
