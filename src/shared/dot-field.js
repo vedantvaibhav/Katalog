@@ -8,9 +8,9 @@
 // with reduced motion it draws one still field. Returns a function that stops it.
 
 const GREY = [20, 20, 20, 0.08];
-/** The lit colours: the studio's orange and ink, and the reference's pink, violet, blue, green. */
+/** The lit colours (v2): the brand's green and ink, and the panels' pink, violet, blue, white. */
 const LIT = [
-    [255, 91, 15], [255, 91, 15], [20, 20, 20], [20, 20, 20], [244, 114, 208], [168, 85, 190], [37, 132, 235], [140, 220, 110]
+    [22, 163, 74], [22, 163, 74], [20, 20, 20], [20, 20, 20], [244, 114, 208], [139, 92, 246], [37, 132, 235], [255, 255, 255]
 ];
 const SHARE = 0.075;        // how much of the field is lit at once
 const FADE = 340;           // ms for a dot to light or go out

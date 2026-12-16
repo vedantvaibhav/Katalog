@@ -5,19 +5,23 @@ export default {
     theme: {
         extend: {
             colors: {
-                orange: { DEFAULT: '#ff5b0f', ink: '#e24a05', glow: '#ff8a3d' },
+                // v2 (16 Dec 2026): the accent is green; `orange` is its old name, kept so the classes still work
+                orange: { DEFAULT: '#22c55e', ink: '#15803d', glow: '#86efac' },
+                green: { DEFAULT: '#22c55e', ink: '#15803d' },
+                lime: '#d4f55a',
+                panel: { lime: '#dcf78a', lilac: '#e4dcff', sky: '#cfe2ff', butter: '#fbf0a4', pink: '#ffd6ec' },
                 ink: { DEFAULT: '#141414', 2: 'rgba(20,20,20,.68)', 3: 'rgba(20,20,20,.44)' },
                 cream: { DEFAULT: '#f6efe6', 2: 'rgba(246,239,230,.68)', 3: 'rgba(246,239,230,.42)' },
                 // cream and night: only the audit's story cards and the design system page (.ds-night) use them now
                 night: { DEFAULT: '#1f0504', 2: '#2b0806', 3: '#3a0c07' },
                 ember: { 1: '#1f0504', 2: '#8f0f08', 3: '#cc330a', 4: '#eb6312' },
-                line: { DEFAULT: '#e8e8e8', dark: 'rgba(246,239,230,.12)' },
+                line: { DEFAULT: '#e2e2dd', dark: 'rgba(246,239,230,.12)' },
                 // the white pages (zypsy-style): page, body copy, quiet meta, hairlines, soft fill
                 paper: '#ffffff',
                 body: '#5c5c5c',
                 quiet: '#8a8a8a',
-                hair: '#e8e8e8',
-                fill: { DEFAULT: '#f4f3f1', 2: '#ecebe8' }
+                hair: '#e2e2dd',
+                fill: { DEFAULT: '#f3f3f0', 2: '#e8e8e3' }
             },
             fontFamily: {
                 display: ['"Bebas Neue"', '"Arial Narrow"', 'Impact', 'sans-serif'],
@@ -31,7 +35,7 @@ export default {
                 ease: 'cubic-bezier(.2,.7,.1,1)'
             },
             backgroundImage: {
-                studio: 'linear-gradient(180deg,#1f0504 0%,#8f0f08 30%,#cc330a 62%,#eb6312 100%)'
+                studio: 'linear-gradient(180deg,#f0fac6 0%,#e2f59c 100%)'
             }
         }
     }

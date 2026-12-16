@@ -1,0 +1,130 @@
+[
+ {
+  "slug": "sneaker",
+  "title": "Running sneaker",
+  "fabric": "Footwear",
+  "still": true,
+  "foot": 0.695,
+  "width": 0.797
+ },
+ {
+  "slug": "serum",
+  "title": "Face serum",
+  "fabric": "Beauty",
+  "still": true,
+  "foot": 0.828,
+  "width": 0.291
+ },
+ {
+  "slug": "headphones",
+  "title": "Wireless headphones",
+  "fabric": "Electronics",
+  "still": true,
+  "foot": 0.828,
+  "width": 0.725
+ },
+ {
+  "slug": "coffee",
+  "title": "Coffee beans",
+  "fabric": "Food and drink",
+  "still": true,
+  "foot": 0.828,
+  "width": 0.547
+ },
+ {
+  "slug": "lipstick",
+  "title": "Lipstick",
+  "fabric": "Beauty",
+  "still": true,
+  "foot": 0.828,
+  "width": 0.49
+ },
+ {
+  "slug": "can",
+  "title": "Sparkling water",
+  "fabric": "Food and drink",
+  "still": true,
+  "foot": 0.828,
+  "width": 0.482
+ },
+ {
+  "slug": "lamp",
+  "title": "Mushroom lamp",
+  "fabric": "Home",
+  "still": true,
+  "foot": 0.828,
+  "width": 0.659
+ },
+ {
+  "slug": "handbag",
+  "title": "Quilted mini bag",
+  "fabric": "Fashion",
+  "still": true,
+  "foot": 0.818,
+  "width": 0.795
+ },
+ {
+  "slug": "cereal",
+  "title": "Breakfast cereal",
+  "fabric": "Food and drink",
+  "still": true,
+  "foot": 0.828,
+  "width": 0.622
+ },
+ {
+  "slug": "watch",
+  "title": "Wristwatch",
+  "fabric": "Accessories",
+  "still": true,
+  "foot": 0.828,
+  "width": 0.499
+ },
+ {
+  "slug": "bear",
+  "title": "Plush bear",
+  "fabric": "Toys",
+  "still": true,
+  "foot": 0.828,
+  "width": 0.755
+ },
+ {
+  "slug": "mug",
+  "title": "Speckled mug",
+  "fabric": "Home",
+  "still": true,
+  "foot": 0.74,
+  "width": 0.796
+ },
+ {
+  "slug": "backpack",
+  "title": "Daypack",
+  "fabric": "Bags",
+  "still": true,
+  "foot": 0.828,
+  "width": 0.604
+ },
+ {
+  "slug": "plant",
+  "title": "Snake plant",
+  "fabric": "Home and garden",
+  "still": true,
+  "foot": 0.828,
+  "width": 0.548
+ },
+ {
+  "slug": "bottle",
+  "title": "Insulated bottle",
+  "fabric": "Outdoors",
+  "still": true,
+  "foot": 0.828,
+  "width": 0.415
+ },
+ {
+  "slug": "granola",
+  "title": "Granola",
+  "fabric": "Food and drink",
+  "still": true,
+  "foot": 0.828,
+  "width": 0.617
+ }
+]

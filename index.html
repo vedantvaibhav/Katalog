@@ -3,16 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>ctrl</title>
+    <title>KTLG</title>
     <!-- the loading screen is a splash: once a visit. After that the home comes straight in on the page transition -->
     <script>try { if (sessionStorage.getItem('ktlg-splash')) document.documentElement.classList.add('no-splash'); } catch (e) {}</script>
-    <meta name="description" content="ctrl is conversion rate optimisation for product pages. We make new takes on your product photos, test them against what you run today with real shoppers, and keep only what sells more.">
-    <meta property="og:title" content="ctrl">
+    <meta name="description" content="KTLG keeps your product pages selling, every night: new takes on your product photos, raced against what you run today. Jewellery, protein, skincare, sneakers, any category.">
+    <meta property="og:title" content="KTLG">
     <meta property="og:description" content="Your best product photo hasn't been shot yet.">
-    <meta name="application-name" content="ctrl">
-    <meta name="apple-mobile-web-app-title" content="ctrl">
+    <meta name="application-name" content="KTLG">
+    <meta name="apple-mobile-web-app-title" content="KTLG">
     <meta name="theme-color" content="#0a0a0a">
-    <link rel="icon" type="image/svg+xml" href="/brand/ctrl-mark.svg?v=c1">
+    <link rel="icon" type="image/svg+xml" href="/brand/ktlg-mark.svg?v=k1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Geist+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Geist:wght@300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
@@ -20,32 +20,164 @@
 </head>
 <body class="loading">
     <!-- the mark, drawn once: the logo on the home page and the one on the pages both use it -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 564 564"><path fill="currentColor" fill-rule="evenodd" d="M282 0H564C524 140 430 226 306 250V314C430 338 524 424 564 564H282C126 564 0 438 0 282S126 0 282 0Z M262 0C132 16 66 140 66 282C66 424 132 548 262 564H308C170 546 112 418 112 282C112 146 170 18 308 0Z"/></symbol></svg>
-    <!-- the wardrobe: one studio gradient, and the rail of garments in front of it (src/wardrobe.js) -->
-    <div id="backdrop" aria-hidden="true"></div>
-    <section id="rail" aria-roledescription="carousel" aria-label="The wardrobe. Scroll sideways, drag, or use the arrow keys to see the next garment"></section>
-    <div id="grain"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="mark-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8f25a"/><stop offset="0.55" stop-color="#4fd36b"/><stop offset="1" stop-color="#169c4a"/></linearGradient><symbol id="mark" viewBox="0 0 564 564"><path style="fill: var(--mark-fill, currentColor)" d="M371.46,306.69c44.23,15.85,83.45,40,115.27,73.84,44.91,47.76,70.01,110.18,75.98,175.08.29,3.11.95,5.44-.71,8.35l-210.92-.03-3.07-28.19c-24.86-161.08-130.05-254.16-291.47-267.52l-41.28-1.79.22,30.91c54.6,6.83,107.85,20.15,154.02,50.68,68.99,45.62,99.33,118.5,100.94,199.92.78,5.52.87,10.5-.03,16.01L0,563.82V.03s211.05.02,211.05.02v268.19c17.83.98,33.5-7.8,43.86-21.92,22.95-31.32,25.91-83.51,27.42-122.56.81-20.83.25-40.73-.06-61.58l-.93-61.68,12.34-.5,269.46.06c-1.99,38.75-11.41,74.99-27.11,109.7-15.16,33.5-36.94,63.01-63.51,88.03l-22.31,18.04c-28.85,21.14-60.68,36.11-95,46.77-30.07,9.35-60.25,15.22-91.62,17.32l-22.42,1.5c3.29,1.1,6.52,1.19,10.28,1.58l39.2,4.1c27.84,2.91,53.93,9.94,80.81,19.57Z"/></symbol></svg>
+    <!-- the top of the home: the logo and the nav, where the sheets' .top has them. It scrolls away
+         with the page, as the bar does on every other page -->
+    <header class="home-top">
+        <a id="logo" class="logo" href="./" data-go="home" aria-label="KTLG, home"><svg viewBox="0 0 564 564" aria-hidden="true"><use href="#mark"/></svg><span class="name-mark" aria-hidden="true">KTLG</span></a>
 
-    <a id="logo" class="logo" href="./" data-go="home" aria-label="ctrl, home"><svg viewBox="0 0 564 564" aria-hidden="true"><use href="#mark"/></svg><span class="name-mark" aria-hidden="true">ctrl</span></a>
+        <nav id="nav" class="rownav" aria-label="Main">
+            <a href="#/work" data-go="work" data-scramble><span class="lbl">Work</span></a>
+            <a href="/how-it-works" data-scramble><span class="lbl">How it works</span></a>
+            <a href="/loop" data-scramble><span class="lbl">The loop</span></a>
+            <a href="/journal" data-scramble><span class="lbl">Journal</span></a>
+            <a class="nav-pill nav-hi" href="#/contact" data-go="contact"><span class="lbl">Say hi</span></a>
+            <a class="nav-pill nav-go" href="/audit"><span class="lbl">Free audit</span></a>
+        </nav>
+        <button id="menu" type="button" aria-controls="nav" aria-expanded="false"><span>Menu</span></button>
+    </header>
 
-    <nav id="nav" aria-label="Main">
-        <a href="#/work" data-go="work" data-scramble><span class="lbl">Work</span></a>
-        <a href="/how-it-works" data-scramble><span class="lbl">How it works</span></a>
-        <a href="/loop" data-scramble><span class="lbl">The loop</span></a>
-        <a href="/audit" data-scramble><span class="lbl">Free audit</span></a>
-        <a href="/journal" data-scramble><span class="lbl">Journal</span></a>
-        <a href="#/contact" data-go="contact" data-scramble><span class="lbl">Say hi</span></a>
-    </nav>
-    <button id="menu" type="button" aria-controls="nav" aria-expanded="false"><span>Menu</span></button>
-
-    <!-- the front door: what the studio does, over the stage and never over the figure -->
-    <!-- the front door: one big line behind the garments, and the way in at the foot -->
-    <div id="hero">
-        <p class="hero-line" data-split>Your best product<br> photo hasn't been<br> shot yet<i>.</i></p>
+    <!-- the front door: one screen, white: the big line and the way in at the top, then the studio as
+         a box: products from every aisle pass through it from right to left, one at a time
+         (src/home/studio.js fills it) -->
+    <section id="hero">
+      <!-- the words above the box, as Lusion's are (16 Dec 2026) -->
+      <div class="hero-head">
+        <h1 class="hero-line" data-split>Your store should<br> never clock out<i>.</i></h1>
         <div class="hero-cta">
+            <!-- the main one on the right (the owner, 17 Dec 2026) -->
+            <a class="cta-b" href="/how-it-works">How it works</a>
             <a class="cta-a" href="/audit"><span class="cta-label">Audit my product page</span><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         </div>
+      </div>
+      <div class="studio-box" data-studio aria-hidden="true">
+        <div class="st-glow"></div>
+        <p class="st-tag"></p>
+      </div>
+    </section>
+
+    <!-- the rest of the home, on the grey page: the sections, then the band. Like a
+         page's .sheet it covers the footer, which waits underneath and is lifted off at the end -->
+    <div class="home-sheet">
+        <!-- the brands, non-fashion first: one line drifting left (src/home/sections.js fills it) -->
+        <!-- no label over the logos (the owner, 17 Dec 2026: "remove this") -->
+        <section class="home-sec" data-sec="brands" aria-label="Brands we've made sell">
+            <div class="logo-line rise"></div>
+            <p class="brands-go rise" style="--i:1"><a class="link" href="#/work" data-go="work"><span aria-hidden="true">&#8627;</span> See what we made for them</a></p>
+        </section>
+        <!-- what we do, after variation D of "Four takes on KTLG" (Sai's pick, 16 Dec 2026), and after
+             Ploy's sections: each move a picture of what it does, the section a way on (the owner:
+             "everything has a CTA") -->
+        <section class="home-sec" data-sec="moves" aria-labelledby="h-moves">
+            <div class="panel panel-butter">
+                <div class="intro">
+                    <h2 id="h-moves" class="rise">Your store launched.<br> Then it stopped.</h2>
+                    <div class="aside rise" style="--i:1"><p>Rings, protein, skincare or sneakers: we keep every product page moving, every night.</p><p class="sec-cta"><a class="cta-a" href="/how-it-works"><span class="cta-label">See how it works</span><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p></div>
+                </div>
+                <ol class="steps three">
+                    <li class="step rise" style="--i:0">
+                        <div class="viz viz-watch" aria-hidden="true">
+                            <div class="vw-page"><span class="vw-pic"><img src="/wardrobe/props/protein.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false"></span><span class="vw-lines"><i></i><i></i><i class="vw-price">$39</i><i class="vw-buy"></i></span><span class="vw-scan"></span></div>
+                            <span class="vw-alert a1"><i></i>A rival cut its price 12%</span>
+                            <span class="vw-alert a2"><i></i>Add to cart: 2.1%</span>
+                        </div>
+                        <span class="step-name">Watch</span><span class="step-line">Every page, every rival, every night.</span>
+                    </li>
+                    <li class="step rise" style="--i:1">
+                        <div class="viz viz-make" aria-hidden="true"><ol class="vm-grid"><li style="--bg:#e4dcff; --r:-6deg"><img src="/wardrobe/props/serum.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false"></li><li style="--bg:#cfe2ff; --r:4deg"><img src="/wardrobe/props/serum.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false"></li><li style="--bg:#fbf0a4; --r:-2deg"><img src="/wardrobe/props/serum.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false"></li><li style="--bg:#ffd6ec; --r:7deg"><img src="/wardrobe/props/serum.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false"></li><li style="--bg:#ffffff; --r:-4deg"><img src="/wardrobe/props/serum.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false"></li><li class=won style="--bg:#dcf78a; --r:3deg"><img src="/wardrobe/props/serum.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false"></li><li style="--bg:#f3f3f0; --r:-8deg"><img src="/wardrobe/props/serum.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false"></li><li style="--bg:#e4dcff; --r:5deg"><img src="/wardrobe/props/serum.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false"></li><li style="--bg:#cfe2ff; --r:-3deg"><img src="/wardrobe/props/serum.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false"></li></ol></div>
+                        <span class="step-name">Make</span><span class="step-line">Hundreds of takes on your photos, copy and pages.</span>
+                    </li>
+                    <li class="step rise" style="--i:2">
+                        <div class="viz viz-ship" aria-hidden="true">
+                            <div class="vs-row"><span class="vs-pic"><img src="/wardrobe/props/serum.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false"></span><span class="vs-name">Your photo</span><b style="--w:58%"></b><em>2.1%</em></div>
+                            <div class="vs-row win"><span class="vs-pic vs-take"><img src="/wardrobe/props/serum.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false"></span><span class="vs-name">Take 6</span><b style="--w:84%"></b><em>2.9%</em></div>
+                            <span class="vs-btn"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Approve and ship</span>
+                        </div>
+                        <span class="step-name">Ship</span><span class="step-line">Only a take that beats yours goes live. You approve it.</span>
+                    </li>
+                </ol>
+            </div>
+        </section>
+        <!-- outcomes: three case studies, each its headline number, a picture of what it took, two more
+             of its numbers (all from src/cases.js) and the way into it. src/home/sections.js sets the big
+             numbers to nought so they count up when reached -->
+        <section class="home-sec" data-sec="numbers" aria-labelledby="h-numbers">
+            <div class="panel panel-lilac">
+                <div class="intro">
+                    <h2 id="h-numbers" class="rise">Outcomes.<br> Done for you.</h2>
+                    <div class="aside rise" style="--i:1"><p>Not a report of what to change: the photos, pages and ads, made, tested and shipped.</p><p class="sec-cta"><a class="cta-a" href="#/work" data-go="work"><span class="cta-label">See all the work</span><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p></div>
+                </div>
+                <ul class="nums three">
+                    <li class="num rise" style="--i:0">
+                        <span class="num-who">SHEIN</span>
+                        <b class="num-n" data-tick="5,000+" aria-label="5,000+">5,000+</b><span class="num-l">products given new photos a month</span>
+                        <div class="nv nv-tiles" aria-hidden="true"><img src="/wardrobe/props/perfume.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false"><img src="/wardrobe/props/lipstick.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false"><img src="/wardrobe/props/serum.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false"><img src="/wardrobe/props/ring.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false"><img src="/wardrobe/props/watch.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false"><span>Five photos a product, none reused</span></div>
+                        <dl class="num-mini"><div><dt>88%</dt><dd>fewer attempts to a usable photo</dd></div><div><dt>50%</dt><dd>faster from new style to live</dd></div></dl>
+                        <a class="num-go" href="#/work/shein" data-go="work/shein">Read the SHEIN story<span aria-hidden="true"> &rarr;</span></a>
+                    </li>
+                    <li class="num rise" style="--i:1">
+                        <span class="num-who">Derby</span>
+                        <b class="num-n" data-tick="114%" aria-label="114%">114%</b><span class="num-l">better return on ad spend</span>
+                        <div class="nv nv-bars" aria-hidden="true"><div><span>Before</span><b style="--w:100%"></b><em>14 days</em></div><div class="win"><span>With us</span><b style="--w:71%"></b><em>10 days</em></div><span>From brief to live</span></div>
+                        <dl class="num-mini"><div><dt>40%</dt><dd>lower content costs</dd></div><div><dt>#1</dt><dd>of nine rivals in AI search</dd></div></dl>
+                        <a class="num-go" href="#/work/derby" data-go="work/derby">Read the Derby story<span aria-hidden="true"> &rarr;</span></a>
+                    </li>
+                    <li class="num rise" style="--i:2">
+                        <span class="num-who">Crafeed</span>
+                        <b class="num-n" data-tick="5.2" aria-label="5.2">5.2</b><span class="num-l">average return on ad spend</span>
+                        <div class="nv nv-climb" aria-hidden="true"><ol><li style="--h:6%"></li><li style="--h:9%"></li><li style="--h:13%"></li><li style="--h:19%"></li><li style="--h:27%"></li><li style="--h:38%"></li><li style="--h:52%"></li><li style="--h:70%"></li><li style="--h:100%"></li></ol><span>Campaigns scaled 35x on average</span></div>
+                        <dl class="num-mini"><div><dt>120+</dt><dd>brands, oral care to coffee</dd></div><div><dt>30M+</dt><dd>in ad spend</dd></div></dl>
+                        <a class="num-go" href="#/work/crafeed" data-go="work/crafeed">Read the Crafeed story<span aria-hidden="true"> &rarr;</span></a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <!-- "A team that never sleeps." (the night's film, src/home/night.js) was here: taken off at the
+             owner's word, 17 Dec 2026 ("remove this"); the script and its styles are kept, unused -->
+        <!-- three of Work's cards, each opening its case study over the home (src/home/sections.js) -->
+        <section class="home-sec" data-sec="work" aria-labelledby="h-work">
+            <div class="intro">
+                <h2 id="h-work" class="rise">The work.</h2>
+                <div class="aside rise" style="--i:1"><p>Product pages and the photos, films and ads behind them, for brands in every aisle.</p><p class="sec-cta"><a class="cta-a" href="#/work" data-go="work"><span class="cta-label">See all the work</span><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p></div>
+            </div>
+            <div class="rows"></div>
+        </section>
+
+        <!-- the band, as at the foot of every page -->
+        <section class="band" aria-label="Say hi">
+            <canvas class="band-dots" aria-hidden="true"></canvas>
+            <div class="band-copy">
+                <p class="band-label">Say hi</p>
+                <h2 class="band-line">Send us one product.</h2>
+                <p class="band-sub">We'll make its first challengers and race them against what you run today.</p>
+                <a class="cta-pill" href="#/contact" data-go="contact"><span>Book a call</span><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            </div>
+        </section>
     </div>
+    <!-- the home's footer: the same as the sheet's -->
+    <footer class="foot">
+        <div class="foot-card">
+            <div class="foot-top">
+                <nav aria-label="Footer">
+                    <a href="#/work" data-go="work">Work</a>
+                    <a href="/how-it-works">How it works</a>
+                    <a href="/loop">The loop</a>
+                    <a href="/audit">Free audit</a>
+                    <a href="/journal">Journal</a>
+                    <a href="#/contact" data-go="contact">Say hi</a>
+                </nav>
+                <div class="foot-about">
+                    <svg viewBox="0 0 564 564" aria-hidden="true"><use href="#mark"/></svg>
+                    <p>Conversion rate optimisation for product pages.</p>
+                    <p class="foot-small">&copy; 2026 KTLG</p>
+                </div>
+            </div>
+            <div class="foot-base">
+                <p class="foot-name" aria-hidden="true">KTLG</p>
+                <a class="foot-studio" href="https://shopos.ai" target="_blank" rel="noopener" aria-label="Product of ShopOS Labs"><span class="fs-p" aria-hidden="true">~/ktlg $</span><span aria-hidden="true">product of</span><img src="/brand/shopos-mark.svg" alt="" width="240" height="255" loading="lazy" draggable="false"><b aria-hidden="true">shopos labs</b><i class="fs-caret" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </footer>
 
     <main id="page">
                 <div class="scroller">
@@ -53,14 +185,14 @@
                     <!-- the pages: white, after zypsy.com (the owner's reference, 1 Dec 2026). A short
                          paragraph on the left, the big line on the right, cards and cells below -->
                     <header class="top">
-                        <a class="logo" href="./" data-go="home" aria-label="ctrl, home"><svg viewBox="0 0 564 564" aria-hidden="true"><use href="#mark"/></svg><span class="name-mark">ctrl</span></a>
-                        <nav aria-label="Pages">
+                        <a class="logo" href="./" data-go="home" aria-label="KTLG, home"><svg viewBox="0 0 564 564" aria-hidden="true"><use href="#mark"/></svg><span class="name-mark">KTLG</span></a>
+                        <nav class="rownav" aria-label="Pages">
                             <a href="#/work" data-go="work">Work</a>
                             <a href="/how-it-works">How it works</a>
                             <a href="/loop">The loop</a>
-                            <a href="/audit">Free audit</a>
                             <a href="/journal">Journal</a>
-                            <a href="#/contact" data-go="contact">Say hi</a>
+                            <a class="nav-pill nav-hi" href="#/contact" data-go="contact">Say hi</a>
+                            <a class="nav-pill nav-go" href="/audit">Free audit</a>
                         </nav>
                         <button class="top-menu" type="button" aria-label="Menu" aria-controls="nav">Menu</button>
                         <a class="top-back" href="#/work" data-go="work"><span aria-hidden="true">&larr;</span> <span class="top-back-label">All work</span></a>
@@ -131,12 +263,12 @@
                                 <div class="foot-about">
                                     <svg viewBox="0 0 564 564" aria-hidden="true"><use href="#mark"/></svg>
                                     <p>Conversion rate optimisation for product pages.</p>
-                                    <p class="foot-small">&copy; 2026 ctrl</p>
+                                    <p class="foot-small">&copy; 2026 KTLG</p>
                                 </div>
                             </div>
                             <div class="foot-base">
-                                <p class="foot-name" aria-hidden="true">ctrl</p>
-                                <a class="foot-studio" href="https://shopos.ai" target="_blank" rel="noopener" aria-label="Product of ShopOS Labs"><span class="fs-p" aria-hidden="true">~/ctrl $</span><span aria-hidden="true">product of</span><img src="/brand/shopos-mark.svg" alt="" width="240" height="255" loading="lazy" draggable="false"><b aria-hidden="true">shopos labs</b><i class="fs-caret" aria-hidden="true"></i></a>
+                                <p class="foot-name" aria-hidden="true">KTLG</p>
+                                <a class="foot-studio" href="https://shopos.ai" target="_blank" rel="noopener" aria-label="Product of ShopOS Labs"><span class="fs-p" aria-hidden="true">~/ktlg $</span><span aria-hidden="true">product of</span><img src="/brand/shopos-mark.svg" alt="" width="240" height="255" loading="lazy" draggable="false"><b aria-hidden="true">shopos labs</b><i class="fs-caret" aria-hidden="true"></i></a>
                             </div>
                         </div>
                     </footer>
@@ -144,7 +276,7 @@
     </main>
 
     <div id="loader">
-        <p class="word" aria-label="ctrl, loading"><i>c</i><i>t</i><i>r</i><i>l</i></p>
+        <p class="word" aria-label="KTLG, loading"><i>K</i><i>T</i><i>L</i><i>G</i></p>
         <div class="note"></div>
     </div>
 

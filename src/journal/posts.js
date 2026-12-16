@@ -9,6 +9,10 @@
 //   :::stat value | label  a big number tile (consecutive ones share a row)
 import { marked } from 'marked';
 import { highlight, langLabel } from './highlight.js';
+import { parseFrontMatter, slugify, orderPosts } from './order.js';
+
+// the other modules import these from here
+export { parseFrontMatter, slugify };
 
 // A post can sit in a series (front matter `series: "Under the hood"`). Posts without one are the
 // first ten, filed as DEFAULT_SERIES. SERIES lists every series that has posts, in this order.
@@ -26,29 +30,8 @@ const files = {
 
 marked.setOptions({ gfm: true, breaks: false });
 
-const unquote = (v) => {
-    v = v.trim();
-    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
-    return v.replace(/\\"/g, '"');
-};
-
-export function parseFrontMatter(raw) {
-    const src = raw.replace(/^﻿/, '').replace(/\r\n?/g, '\n');
-    const m = /^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)/.exec(src);
-    if (!m) return { data: {}, body: src };
-    const data = {};
-    for (const line of m[1].split('\n')) {
-        const kv = /^([A-Za-z][\w-]*)\s*:\s*(.*)$/.exec(line);
-        if (kv) data[kv[1]] = unquote(kv[2]);
-    }
-    return { data, body: src.slice(m[0].length) };
-}
-
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const inline = (s) => marked.parseInline(s.trim());
-
-export const slugify = (s) => String(s).toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, '')
-    .replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-').replace(/-+/g, '-').slice(0, 64) || 'section';
 
 // The loop glyph: two arcs chasing each other, drawn inline in the callout's label.
 const LOOP_GLYPH = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.7 5.6"/><path d="M4 12a8 8 0 0 1 13.7-5.6"/><path d="M17.7 3v3.6h-3.6"/><path d="M6.3 21v-3.6h3.6"/></svg>';
@@ -153,22 +136,14 @@ function load() {
             html, toc
         });
     }
-    // drafts last, so a real post is always the featured one
-    posts.sort((a, b) => (a.draft - b.draft) || (a.order - b.order) || a.title.localeCompare(b.title));
+    orderPosts(posts);
     // each post's place in its own series, counted from the first
     const bySeries = {};
     for (const p of posts) if (!p.draft) (bySeries[p.series] ||= []).push(p);
     for (const list of Object.values(bySeries)) list.forEach((p, i) => { p.part = i + 1; p.parts = list.length; });
-    // every post's picture: one of sixteen still lifes made in Sloosh as one 4x4 sheet (5 Dec 2026),
-    // warm paper and our dot grid in each (public/journal/j01–j16.jpg; the sheet is gen/sheets/
-    // journal-dots-sheet.jpg). Taken in turn, so no two posts near each other share one
-    posts.forEach((p, i) => { p.thumb = `/journal/j${String(THUMB_ORDER[i % THUMB_ORDER.length]).padStart(2, '0')}.jpg`; });
     return posts;
 }
 
-// the order they are handed out: the phone with its one orange tile first (it holds the featured
-// card's wide crop), then neighbours that differ in colour and subject
-const THUMB_ORDER = [14, 7, 2, 4, 5, 11, 1, 16, 9, 6, 3, 13, 8, 12, 10, 15];
 export const POSTS = load();
 export const SERIES = [
     ...SERIES_ORDER.filter((s) => POSTS.some((p) => p.series === s)),

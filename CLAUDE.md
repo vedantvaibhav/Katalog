@@ -11,6 +11,185 @@ the owner's request, after two detours: its outfits were first dropped for a gen
 figure, which the owner later said they did not like ("I don't like the 3D that we've built").
 The git remote still points at the original author's repository; nothing here has been committed.
 
+## v2 reskin (branch v2/reskin, 16 Dec 2026): read this before the rules below
+
+Sai asked for a V2: the branding closer to Ploy (ploy.ai), less fashion-heavy (brands across every
+category, CPG included), simpler and more playful, and green rather than orange (many of the brands
+are on Shopify). The owner: keep our structure, take only Ploy's design language, recreate pictures
+in the new colours with Sloosh or Blender as needed. The name is not final (Sai will give it): ctrl
+and the C stay as placeholders. On this branch these override the rules below:
+
+- Colour: the accent is green `#22c55e` (`--green`; small text `--green-ink #15803d`), not
+  Shopify's own greens. `--orange`/`--orange-ink` are kept as the old names, pointing at the green.
+  Big fills and the chips on the ink pills are lime `--lime #d4f55a`. Panels: `--p-lime #dcf78a`,
+  `--p-lilac #e4dcff`, `--p-sky #cfe2ff`, `--p-butter #fbf0a4`, `--p-pink #ffd6ec`.
+- **The call with Sai (16 Dec 2026)**: the name is **KTLG** again (capitals), with the owner's K
+  (`public/brand/ktlg-mark.svg`, the K from `katalog-mark.svg` in the green; `MARK_PATH` in
+  `src/shared/Mark.jsx` and `#mark` in `index.html`); "ctrl" and the C are gone from the site
+  (`ctrl-mark.svg` kept, unused; the easter eggs still answer to both). Copy two or three lines a
+  section, open to any category (jewellery, protein, skincare, sneakers). The home follows variation
+  D of the "KTLG site variations" artifact (Sai leaned toward it; "reduce, way reduce"): the hero
+  "Your store should never clock out.", the brands, "Your store launched. Then it stopped." with
+  three moves (Watch, Make, Ship), "Outcomes. Done for you." (three numbers), "A team that never
+  sleeps." (a night's log, a sample), the work, the band. The takes board, the six-step loop, the
+  journal and the audit panel left the home. Green stays for Sai's review (it was not agreed on the
+  call). Still open: who buys KTLG.ai (about 8,000). The journal's sixteen pictures were made again
+  after the call (Nano Banana 3, 4K, 1.695 credits): one product from each aisle (ring, protein,
+  serum, sneaker, perfume, coffee, linen shirt, headphones, lipstick, chocolate, watch, honey,
+  handbag, phone, bottle, succulent) on the dot paper with a touch of green
+  (`gen/sheets/journal-aisles-sheet.jpg`; the clothes-and-objects set before it is in
+  `gen/journal-dots-green/`). The featured card's wide picture is still the phone from before.
+  **Then replaced by photos from Unsplash** (the owner, 16 Dec 2026: the generated ones were "still
+  so much slop… a bunch of different things. Don't generate; rather, take from Unsplash"): every
+  post has its own free Unsplash photo (j01–j32, 1000px squares; none Unsplash+), chosen for what
+  the post is about (a photo studio, a shirt rack, a shop window, a shopping cart, an eye, dice,
+  slot machines, a warehouse, a factory line…), handed out in display order by
+  `src/journal/order.js`; the first, the pink photo studio, is also the featured card's 21:9
+  picture. Credits and sources: `gen/journal-unsplash/credits.md`. The generated aisle set and
+  its featured phone are kept in `gen/journal-aisles/`. Do not generate journal pictures again.
+- **After the call, the owner's pass (16 Dec 2026)**: the top bar's K is a gradient, lime `#c8f25a`
+  into green `#169c4a` (the flat green was "horrendous"; `#mark-grad` in index.html, `<Mark gradient>`
+  in React, the favicon). Free audit has no icon. The hero: the box shorter, no sentence under the
+  line, the line on two lines ("Your store should / never clock out."), no glow (a flat studio, no
+  shadows under props), and packed after Ploy's hero: products from every aisle built in Blender
+  (`gen/props/build_props.py` models them from primitives; `encode.sh` renders a 4 s turn and encodes
+  it to `public/wardrobe/props/<slug>.webm|mp4|webp`; kind `object` in `src/home/layout.js`) with the
+  maxi and the trench, all behind the words and bouncing (`prop-bounce`). Every section has a CTA
+  (`.sec-cta`, the hero's ink pill). Watch, Make and Ship each show what they do (a page being
+  scanned with two notes, nine takes with one ringed, your photo against the take that beat it with
+  "Approve and ship"); the outcomes are SHEIN, Derby and Crafeed cards with a picture of what it took,
+  two more of the case's numbers and a link into it (all from `src/cases.js`); the night's log has the
+  headphones bouncing beside it.
+- **The owner's pass after that (16 Dec 2026, Lusion's hero as the reference, "the 3D thing, and then
+  I can play around it")**: the hero is a **real-time three.js scene** (`src/home/hero3d.js`, loaded
+  in the background only with WebGL2 and no reduced motion, `src/home/webgl.js`; nothing waits for
+  it, the splash 2.5 s at most; otherwise the old looped videos, `startProps`). A pile of one shape
+  (the K) came between; then the owner: "reverse engineer the first part… their whole physics…
+  make a bunch of products… keep the text outside like Lusion". So: **the words sit above the box**
+  (`.hero-head`: the line on the left, the two pills at the right, level with its foot; stacked on
+  phones) and **the box is only for playing**: 48 products on wide screens (six each of the eight
+  Blender GLBs in `public/models/props/`), 24 on phones, each a **Rapier rigid body** colliding by a
+  convex hull of its own model (`@dimforge/rapier3d-compat`), no gravity, pulled to a line across
+  the box so they heap up and fill it; the pointer is a solid kinematic ball that ploughs through
+  with real contacts; a click throws everything near it. Walls in front and behind keep the heap
+  shallow. Neutral tone mapping, one shadow-casting key light (desktop). Lusion's own site runs its
+  own physics code; ours copies the behaviour, not their code. `window.__hero3d` in dev.
+  **"A team that never sleeps."** (the owner: no clock, nothing that looks like dummy data, our
+  colour, a plain background, and on the right "a story video playing in 2D" like the loop's
+  scenes) is a flat lime panel: the words and the CTA on the left, and on the right a short film
+  (`src/home/night.js`, styles `.nf-*` in site.css): six scenes of 4.6 s on our dot grid (reads
+  every page; a rival cuts a price; new takes of your best seller; a title rewritten letter by
+  letter; the size guide lifted above the fold; a take beats your photo, approved and shipped),
+  a bar for each along the top (a tap plays it), the time and line in an ink pill at the foot. It
+  plays while on screen, from the first scene; with reduced motion each scene shows its end.
+  **No "A sample, not client data." on the home** any more (the owner: "this is gonna go live").
+  The last orange on the site was
+  `public/work/variations/v01.jpg` (the orange studio, now the lime studio, recoloured round a person
+  mask) and `v14.jpg`'s dots (green); the originals are in `gen/variations-orange/`. /loop's ring sits
+  still on landing (no shadow, no hover); the scroll zooms and swings it left, then hands over to the
+  board, without stepping through the six stages.
+- **The hero is the studio now (16 Dec 2026; this replaces the box of products with physics above)**.
+  The owner on the pile: "not looking good at all… not able to land that it is more than a fashion
+  company". They sent a reference (a soda can floating in a periwinkle studio, a glow in the middle)
+  and chose it from four ideas on a test page (`lab.html`, `src/lab/`, dev server only, not built):
+  "I want the elements to come from right to left and keep on going in that manner only, not
+  everything should be visible. The stand should not be required, it should just come in center",
+  and "way more detailed items". So `.studio-box` (`data-studio`) holds `.st-glow`, the `.st-tag`
+  pill (aisle and name of the one in the middle) and a **procession** (`src/home/studio.js`,
+  `startStudio`, styles `.st-*` in site.css): sixteen loops with alpha, a product then a garment,
+  pass from right to left one at a time, each small and soft at the right, big and sharp in the
+  middle where it lingers (`STEP` 5.6 s, played at 0.7 speed), small and soft leaving at the left.
+  Plain DOM and `<video>`, no WebGL; a loop is fetched only as it nears the box; it stops under a
+  sheet and off screen; stills with reduced motion. `window.demo.props.clock = i * 5.6 + 0.3`
+  brings item i to the middle. **The background is the reference's** (the owner: "the background
+  should be like the reference I gave you"): a deep blue-grey room `#54627c` to `#a6b5d3`, darker
+  corners, a grey haze along the top, a wide band of near-white light across the middle leaning 8
+  degrees. It is not green: the owner chose it over "our lime" and a white studio. The eight
+  products (sneaker, perfume, headphones, serum, handbag, watch, protein tub, lipstick; unbranded)
+  are **made in Sloosh**: a picture (Nano Banana 3, 3:4, 2K, 0.756 credits) and a 5 s turn that
+  starts and ends on it (Kling 4.5 preview, 1080p, 14.775), on flat `#ccd1de`, cut out frame by
+  frame and packed to `public/wardrobe/gen/<slug>.webm|mp4|webp` (960×1200). `gen/hero-turns/`
+  keeps the pictures, the videos and the scripts (`turn.sh <slug> [solid]`; rembg, installed with
+  the owner's OK). 124.248 credits in all. Known: the protein tub's label shifts as it turns; the
+  perfume's clear glass is cut solid with a faint blue tint (fine on this background, shows on a
+  pale one); the HEVC files for Safari and iPhones are untested. `src/home/hero3d.js`, `webgl.js`,
+  `startProps` and `public/models/props/` are kept, unused.
+- **The owner's pass (17 Dec 2026)**: the top bar's links (Work, How it works, The loop, Journal) are
+  words only, no icons (Say hi keeps its icon; Free audit had none); the footer's hover icons stay.
+  More room between the bar and the first words: a page's headline starts `clamp(60px, 6.6vw,
+  112px)` under the bar (was `clamp(44px, 5vw, 88px)`), the home's `clamp(32px, 3.8vw, 60px)`. The
+  studio moves quicker and holds longer (`STEP` 5.6 s of which `MOVE` 1.25 s; was a 4.4 s glide) and
+  its pill names the aisle only, one word ("Sneakers", "Outerwear"). /loop: the winner no longer
+  flies from the wheel's last circle into the board; the wheel keeps it and leaves with the page,
+  and the board's control fades and rises in once the board is up (`SHOW_AT` in `Board.jsx`).
+  Then: the "Brands we've made sell" label over the logos is gone; the pointer ring (`src/eggs/cursor.js`)
+  is green with a lime "SKU" label; the hero's main pill sits on the right ("How it works", then "Audit
+  my product page"); **"A team that never sleeps." is off the home** (`src/home/night.js` and the
+  `.nf-*`/`.ns-*` styles kept, unused).
+- Every page is white (`--paper #fff`; the owner, 16 Dec 2026: the home's white on every page), with
+  light grey cards (`--fill #f3f3f0`); inside a colour panel cards are white. (Light grey `#f2f2ef`
+  pages with white cards, after Ploy, came first.)
+- **The top bar, every page: one row after Ploy's** (the owner: "don't keep it vertical", then the
+  same on every page, then "icons to all navbar items"). The logo, then Work · How it works · The
+  loop · Journal, each with its Lucide icon (`src/shared/nav-icons.js`) always shown, then "Say hi"
+  (grey pill) and "Free audit" (ink pill, lime icon) at the right; the page you are on sits on a soft
+  grey pill. 38px tall, 12px down, so the bar is 62px and the row's middle is the logo's. `.rownav`
+  in site.css (the home's `#nav` and the sheets' `.top nav`) and `.tb-nav` in tokens.css (the React
+  `TopBar`, which puts the two pills last whatever `NAV`'s order) carry the same numbers; under
+  960px the links sit closer. Phones keep Menu; its sheet lists the row's order. Detail pages keep
+  only their back link. A page's headline now starts at **(35, 157) at 1440×900** (the bar's 62px,
+  then `clamp(60px, 6.6vw, 112px)`; was (35, 134) until 17 Dec 2026; (16, 122) on a phone); this replaces (35, 235) and the stacked nav in the rules below.
+- Headlines (page, section, band, footer word, big numbers, the phone menu's links) are **Bebas Neue
+  capitals** (the owner picked it from a sheet of free condensed faces; FK Screamer, Ploy's, is
+  paid). Everything else stays Geist. `.hd-xl` `clamp(48px, 9vw, 148px)/.86`, `.hd-2`
+  `clamp(38px, 5vw, 84px)/.88`; on phones h1 `clamp(44px, 13vw, 64px)`, the band 46px. Still two
+  lines at most.
+- Colour panels (`.panel .panel-lilac` etc. in tokens.css): a section on one flat colour, 24px
+  corners, inside the page's edges; a hairline grid on one becomes white cards. Used on /loop's
+  numbers (lilac) and How it works' brands (sky). The band on every page is white (the owner, 16 Dec 2026: "keep this section white"), its dots and lime chip as before.
+- The home (16 Dec 2026, rebuilt as a scrolling page; the rail is retired, `src/wardrobe.js` is kept,
+  unused). `index.html`: `.home-top` (logo, nav, Menu; scrolls away with the page), `#hero` (white, and in it
+  `.studio-box`, the pale lime studio `--studio #f0fac6 → #e2f59c` as **a box after Ploy's hero** (the
+  owner, 16 Dec 2026: "can we do exactly like Ploy"): 24px corners, inside the page's edges, from just
+  under the top bar to `clamp(100px, 13svh, 128px)` above the window's foot, so the brands peek in
+  under it; in its middle a big headline (Bebas `min(10.2vw, 15.5vh)`, up to 196px, thickened with a
+  0.022em text stroke: the owner asked for "richer text like this"), one sentence in Geist 500 ink,
+  and two pills, "Audit my product page" (ink, lime chip) and "How it works" (white). Round them
+  float **the garments rendered in Blender** (the owner, 16 Dec 2026: "use the 3Ds we built before.
+  Less of these… these are not the best ones"), playing their loops: `src/home/layout.js`
+  `HERO_WIDE` four (the maxi and the trench big at the sides, the liquid puffer and the satin gown
+  small above them), `HERO_PHONE` the same four in the corners; a prop is sized by the box's height but capped by its width
+  (`cqw`), so a narrow box shrinks them; a little pointer movement on fine pointers, `startProps` in
+  `src/home/props.js`). The nav is the row above. Shadows on the home are faint (the owner found them harsh twice),
+  then `.home-sheet` (since the call, D's flow above; what follows is the version before it): brands (the label centred, bigger logos
+  drifting, non-fashion first), the idea (sky panel: two blocks of the same height holding pictures
+  only (the owner): your photo, the trench on the studio's lime, and a board of a hundred takes after
+  GitHub's contribution graph, each square the trench set a little differently on its shade, darker
+  the closer it came, the winner in green ink with a ring, filled by `src/home/sections.js` from a
+  fixed seed; the key and "The winner ships." under the blocks; "A sample, not client data."),
+  the loop (butter panel: six step cards, each with a garment's still floating at its top), numbers (lilac: five figures), work
+  (three case cards), journal (the front page's first three posts, read at build time through
+  `virtual:journal-index`, so the reader's bundle stays off the home), audit (pink panel with the
+  button, the maxi's still hanging off its corner and drifting with the scroll, `startDrift`; the
+  other panels lost their props), then the band (white) and the footer. Work, a case study and Say hi still open as sheets over the home, which keeps
+  its scroll position under them. The sixteen product stills from every aisle, now unused on the home
+  (`public/wardrobe/products.json`, `public/wardrobe/products/`), cut from one Sloosh sheet,
+  `gen/sheets/products-v2-sheet.jpg`, on flat grey and keyed out; a still floats (CSS), its shadow (light, the owner asked for less) at
+  its own base (`foot`, `width` in the json). Full lime behind the products was tried: the green
+  products vanished into it.
+- Transition from the home: it is "the studio" (the slide) only with no sheet open and scrolled less
+  than 0.6 of a screen (`page-slide.head.js`); further down it counts as a page, so a link out of the
+  journal section fades like any white page to white page.
+- The journal's sixteen still lifes and its featured picture were repainted in Sloosh with green
+  where they had orange (`gen/sheets/journal-dots-sheet-green.jpg`,
+  `journal-featured-wide-green.jpg`; the orange originals are in `gen/journal-orange/`). A hue
+  shift in code was tried first and left orange in the shadows.
+- Not yet reskinned: the case study pictures (client work, left as they are), the one-product sheet
+  and its variations that How it works and /loop are built on (still the fashion two-piece), the
+  audit's result story cards and PNG export (their own dark orange look), /design-system and
+  `src/ds/data.js`, the easter eggs.
+- Sloosh spent on v2: 6.78 credits (four sheets at 1.695).
+
 ## ctrl design rules (source of truth, 2 Dec 2026; 11 Dec 2026: renamed to ctrl, copy from Sai's brief)
 
 **Read this first. It is current, and it wins over anything older below** (the sections after it

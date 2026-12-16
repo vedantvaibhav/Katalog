@@ -10,27 +10,41 @@
 @tailwind utilities;
 
 :root {
+    /* v2 (16 Dec 2026): Ploy's design language on our structure. A white page (the owner, 16 Dec 2026:
+       every page white, as the home) with light grey cards, one green, a lime for big fills, colour
+       panels, Bebas Neue capitals for headlines. */
     --paper: #ffffff;
     --ink: #141414;
     --body: #5c5c5c;
     --quiet: #8a8a8a;
-    --hair: #e8e8e8;
-    --fill: #f4f3f1;
-    --fill-2: #ecebe8;          /* a deeper fill: hover on a chip, the case study card's lower half */
+    --hair: #e2e2dd;
+    --fill: #f3f3f0;            /* cards are light grey on the white page (inside a colour panel, white) */
+    --fill-2: #e8e8e3;          /* a deeper fill: hover on a chip, the case study card's lower half */
     /* pills are light grey with black text (the owner, 2 Dec 2026); white on a soft-fill card */
-    --pill: #e9e7e3;
-    --pill-on: #d8d6d1;         /* a chip that is picked */
-    --glass: rgba(244, 243, 241, .86);   /* a tag on a picture, frosted */
+    --pill: #e6e6e0;
+    --pill-on: #d3d3cc;         /* a chip that is picked */
+    --glass: rgba(255, 255, 255, .82);   /* a tag on a picture, frosted */
     --dash: #d9d9d9;
-    --orange: #ff5b0f;
-    --orange-ink: #e24a05;
-    --band: linear-gradient(180deg, #cc330a 0%, #eb6312 100%);
+    /* the accent is green now; --orange is its old name, kept so nothing breaks */
+    --green: #22c55e;
+    --green-ink: #15803d;       /* the green, for small text on the page */
+    --lime: #d4f55a;            /* big fills: the home, chips on the ink pills, a highlight */
+    --orange: var(--green);
+    --orange-ink: var(--green-ink);
+    /* colour panels, after Ploy: whole sections on a flat colour, rounded */
+    --p-lime: #dcf78a;
+    --p-lilac: #e4dcff;
+    --p-sky: #cfe2ff;
+    --p-butter: #fbf0a4;
+    --p-pink: #ffd6ec;
+    --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+    --band: linear-gradient(180deg, #d4f55a 0%, #c2ee3a 100%);
     /* night, kept for the story cards and the design system page */
     --cream: #f6efe6;
     --night: #1f0504;
     --night-2: #2b0806;
     --line-dark: rgba(246, 239, 230, .12);
-    --studio: linear-gradient(180deg, #1f0504 0%, #8f0f08 30%, #cc330a 62%, #eb6312 100%);
+    --studio: linear-gradient(180deg, #f0fac6 0%, #e2f59c 100%);
     --studio-deep: linear-gradient(180deg, #1f0504 0%, #3d0806 38%, #7a1208 72%, #a8280b 100%);
     --edge: clamp(16px, 2.4vw, 36px);
     --pad: clamp(16px, 1.6vw, 24px);
@@ -44,15 +58,15 @@
 
 html { background: var(--paper); }
 body { background: var(--paper); color: var(--ink); font: 400 15px/1.55 Geist, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
-::selection { background: var(--orange); color: #fff; }
+::selection { background: var(--lime); color: var(--ink); }
 
 @layer components {
     .wrap { max-width: 1560px; margin: 0 auto; padding-left: var(--edge); padding-right: var(--edge); }
     .section { padding-top: var(--section); }
 
     /* type */
-    .hd-xl { font-family: Geist, sans-serif; font-weight: 300; font-size: clamp(32px, 6.2vw, 104px); line-height: .98; letter-spacing: -0.035em; color: var(--ink); text-wrap: balance; }
-    .hd-2 { font-family: Geist, sans-serif; font-weight: 300; font-size: clamp(26px, 3.4vw, 56px); line-height: 1.04; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+    .hd-xl { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(48px, 9vw, 148px); line-height: .86; letter-spacing: .002em; color: var(--ink); text-wrap: balance; }
+    .hd-2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(38px, 5vw, 84px); line-height: .88; letter-spacing: .004em; color: var(--ink); text-wrap: balance; }
     .t-card { font-family: Geist, sans-serif; font-weight: 400; font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
     .t-body { font-size: 15px; line-height: 1.55; color: var(--body); }
     .t-meta { font-size: 13px; line-height: 1.4; color: var(--quiet); }
@@ -95,6 +109,16 @@ body { background: var(--paper); color: var(--ink); font: 400 15px/1.55 Geist, "
     .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--hair); font: 500 15px/1.2 Geist, sans-serif; min-height: 44px; padding: 12px 22px; transition: box-shadow .2s var(--ease); }
     .btn-ghost:hover { box-shadow: inset 0 0 0 1px var(--ink); }
     .card-fill { background: var(--fill); border-radius: 10px; }
+    /* a colour panel (v2, after Ploy): a whole section on one flat colour, rounded, inside the
+       page's edges; cards on it are white, hairline grids on it become white cards */
+    .panel { border-radius: 24px; padding: clamp(28px, 4.4vw, 72px) clamp(18px, 3vw, 48px); --pill: #fff; }
+    .panel-lime { background: var(--p-lime); }
+    .panel-lilac { background: var(--p-lilac); }
+    .panel-sky { background: var(--p-sky); }
+    .panel-butter { background: var(--p-butter); }
+    .panel-pink { background: var(--p-pink); }
+    .panel .hairgrid { gap: 10px; background: transparent; border: 0; }
+    .panel .hairgrid > * { background: #fff; border-radius: 10px; }
     .hair-t { border-top: 1px solid var(--hair); }
     /* the hairline grid: cells share 1px lines */
     .hairgrid { display: grid; gap: 1px; background: var(--hair); border: 1px solid var(--hair); }
@@ -103,11 +127,11 @@ body { background: var(--paper); color: var(--ink); font: 400 15px/1.55 Geist, "
 }
 
 /* The page lifts off the footer at the end: everything before it is one opaque sheet above it. */
-.sheet { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; background: #fff; }
+.sheet { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; background: var(--paper); }
 
 /* The top bar, in the same place and size as the home's (src/site.css .top / .logo): not fixed, the
    logo's top and the nav's top 18px down, the mark 26px beside ctrl at 16px, the nav 16px/1.3. */
-.tb { position: relative; z-index: 40; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: calc(18px + env(safe-area-inset-top, 0px)) var(--edge) 0; background: var(--paper); }
+.tb { position: relative; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 20px; box-sizing: border-box; height: calc(62px + env(safe-area-inset-top, 0px)); padding: calc(12px + env(safe-area-inset-top, 0px)) var(--edge) 12px; background: var(--paper); }
 /* the logo, Menu and the back link are small: padding (taken back by a negative margin, so nothing moves) makes each at least 44px to a finger */
 .tb-logo { display: inline-flex; align-items: center; gap: 10px; padding: 9px 12px 9px 0; margin: -9px -12px -9px 0; color: var(--ink); text-decoration: none; }
 .tb-mark { flex: none; display: block; width: 26px; height: 26px; color: var(--orange); transition: transform .5s var(--ease); }
@@ -116,24 +140,30 @@ body { background: var(--paper); color: var(--ink); font: 400 15px/1.55 Geist, "
 .tb-logo { position: relative; }
 .tb-logo::after { content: ""; position: absolute; left: 0; top: 50%; width: 26px; height: 26px; margin-top: -13px; pointer-events: none;
     background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .9) 50%, transparent 65%) 130% 0 / 300% 100% no-repeat;
-    -webkit-mask: url(/brand/ctrl-mark.svg) center / contain no-repeat; mask: url(/brand/ctrl-mark.svg) center / contain no-repeat; }
+    -webkit-mask: url(/brand/ktlg-mark.svg) center / contain no-repeat; mask: url(/brand/ktlg-mark.svg) center / contain no-repeat; }
 .tb-logo:hover::after { animation: k-shimmer .9s cubic-bezier(.2, .7, .1, 1); }
 @keyframes k-shimmer { from { background-position: 130% 0; } to { background-position: -30% 0; } }
-/* the nav's icons (Lucide, src/shared/nav-icons.js): beside the link on hover, in the link's colour, drawn in */
-.nav-ic-wrap { position: absolute; right: 100%; top: 50%; margin-right: 8px; translate: 4px -50%; width: 15px; height: 15px; opacity: 0; transition: opacity .25s, translate .35s cubic-bezier(.2, .7, .1, 1); pointer-events: none; }
-.nav-ic-wrap .nav-ic { display: block; width: 15px; height: 15px; color: currentColor; }
-.nav-ic-wrap .nav-ic > * { stroke-dasharray: 80; stroke-dashoffset: 80; transition: stroke-dashoffset .6s cubic-bezier(.2, .7, .1, 1); }
-.tb-nav a:hover .nav-ic-wrap, .tb-nav a:focus-visible .nav-ic-wrap { opacity: 1; translate: 0 -50%; }
-.tb-nav a:hover .nav-ic > *, .tb-nav a:focus-visible .nav-ic > * { stroke-dashoffset: 0; }
-.tb-nav a[aria-current="page"]:hover::before { opacity: 0; }
-/* and an underline under the icon and the word together, drawn in from the right */
-.tb-nav a::after { content: ""; position: absolute; left: -23px; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.2, .7, .1, 1); pointer-events: none; }
-.tb-nav a:hover::after, .tb-nav a:focus-visible::after { transform: scaleX(1); }
+/* the nav, one row after Ploy's (the owner, 16 Dec 2026), the same as the home's (src/site.css
+   .rownav): the links with their icons always shown, then "Say hi" and "Free audit" as pills at the
+   right; the page you are on on a soft grey pill. 38px tall, 12px down: the bar is 62px */
 .tb-name { font: 500 16px/1 Geist, sans-serif; letter-spacing: .02em; white-space: nowrap; color: var(--ink); }
-.tb-nav { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
-.tb-nav a { position: relative; font: 400 16px/1.3 Geist, sans-serif; color: var(--quiet); white-space: nowrap; transition: color .15s; }
-.tb-nav a:hover, .tb-nav a[aria-current="page"] { color: var(--ink); }
-.tb-nav a[aria-current="page"]::before { content: ""; position: absolute; left: -11px; top: 50%; width: 5px; height: 5px; margin-top: -2px; border-radius: 50%; background: var(--orange); }
+.tb-nav { flex: 1; display: flex; align-items: center; gap: clamp(2px, .5vw, 8px); margin-left: clamp(20px, 2.8vw, 44px); }
+.tb-nav a { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 12px; border-radius: 999px; font: 400 15px/1 Geist, sans-serif; color: rgba(20, 20, 20, .66); white-space: nowrap; transition: color .25s var(--ease), background .25s var(--ease); }
+.tb-nav a:hover { color: var(--ink); background: rgba(20, 20, 20, .05); }
+.tb-nav a[aria-current="page"] { color: var(--ink); background: rgba(20, 20, 20, .07); }
+.tb-nav .nav-ic-wrap { display: inline-flex; flex: none; }
+.tb-nav .nav-ic { display: block; width: 16px; height: 16px; color: currentColor; }
+.tb-nav a:not(.nav-pill) .nav-ic-wrap { display: none; }   /* the links are words only; Say hi keeps its icon (the owner, 17 Dec 2026) */
+.tb-nav a.nav-pill { padding: 0 16px 0 14px; font-weight: 500; color: var(--ink); }
+.tb-nav .nav-hi { margin-left: auto; background: #ecebe8; }
+.tb-nav .nav-hi:hover, .tb-nav .nav-hi[aria-current="page"] { background: #e2e1dc; }
+.tb-nav .nav-hi + .nav-go { margin-left: 2px; }
+.tb-nav a.nav-go { background: var(--ink); color: #fff; }
+.tb-nav a.nav-go:hover { background: #000; }
+.tb-nav .nav-go .nav-ic-wrap { display: none; }   /* Free audit: words only (the owner, 16 Dec 2026) */
+.tb-nav a.nav-go { padding: 0 18px; }
+.tb-nav a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+@media (max-width: 960px) { .tb-nav a { padding: 0 9px; } .tb-nav a.nav-pill { padding: 0 13px 0 11px; } }
 .tb-menu { display: none; padding: 12px 0 12px 16px; margin: -12px 0 -12px -16px; font: 400 16px/1.3 Geist, sans-serif; color: var(--ink); }
 .tb-menu:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 /* Menu instead of the nav under 760px wide, and in any tall window (3:4 or taller), as the home's pages do
@@ -149,16 +179,16 @@ body { background: var(--paper); color: var(--ink); font: 400 15px/1.55 Geist, "
 
 /* The band every page ends on: a light field of twinkling dots (src/shared/dot-field.js) behind
    one line and a pill. src/site.css carries the same for the home's pages. */
-.band { position: relative; overflow: hidden; margin-top: var(--section); display: grid; place-items: center; height: clamp(560px, 92vh, 880px); background: #f2f1ef; color: var(--ink); }
+.band { position: relative; overflow: hidden; margin: var(--section) var(--edge) var(--edge); border-radius: 24px; display: grid; place-items: center; height: clamp(560px, 92vh, 880px); background: #fff; color: var(--ink); }
 .band-dots { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .band-copy { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 var(--edge); }
 /* a soft lighten behind the words so the characters never fight them */
-.band-label { font-size: 13px; line-height: 1.4; color: #8a8a8a; }
-.band-h { margin-top: 14px; font-family: Geist, sans-serif; font-weight: 300; font-size: clamp(44px, 5.6vw, 92px); line-height: 1; letter-spacing: -0.04em; color: var(--ink); text-wrap: balance; }
-.band-line { margin-top: 18px; max-width: 34ch; font-size: 17px; line-height: 1.45; color: #5c5c5c; text-wrap: balance; }
+.band-label { font-size: 13px; line-height: 1.4; color: rgba(20, 20, 20, .6); }
+.band-h { margin-top: 14px; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(60px, 8.4vw, 140px); line-height: .86; letter-spacing: .004em; color: var(--ink); text-wrap: balance; }
+.band-line { margin-top: 18px; max-width: 34ch; font-size: 17px; line-height: 1.45; color: rgba(20, 20, 20, .72); text-wrap: balance; }
 .band-cta { margin-top: 30px; display: inline-flex; align-items: center; gap: 14px; height: 52px; padding: 0 7px 0 24px; border-radius: 999px; background: var(--ink); color: var(--cream);
     font: 500 16px/1 Geist, sans-serif; transition: background-color .35s cubic-bezier(.2, .7, .1, 1); }
-.band-chip { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--orange); color: var(--ink); transition: transform .35s cubic-bezier(.2, .7, .1, 1); }
+.band-chip { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--lime); color: var(--ink); transition: transform .35s cubic-bezier(.2, .7, .1, 1); }
 .band-cta:hover, .band-cta:focus-visible { background: #000; }
 .band-cta:hover .band-chip, .band-cta:focus-visible .band-chip { transform: translateX(3px); }
 /* on hover the arrow runs out of the chip's right side and comes back in from the left: the same on
@@ -168,7 +198,7 @@ body { background: var(--paper); color: var(--ink); font: 400 15px/1.55 Geist, "
 @keyframes run-through { 45% { transform: translateX(150%); } 46% { transform: translateX(-150%); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .band-cta .band-chip svg, .ud-send .ud-chip svg { animation: none !important; } }
 .band-cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-@media (max-width: 759px) { .band-h { font-size: 40px; } .band-line { font-size: 15px; } }
+@media (max-width: 759px) { .band-h { font-size: 46px; } .band-line { font-size: 15px; } }
 
 /* The footer: one dark card (after the owner's reference, 2 Dec 2026), held under the page and
    revealed as the page lifts off it. The nav on the left, the studio's line and links on the
@@ -179,23 +209,23 @@ body { background: var(--paper); color: var(--ink); font: 400 15px/1.55 Geist, "
 .foot-top { display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 32px 48px; }
 .foot-nav { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
 .foot-nav a { font: 400 clamp(18px, 1.5vw, 22px)/1.45 Geist, sans-serif; color: #f4f2ee; transition: color .25s cubic-bezier(.2, .7, .1, 1); }
-.foot-nav a:hover, .foot-nav a:focus-visible { color: var(--orange); }
+.foot-nav a:hover, .foot-nav a:focus-visible { color: var(--lime); }
 .foot-info { display: flex; flex-direction: column; align-items: flex-start; text-align: left; max-width: 34ch; }
-.foot-mark { display: block; width: 24px; height: 24px; color: var(--orange); margin-bottom: 16px; }
+.foot-mark { display: block; width: 24px; height: 24px; color: var(--lime); margin-bottom: 16px; }
 .foot-line { font-size: 15px; line-height: 1.5; color: rgba(244, 242, 238, .7); }
 .foot-copy { margin-top: 16px; font-size: 13px; line-height: 1.4; color: rgba(244, 242, 238, .45); }
 .foot-base { align-self: end; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 24px; }
-.foot-word { margin: 0 0 -0.1em -0.04em; font-family: Geist, sans-serif; font-weight: 300; font-size: min(26vw, 44vh); line-height: .8; letter-spacing: 0.03em; white-space: nowrap;
+.foot-word { margin: 0 0 -0.14em -0.02em; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: min(36vw, 56vh); line-height: .8; letter-spacing: 0.01em; white-space: nowrap;
     color: rgba(244, 242, 238, .16); }
 /* bottom right, level with the foot of the letters: the ShopOS credit as a terminal line (the owner,
    5 Dec 2026, option F of eight): "~/ctrl $ product of ✳ shopos labs" in Geist Mono, the prompt in
    orange, the star in the line's own cream (not orange), a blinking orange caret after it */
 /* as far from the bottom as from the right: the page edge both ways (the owner) */
 .foot-studio { display: flex; align-items: center; flex: none; padding-bottom: var(--edge); white-space: nowrap; font: 400 13px/1 "Geist Mono", ui-monospace, monospace; color: rgba(244, 242, 238, 0.55); text-decoration: none; transition: color 0.25s cubic-bezier(.2, .7, .1, 1); }
-.foot-studio .fs-p { margin-right: 0.7em; color: var(--orange); }
+.foot-studio .fs-p { margin-right: 0.7em; color: var(--lime); }
 .foot-studio img { display: block; flex: none; width: 13px; height: auto; margin: 0 0.45em 0 0.65em; opacity: 0.9; }
 .foot-studio b { font-weight: 500; color: #f4f2ee; }
-.foot-studio .fs-caret { display: block; flex: none; width: 8px; height: 15px; margin-left: 4px; background: var(--orange); animation: fs-blink 1s steps(1) infinite; }
+.foot-studio .fs-caret { display: block; flex: none; width: 8px; height: 15px; margin-left: 4px; background: var(--lime); animation: fs-blink 1s steps(1) infinite; }
 @keyframes fs-blink { 50% { opacity: 0; } }
 .foot-studio:hover { color: rgba(244, 242, 238, 0.85); }
 @media (prefers-reduced-motion: reduce) { .foot-studio .fs-caret { animation: none; } }

@@ -18,7 +18,8 @@
         var u;
         try { u = new URL(a.href, location.href); } catch (x) { return; }
         if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search)) return;
-        var from = isHome(location) && !doc.body.classList.contains('page-open') ? 'studio' : 'paper';
+        // the home counts as the studio only near its top (the first screen); scrolled into its white-ish panels it is a page
+        var from = isHome(location) && !doc.body.classList.contains('page-open') && scrollY < innerHeight * 0.6 ? 'studio' : 'paper';
         var to = isHome(u) ? 'studio' : 'paper';
         try { sessionStorage.setItem(KEY, from + '|' + to + '|' + Date.now()); } catch (x) { /* private mode */ }
     });

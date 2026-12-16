@@ -89,7 +89,7 @@ function Summary({ r, onReplay, onRestart, onSave, onCopy, saveState, copyState 
     const want = r.answers.feeling;
     const level = (v) => LEVEL_WORD[v > 0.78 ? 'signature' : v > 0.58 ? 'steady' : v > 0.38 ? 'free' : 'open'];
     return (
-        <div className="wrap relative pt-[clamp(32px,4vw,72px)]">
+        <div className="wrap relative pt-[clamp(60px,6.6vw,112px)]">
             <div className="intro">
                 <Rise className="intro-h" now>
                     <p className="t-meta mb-3">Your product photos feel like</p>

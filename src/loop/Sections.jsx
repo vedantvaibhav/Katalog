@@ -42,6 +42,8 @@ const STATS = [
 export function Proof() {
     return (
         <section className="wrap section" aria-labelledby="proof-h">
+            {/* v2: on a lilac panel, the numbers on white cards (after Ploy) */}
+            <div className="panel panel-lilac">
             <div className="intro">
                 <Rise as="h2" id="proof-h" className="intro-h hd-xl">Loops already live.</Rise>
             </div>
@@ -54,6 +56,7 @@ export function Proof() {
                     </Rise>
                 ))}
             </ul>
+            </div>
         </section>
     );
 }

@@ -72,7 +72,7 @@ export function Intro({ images, setImages, onStart }) {
     }, []);
 
     return (
-        <section className="wrap relative pt-[clamp(32px,4vw,72px)]">
+        <section className="wrap relative pt-[clamp(60px,6.6vw,112px)]">
             <div className="intro">
                 <Rise as="h1" now className="intro-h hd-xl">Get a free product page audit.</Rise>
             </div>

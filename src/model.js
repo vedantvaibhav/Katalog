@@ -1,50 +1,47 @@
-// The home page (branch home-wardrobe, an experiment): the wardrobe, a rail of garments on ghost
-// bodies, each a seamless loop rendered in Blender, that you scroll through sideways
-// (src/wardrobe.js). The garments and their names are listed in
-// public/wardrobe/wardrobe.json, written by the session folder's wardrobe/manifest.py. There is no
-// caption on screen: the owner wanted the garments alone.
+// The home page (v2, 16 Dec 2026): a page that scrolls. One screen of the words over the studio, a box
+// that products from every aisle pass through (#hero, src/home/studio.js), then the sections on the
+// white page, the band and the footer (index.html). Work, a case study and Say hi come up over it as
+// sheets (src/pages.js).
 //
-// The mannequin, its outfits and the 3D stage are gone from this branch (src/splat/ and
-// src/stage.js are left in place, unused).
+// Retired and kept in the repo, like src/splat/ and src/stage.js: the rail of garments
+// (src/wardrobe.js), the floating props (startProps in src/home/props.js) and the box of products
+// with physics (src/home/hero3d.js).
 import { startEggs } from './eggs/index.js';
 import { Loader } from './loader.js';
 import { Pages } from './pages.js';
-import { Wardrobe } from './wardrobe.js';
+import { startDrift } from './home/props.js';
+import { startStudio } from './home/studio.js';
+import { renderSections } from './home/sections.js';
 
 startEggs();
 
-// the loading screen and the pages come first, so the count shows while the first garment arrives
+// the loading screen and the pages come first, so the splash shows while the props arrive
 const loader = new Loader(document.getElementById('loader'));
 const pages = new Pages();
+// the sections under the hero that are made from data (the brands, the work and journal cards). Now,
+// before anything is awaited: the home's watcher in src/pages.js is already looking for their cards
+renderSections(document.querySelector('.home-sheet'));
 const base = import.meta.env.BASE_URL;
 
-let looks;
-try {
-    const res = await fetch(`${base}wardrobe/wardrobe.json`);
-    if (!res.ok) throw new Error(`wardrobe.json: ${res.status}`);
-    looks = await res.json();
-} catch (err) {
-    loader.fail('The wardrobe could not be loaded. Check your connection and reload the page.');
-    throw err;
-}
+// The hero (src/home/studio.js): ready() resolves once the first product's still has arrived (2.5 s at
+// most), pause(covered) stops it while a sheet covers the home. Plain DOM and video, so every browser
+// gets it; with reduced motion it shows stills.
+const props = startStudio({ box: document.querySelector('[data-studio]'), base });
 
-const wardrobe = new Wardrobe(document.getElementById('rail'), looks, { base });
-wardrobe.update(0);
 // The loading screen is a splash, once a visit. After that (coming back from /loop, a reload) the
-// home is simply there: the rail starts at once and the first garment's video arrives under its poster.
+// home is simply there, and the products arrive under it.
 const splash = !document.documentElement.classList.contains('no-splash');
 if (splash) {
-    await wardrobe.ready(p => loader.set(0.95 * p));
+    await props.ready(p => loader.set(0.95 * p));
     loader.set(1);
-    wardrobe.start();
     await loader.leave();
     try { sessionStorage.setItem('ktlg-splash', '1'); } catch { /* private mode: the splash shows again */ }
 } else {
     loader.skip();
-    wardrobe.start();
-    wardrobe.ready();
+    props.ready();
 }
-pages.onChange = open => wardrobe.pause(open);
-if (pages.current) wardrobe.pause(true);
+startDrift(document.querySelector('.home-sheet'));
+pages.onChange = open => props.pause(open);
+if (pages.current) props.pause(true);
 
-window.demo = { wardrobe, pages, loader };
+window.demo = { props, pages, loader };

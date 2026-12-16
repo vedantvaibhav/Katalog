@@ -54,7 +54,10 @@ export class Wardrobe {
 
         this.slides = looks.map((look, i) => {
             const fig = document.createElement('figure');
-            fig.className = 'look';
+            fig.className = look.still ? 'look still' : 'look';
+            // a still's shadow sits at its own base, as wide as it is (products.json: foot, width)
+            if (look.foot) fig.style.setProperty('--foot', look.foot);
+            if (look.width) fig.style.setProperty('--wide', look.width);
             fig.setAttribute('role', 'group');
             fig.setAttribute('aria-roledescription', 'slide');
             fig.setAttribute('aria-label', `${i + 1} of ${this.n}: ${look.title}, ${look.fabric}`);
@@ -91,7 +94,7 @@ export class Wardrobe {
             first.poster.onload = first.poster.onerror = resolve;
         });
         onProgress(0.4);
-        if (reduced.matches) return;
+        if (reduced.matches || first.look.still) return;
         this.load(first);
         await new Promise(resolve => {
             const v = first.video;
@@ -141,11 +144,12 @@ export class Wardrobe {
     setPoster(s) {
         if (s.posterSet) return;
         s.posterSet = true;
-        s.poster.src = `${this.base}wardrobe/${s.look.slug}.webp`;
+        // a still (a product, v2) lives in wardrobe/products/ and has no video
+        s.poster.src = `${this.base}wardrobe/${s.look.still ? 'products/' : ''}${s.look.slug}.webp`;
     }
 
     load(s) {
-        if (s.loaded) return;
+        if (s.loaded || s.look.still) return;
         s.loaded = true;
         s.video.preload = 'auto';
         s.video.src = `${this.base}wardrobe/${s.look.slug}.${EXT}`;
@@ -261,7 +265,9 @@ export class Wardrobe {
         const margin = small ? 10 : 22;
         const bottom = small ? 84 : 14;     // on a phone it sits above the two links at the foot
         const ts = th / h;
-        const tx = vw - margin - (th * 0.8) / 2 - vw / 2;
+        // the frame's middle across: 60% of the width on a wide screen (site.css .look), the middle on a phone
+        const cx = small ? vw / 2 : vw * 0.6;
+        const tx = vw - margin - (th * 0.8) / 2 - cx;
         const ty = vh - bottom - th / 2 - cy;
         this.poses = [
             { d: -1, x: -0.3 * vw, y: -0.34 * vh, s: 0.6, o: 0, b: 12 },

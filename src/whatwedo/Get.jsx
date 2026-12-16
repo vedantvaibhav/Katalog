@@ -78,6 +78,8 @@ const unescape = (s) => s.replace(/&amp;/g, '&');
 export function Brands() {
     return (
         <section className="wrap section" aria-labelledby="brands-h">
+            {/* v2: on a sky panel, the logos on white cells (after Ploy) */}
+            <div className="panel panel-sky">
             <div className="intro">
                 <Rise as="h2" id="brands-h" className="intro-h hd-xl">Brands we've made sell.</Rise>
             </div>
@@ -86,6 +88,7 @@ export function Brands() {
                     <li key={file}><img src={`/brands/${file}.png`} alt={unescape(name)} width={w} height={h} loading="lazy" draggable="false" /></li>
                 ))}
             </Rise>
+            </div>
         </section>
     );
 }

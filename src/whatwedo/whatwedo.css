@@ -12,7 +12,7 @@ html.lenis, html.lenis body { height: auto; }
 .wh-dot { display: inline-block; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
 
 /* ---- The opening: one headline, alone, and the pill ---- */
-.wd-hero { padding-top: clamp(32px, 4vw, 72px); }
+.wd-hero { padding-top: clamp(60px, 6.6vw, 112px); }
 .wd-pill { margin-top: 30px; }
 
 /* ---- What you get: no headline, a small label; three rows, the words left and a picture right ---- */
@@ -65,10 +65,10 @@ html.lenis, html.lenis body { height: auto; }
 .wd-tests.is-in .wd-win .img-tags { animation: wd-fade .4s var(--ease) 1.9s both; }
 @keyframes wd-tile { 0% { opacity: 0; transform: scale(.9); } 18% { opacity: 1; transform: none; } 60% { opacity: 1; } 100% { opacity: .4; } }
 @keyframes wd-win {
-    0% { opacity: 0; transform: scale(.94); box-shadow: 0 0 0 0 var(--orange), 0 0 0 rgba(255, 91, 15, 0); }
+    0% { opacity: 0; transform: scale(.94); box-shadow: 0 0 0 0 var(--orange), 0 0 0 rgba(34, 197, 94, 0); }
     18% { opacity: 1; transform: none; }
-    60% { box-shadow: 0 0 0 0 var(--orange), 0 0 0 rgba(255, 91, 15, 0); }
-    100% { opacity: 1; box-shadow: 0 0 0 3px var(--orange), 0 14px 40px rgba(255, 91, 15, .32); }
+    60% { box-shadow: 0 0 0 0 var(--orange), 0 0 0 rgba(34, 197, 94, 0); }
+    100% { opacity: 1; box-shadow: 0 0 0 3px var(--orange), 0 14px 40px rgba(34, 197, 94, .32); }
 }
 @keyframes wd-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
@@ -128,7 +128,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ---- The Warehouse chapter: its headline, then one pinned story ---- */
 /* the address lands on the wrapper, so the headline sits where a page's would */
-.wh-chapter { padding-top: clamp(32px, 4vw, 72px); }
+.wh-chapter { padding-top: clamp(60px, 6.6vw, 112px); }
 
 /* the story: pinned, stepped. The page's columns, held to the 1560px page on wide screens */
 .ws { position: relative; margin-top: clamp(16px, 2vw, 32px); }
@@ -165,7 +165,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (pointer: coarse) { .tr-chip { height: 44px; } }
 /* one garment's pictures (steps 2 to 4); the winner among them is carried on to the end */
 .ws-card { position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: 10px; will-change: transform; pointer-events: none;
-    box-shadow: 0 0 0 calc(var(--ring, 0) * 2px) var(--orange), 0 calc(var(--ring, 0) * 18px) calc(var(--ring, 0) * 48px) rgba(255, 91, 15, calc(var(--ring, 0) * .28)); }
+    box-shadow: 0 0 0 calc(var(--ring, 0) * 2px) var(--orange), 0 calc(var(--ring, 0) * 18px) calc(var(--ring, 0) * 48px) rgba(34, 197, 94, calc(var(--ring, 0) * .28)); }
 .ws-img { position: absolute; inset: 0; display: block; border-radius: inherit; overflow: hidden; transition: opacity .45s var(--ease), filter .45s var(--ease); }
 .ws-img img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; user-select: none; }
 .ws-card.is-dim .ws-img { opacity: .32; filter: grayscale(1); }      /* a trait the winner does not have */

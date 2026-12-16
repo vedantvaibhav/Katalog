@@ -1,5 +1,5 @@
 // The studio's words, in one place. Every page reads its positioning from here.
-export const NAME = 'ctrl';
+export const NAME = 'KTLG';
 
 // The four moves (renamed to ctrl, 11 Dec 2026): ctrl is conversion rate optimisation for product
 // pages. A brand's photo is what it runs today (never bad, tired or worse); we make takes on it and
@@ -11,7 +11,7 @@ export const LOOP = [
     { n: '04', key: 'outcomes', title: 'A winner', line: 'Each take is tested against your photo with real shoppers. Only one that beats it ships.' }
 ];
 
-export const PITCH = 'Conversion rate optimisation for product pages. We start from the photo you run today, make the takes, test them against it with real shoppers, and keep only what beats it. Then the winner is the one to beat, and the loop goes again.';
+export const PITCH = 'Conversion rate optimisation for product pages, in any category. We make takes on the photo you run today, race them with real shoppers, and ship only what beats it.';
 
 export const ENGINES = [
     { name: 'Sloosh', line: 'The creative harness every photo is made in.' },

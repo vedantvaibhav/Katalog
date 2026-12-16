@@ -17,7 +17,7 @@ import { mountDotField } from './dot-field.js';
 function Logo() {
     return (
         <a href="/" className="tb-logo" aria-label={`${NAME}, home`}>
-            <Mark className="tb-mark" />
+            <Mark className="tb-mark" gradient />
             <span className="tb-name">{NAME}</span>
         </a>
     );
@@ -30,6 +30,10 @@ function BackLink({ href, label, onClick }) {
         <a href={href} onClick={onClick} className="tb-back"><span aria-hidden="true">←</span> {label}</a>
     );
 }
+
+// The top bar's order, as on the home (16 Dec 2026): the pages beside the logo, then the two pills.
+const PILL = { 'Say hi': 'nav-pill nav-hi', 'Free audit': 'nav-pill nav-go' };
+const ROW = [...NAV.filter((l) => !PILL[l.label]), NAV.find((l) => l.label === 'Say hi'), NAV.find((l) => l.label === 'Free audit')];
 
 export function TopBar({ current, back }) {
     const [open, setOpen] = useState(false);
@@ -49,8 +53,8 @@ export function TopBar({ current, back }) {
         ) : <header className="tb">
             <Logo />
             <nav className="tb-nav" aria-label="Main">
-                {NAV.map((l) => (
-                    <a key={l.href} href={l.href} aria-current={current === l.href ? 'page' : undefined}>
+                {ROW.map((l) => (
+                    <a key={l.href} href={l.href} className={PILL[l.label] || undefined} aria-current={current === l.href ? 'page' : undefined}>
                         {NAV_ICONS[l.label] && <span className="nav-ic-wrap" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NAV_ICONS[l.label] }} />}
                         {l.label}
                     </a>
@@ -64,9 +68,9 @@ export function TopBar({ current, back }) {
                         <button type="button" className="tb-menu" onClick={() => setOpen(false)} autoFocus>Close</button>
                     </div>
                     <nav className="mt-10 flex w-full flex-col px-[var(--edge)]" aria-label="Menu">
-                        {NAV.map((l) => (
+                        {ROW.map((l) => (
                             <a key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={current === l.href ? 'page' : undefined}
-                                className={`flex items-center gap-3 border-b border-hair py-3 text-[44px] font-light leading-[1.05] tracking-[-0.03em] ${current === l.href ? 'text-ink' : 'text-quiet'}`}>
+                                className={`flex items-center gap-3 border-b border-hair py-3 font-display text-[52px] uppercase leading-none tracking-[0.005em] ${current === l.href ? 'text-ink' : 'text-quiet'}`}>
                                 {current === l.href && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-orange" />}{l.label}
                             </a>
                         ))}
@@ -101,7 +105,7 @@ export function Band({ title = 'Send us one product.' }) {
 
 // The footer: dark, edge to edge (the owner's reference was only a starting point, 2 Dec 2026): all
 // the words on the left, the nav on the right, a faint ctrl along its foot, the ShopOS credit bottom right as a
-// terminal line, "~/ctrl $ product of ✳ shopos labs" with a blinking caret (the Design system link and the to-top button went: the owner, 2 Dec 2026). Held underneath the
+// terminal line, "~/ktlg $ product of ✳ shopos labs" with a blinking caret (the Design system link and the to-top button went: the owner, 2 Dec 2026). Held underneath the
 // page (sticky at the foot, z 0), which lifts off it at the end (`.sheet` above it is z 1 and opaque).
 export function Footer({ current }) {
     return (
@@ -122,7 +126,7 @@ export function Footer({ current }) {
                 <div className="foot-base">
                     <p className="foot-word" aria-hidden="true">{NAME}</p>
                     <a className="foot-studio" href="https://shopos.ai" target="_blank" rel="noopener" aria-label="Product of ShopOS Labs">
-                        <span className="fs-p" aria-hidden="true">~/ctrl $</span>
+                        <span className="fs-p" aria-hidden="true">~/ktlg $</span>
                         <span aria-hidden="true">product of</span>
                         <img src="/brand/shopos-mark.svg" alt="" width="240" height="255" loading="lazy" draggable="false" />
                         <b aria-hidden="true">shopos labs</b>
