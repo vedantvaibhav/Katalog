@@ -13,9 +13,9 @@ test('orderPosts sorts drafts last, then by order, then by title', () => {
     assert.equal(posts[3].draft, true);
 });
 
-test('orderPosts hands out thumbs in THUMB_ORDER', () => {
+test('orderPosts gives each post its own picture, in order', () => {
     const posts = orderPosts([1, 2, 3].map((n) => ({ draft: false, order: n, title: `T${n}` })));
-    assert.deepEqual(posts.map((p) => p.thumb), ['/journal/j14.jpg', '/journal/j07.jpg', '/journal/j02.jpg']);
+    assert.deepEqual(posts.map((p) => p.thumb), ['/journal/j01.jpg', '/journal/j02.jpg', '/journal/j03.jpg']);
 });
 
 test('parseFrontMatter reads quoted values', () => {

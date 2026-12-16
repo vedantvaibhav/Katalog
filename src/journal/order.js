@@ -23,18 +23,16 @@ export function parseFrontMatter(raw) {
 export const slugify = (s) => String(s).toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, '')
     .replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-').replace(/-+/g, '-').slice(0, 64) || 'section';
 
-// the order the pictures are handed out: the phone with its one orange tile first (it holds the
-// featured card's wide crop), then neighbours that differ in colour and subject
-export const THUMB_ORDER = [14, 7, 2, 4, 5, 11, 1, 16, 9, 6, 3, 13, 8, 12, 10, 15];
+// how many pictures there are: one for every post (public/journal/j01–j32.jpg)
+export const THUMBS = 32;
 
 /** Sorts in place and gives every post its picture. Drafts last, so a real post is always the featured one. */
 export function orderPosts(posts) {
     posts.sort((a, b) => (a.draft - b.draft) || (a.order - b.order) || a.title.localeCompare(b.title));
-    // every post's picture: one of sixteen still lifes made in Sloosh as one 4x4 sheet, a product from
-    // a different aisle in each (a ring, protein, a serum, a sneaker…; 16 Dec 2026, after the call) on
-    // warm paper and our dot grid with a touch of green (public/journal/j01–j16.jpg; the sheet is
-    // gen/sheets/journal-aisles-sheet.jpg; the phone is j14, the featured post's). Taken in turn, so
-    // no two posts near each other share one
-    posts.forEach((p, i) => { p.thumb = `/journal/j${String(THUMB_ORDER[i % THUMB_ORDER.length]).padStart(2, '0')}.jpg`; });
+    // every post's picture: its own photo from Unsplash, chosen for what the post is about (16 Dec 2026, the
+    // owner: "a bunch of different things… take from Unsplash"; the credits are in gen/journal-unsplash/
+    // credits.md, the generated still lifes before them in gen/journal-aisles/). The first post's is the
+    // photo studio, which the featured card also shows wide (featured-1800/3200.jpg)
+    posts.forEach((p, i) => { p.thumb = `/journal/j${String((i % THUMBS) + 1).padStart(2, '0')}.jpg`; });
     return posts;
 }

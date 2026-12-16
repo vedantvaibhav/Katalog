@@ -39,6 +39,14 @@ and the C stay as placeholders. On this branch these override the rules below:
   handbag, phone, bottle, succulent) on the dot paper with a touch of green
   (`gen/sheets/journal-aisles-sheet.jpg`; the clothes-and-objects set before it is in
   `gen/journal-dots-green/`). The featured card's wide picture is still the phone from before.
+  **Then replaced by photos from Unsplash** (the owner, 16 Dec 2026: the generated ones were "still
+  so much slop… a bunch of different things. Don't generate; rather, take from Unsplash"): every
+  post has its own free Unsplash photo (j01–j32, 1000px squares; none Unsplash+), chosen for what
+  the post is about (a photo studio, a shirt rack, a shop window, a shopping cart, an eye, dice,
+  slot machines, a warehouse, a factory line…), handed out in display order by
+  `src/journal/order.js`; the first, the pink photo studio, is also the featured card's 21:9
+  picture. Credits and sources: `gen/journal-unsplash/credits.md`. The generated aisle set and
+  its featured phone are kept in `gen/journal-aisles/`. Do not generate journal pictures again.
 - **After the call, the owner's pass (16 Dec 2026)**: the top bar's K is a gradient, lime `#c8f25a`
   into green `#169c4a` (the flat green was "horrendous"; `#mark-grad` in index.html, `<Mark gradient>`
   in React, the favicon). Free audit has no icon. The hero: the box shorter, no sentence under the
