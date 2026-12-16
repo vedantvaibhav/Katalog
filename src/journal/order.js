@@ -30,9 +30,11 @@ export const THUMB_ORDER = [14, 7, 2, 4, 5, 11, 1, 16, 9, 6, 3, 13, 8, 12, 10, 1
 /** Sorts in place and gives every post its picture. Drafts last, so a real post is always the featured one. */
 export function orderPosts(posts) {
     posts.sort((a, b) => (a.draft - b.draft) || (a.order - b.order) || a.title.localeCompare(b.title));
-    // every post's picture: one of sixteen still lifes made in Sloosh as one 4x4 sheet (5 Dec 2026),
-    // warm paper and our dot grid in each (public/journal/j01–j16.jpg; the sheet is gen/sheets/
-    // journal-dots-sheet.jpg). Taken in turn, so no two posts near each other share one
+    // every post's picture: one of sixteen still lifes made in Sloosh as one 4x4 sheet, a product from
+    // a different aisle in each (a ring, protein, a serum, a sneaker…; 16 Dec 2026, after the call) on
+    // warm paper and our dot grid with a touch of green (public/journal/j01–j16.jpg; the sheet is
+    // gen/sheets/journal-aisles-sheet.jpg; the phone is j14, the featured post's). Taken in turn, so
+    // no two posts near each other share one
     posts.forEach((p, i) => { p.thumb = `/journal/j${String(THUMB_ORDER[i % THUMB_ORDER.length]).padStart(2, '0')}.jpg`; });
     return posts;
 }

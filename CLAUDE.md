@@ -33,7 +33,12 @@ and the C stay as placeholders. On this branch these override the rules below:
   three moves (Watch, Make, Ship), "Outcomes. Done for you." (three numbers), "A team that never
   sleeps." (a night's log, a sample), the work, the band. The takes board, the six-step loop, the
   journal and the audit panel left the home. Green stays for Sai's review (it was not agreed on the
-  call). Still open: who buys KTLG.ai (about 8,000); new journal pictures (quote first).
+  call). Still open: who buys KTLG.ai (about 8,000). The journal's sixteen pictures were made again
+  after the call (Nano Banana 3, 4K, 1.695 credits): one product from each aisle (ring, protein,
+  serum, sneaker, perfume, coffee, linen shirt, headphones, lipstick, chocolate, watch, honey,
+  handbag, phone, bottle, succulent) on the dot paper with a touch of green
+  (`gen/sheets/journal-aisles-sheet.jpg`; the clothes-and-objects set before it is in
+  `gen/journal-dots-green/`). The featured card's wide picture is still the phone from before.
 - Every page is white (`--paper #fff`; the owner, 16 Dec 2026: the home's white on every page), with
   light grey cards (`--fill #f3f3f0`); inside a colour panel cards are white. (Light grey `#f2f2ef`
   pages with white cards, after Ploy, came first.)
@@ -96,7 +101,7 @@ and the C stay as placeholders. On this branch these override the rules below:
   and its variations that How it works and /loop are built on (still the fashion two-piece), the
   audit's result story cards and PNG export (their own dark orange look), /design-system and
   `src/ds/data.js`, the easter eggs.
-- Sloosh spent on v2: 5.085 credits (three sheets at 1.695).
+- Sloosh spent on v2: 6.78 credits (four sheets at 1.695).
 
 ## ctrl design rules (source of truth, 2 Dec 2026; 11 Dec 2026: renamed to ctrl, copy from Sai's brief)
 
