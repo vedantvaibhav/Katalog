@@ -127,6 +127,11 @@ and the C stay as placeholders. On this branch these override the rules below:
   my product page"); **"A team that never sleeps." is off the home** (`src/home/night.js` and the
   `.nf-*`/`.ns-*` styles kept, unused).
   The home's sections have no subtext: the headline and the button only (the owner, 17 Dec 2026).
+  **Every page change is the simple fade** (the owner, 17 Dec 2026: "it can be a simple transition"):
+  0.5s ease-in-out to and from the home too (`kind = 'fade'` in `page-slide.head.js`; the slide's
+  CSS is kept, unused), and Work, a case study and Say hi fade in over the home and fade away going
+  home (`sheet-fade-in`/`sheet-fade-out` in site.css; `WAVE`/`LEAVE` 500 in `src/pages.js`). This
+  replaces the slide in the Motion rules below. The footer's terminal line has no blinking caret.
 - Every page is white (`--paper #fff`; the owner, 16 Dec 2026: the home's white on every page), with
   light grey cards (`--fill #f3f3f0`); inside a colour panel cards are white. (Light grey `#f2f2ef`
   pages with white cards, after Ploy, came first.)

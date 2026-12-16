@@ -219,16 +219,13 @@ body { background: var(--paper); color: var(--ink); font: 400 15px/1.55 Geist, "
     color: rgba(244, 242, 238, .16); }
 /* bottom right, level with the foot of the letters: the ShopOS credit as a terminal line (the owner,
    5 Dec 2026, option F of eight): "~/ctrl $ product of ✳ shopos labs" in Geist Mono, the prompt in
-   orange, the star in the line's own cream (not orange), a blinking orange caret after it */
+   orange, the star in the line's own cream (not orange) (no caret since 17 Dec 2026: the owner) */
 /* as far from the bottom as from the right: the page edge both ways (the owner) */
 .foot-studio { display: flex; align-items: center; flex: none; padding-bottom: var(--edge); white-space: nowrap; font: 400 13px/1 "Geist Mono", ui-monospace, monospace; color: rgba(244, 242, 238, 0.55); text-decoration: none; transition: color 0.25s cubic-bezier(.2, .7, .1, 1); }
 .foot-studio .fs-p { margin-right: 0.7em; color: var(--lime); }
 .foot-studio img { display: block; flex: none; width: 13px; height: auto; margin: 0 0.45em 0 0.65em; opacity: 0.9; }
 .foot-studio b { font-weight: 500; color: #f4f2ee; }
-.foot-studio .fs-caret { display: block; flex: none; width: 8px; height: 15px; margin-left: 4px; background: var(--lime); animation: fs-blink 1s steps(1) infinite; }
-@keyframes fs-blink { 50% { opacity: 0; } }
 .foot-studio:hover { color: rgba(244, 242, 238, 0.85); }
-@media (prefers-reduced-motion: reduce) { .foot-studio .fs-caret { animation: none; } }
 .foot-studio:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 @media (max-width: 759px) {
     .foot-top { flex-direction: column; gap: 20px; }

@@ -20,14 +20,12 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
 
 /** How long a page takes to fade out before the next fades in: `.scroller` in site.css. */
 const SWAP = 250;
-/** How long the studio takes to rise over the sheet, going home: `home-rising` in site.css. */
-const LEAVE = 700;
-/** How long the sheet takes to come up over the home page: `wave-in` in site.css. */
-const WAVE = 700;
+/** How long the sheet takes to fade away, going home: `home-rising` in site.css. */
+const LEAVE = 500;
+/** How long the sheet takes to fade in over the home page: `sheet-fade-in` in site.css. */
+const WAVE = 500;
 /** How long what is in view on a page reached from another stays plain: until it has been seen. */
 const PLAIN = 400;
-/** What rises over the sheet going home: `body.home-rising` in site.css. */
-const HOME_RISING = '.home-top, #hero, .home-sheet, .home-sheet + .foot';
 // what a sheet covers is made inert, so Tab and Shift+Tab stay in the sheet and focus cannot
 // scroll the covered home. The top (logo, nav, Menu) is the exception while the phone's full-screen
 // menu is open: that menu lives in it
@@ -505,7 +503,7 @@ export class Pages {
         this.body.classList.remove('swapping');
 
         if (from === null) {
-            // up from the home page, on the wave
+            // over the home page: the sheet fades in (site.css)
             this.body.classList.remove('home-rising');
             this._show(to);
             this.body.classList.toggle('page-instant', instant);
@@ -519,15 +517,12 @@ export class Pages {
             // and focus starts in the sheet, so the next Tab is its first link. Not when the address opened on it
             if (!instant) { const h = [...this.sections.values()].find(x => !x.hidden)?.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
         } else if (to === null) {
-            // home: the studio slides up over the sheet, the same slide as every way home (site.css
-            // `home-rising`); the home is already running under it
+            // home: the sheet fades away (site.css `home-rising`); the home is already there under it,
+            // at the place it was left
             this.body.classList.remove('page-instant');
             clearTimeout(this._cover);
             coverHome(false);
             this.onChange?.(false);
-            // the home comes back at the place it was left (it may be scrolled down): what lies above
-            // that place is cut away while it rises (--above, site.css), so the sheet shows over its edge
-            for (const el of document.querySelectorAll(HOME_RISING)) el.style.setProperty('--above', `${Math.max(0, -el.getBoundingClientRect().top)}px`);
             this.body.classList.add('home-rising');
             this._timer = setTimeout(() => this.body.classList.remove('page-open', 'home-rising'), LEAVE);
         } else {

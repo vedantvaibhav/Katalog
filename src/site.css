@@ -337,23 +337,13 @@ body:not(.loading) .hero-sub { opacity: 1; translate: none; }
 /* the pages' tokens, shared by the home's sections under its hero (they wear the pages' pieces) */
 #page, .home-sheet { --body: #5c5c5c; --quiet: #8a8a8a; --hair: #e2e2dd; --fill: #f3f3f0; --fill-2: #e8e8e3; --pill: #e6e6e0; --pill-on: #d3d3cc; --glass: rgba(255, 255, 255, 0.82); }
 #page { position: fixed; inset: 0; z-index: 10; background: var(--paper); color: var(--ink); visibility: hidden; clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%); }
-body.page-open #page { visibility: visible; clip-path: none; animation: wave-in 0.7s linear both; }
-/* home from Work or Get in touch: the same slide as every way home (the owner, 2 Dec 2026). The
-   home, at the place it was left, rises up from the bottom over the sheet, which sinks back a
-   little under it; 0.7s on the soft ease-out of src/shared/page-slide.css */
-body.home-rising #page { z-index: -1; animation: sheet-under 0.7s cubic-bezier(.45, 0, .2, 1) both; }
-/* the home's footer only (.home-sheet + .foot): the sheet's own footer sinks with the sheet. The
-   home may have been left scrolled down: what lies above the place it was left is cut away (--above,
-   from src/pages.js; HOME_RISING there is this list), so the sheet stays in view above its edge. The
-   edge's soft shadow is drawn once, by body::before riding the same rise */
-body.home-rising :is(.home-top, #hero, .home-sheet, .home-sheet + .foot) { clip-path: inset(var(--above, 0px) 0 -100vh 0); animation: home-rise 0.7s cubic-bezier(.22, 1, .36, 1) backwards; }
-/* while it rises the clip and the move make .home-top a stacking context: lift it over the hero, or
-   the logo and nav inside it go under the hero's backdrop until the rise ends. Only for the rise: for
-   good, it would hold the menu (#nav, fixed, z 30) under an open sheet (#page, z 10) */
-body.home-rising .home-top { z-index: 2; }
-body.home-rising::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 100vh; z-index: 0; pointer-events: none; box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.16); animation: home-rise 0.7s cubic-bezier(.22, 1, .36, 1) both; }
-@keyframes home-rise { from { transform: translateY(100vh); } }
-@keyframes sheet-under { to { transform: translateY(-5%) scale(0.98); opacity: 0.6; } }
+/* every move is a simple fade now (the owner, 17 Dec 2026: "it can be a simple transition"): the sheet
+   fades in over the home, 0.5s ease-in-out, as every page change does (src/shared/page-slide.css) */
+body.page-open #page { visibility: visible; clip-path: none; animation: sheet-fade-in 0.5s ease-in-out both; }
+@keyframes sheet-fade-in { from { opacity: 0; } }
+/* and going home it fades away, the home there under it at the place it was left (src/pages.js LEAVE) */
+body.home-rising #page { animation: sheet-fade-out 0.5s ease-in-out both; }
+@keyframes sheet-fade-out { to { opacity: 0; } }
 body.page-instant #page { animation: none; }
 #page h1, #page h2 { font-family: var(--display); text-transform: uppercase; }
 
@@ -884,16 +874,13 @@ body.on-contact #page .band { display: none; }
 .foot-name { margin: 0 0 -0.14em -0.02em; font: 400 min(36vw, 56vh)/0.8 var(--display); letter-spacing: 0.01em; text-transform: uppercase; white-space: nowrap; color: rgba(244, 242, 238, 0.16); }
 /* bottom right, level with the foot of the letters: the ShopOS credit as a terminal line (the owner,
    5 Dec 2026, option F of eight): "~/ctrl $ product of ✳ shopos labs" in Geist Mono, the prompt in
-   orange, the star in the line's own cream (not orange), a blinking orange caret after it */
+   orange, the star in the line's own cream (not orange) (no caret since 17 Dec 2026: the owner) */
 /* as far from the bottom as from the right: the page edge both ways (the owner) */
 .foot-studio { display: flex; align-items: center; flex: none; padding-bottom: var(--edge); white-space: nowrap; font: 400 13px/1 "Geist Mono", ui-monospace, monospace; color: rgba(244, 242, 238, 0.55); text-decoration: none; transition: color 0.25s cubic-bezier(.2, .7, .1, 1); }
 .foot-studio .fs-p { margin-right: 0.7em; color: var(--lime); }
 .foot-studio img { display: block; flex: none; width: 13px; height: auto; margin: 0 0.45em 0 0.65em; opacity: 0.9; }
 .foot-studio b { font-weight: 500; color: #f4f2ee; }
-.foot-studio .fs-caret { display: block; flex: none; width: 8px; height: 15px; margin-left: 4px; background: var(--lime); animation: fs-blink 1s steps(1) infinite; }
-@keyframes fs-blink { 50% { opacity: 0; } }
 .foot-studio:hover { color: rgba(244, 242, 238, 0.85); }
-@media (prefers-reduced-motion: reduce) { .foot-studio .fs-caret { animation: none; } }
 .foot-studio:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 
 /* the slide between pages that are documents of their own: src/shared/page-slide.css (inline in every page's head) */
