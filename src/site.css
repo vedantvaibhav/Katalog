@@ -193,8 +193,9 @@ body.menu-open #nav .nav-ic { display: none; }
 #logo { position: absolute; left: var(--edge); top: calc(18px + env(safe-area-inset-top, 0px)); z-index: 3; color: var(--ink); transition: opacity 0.4s ease 0.05s; }
 
 /* the home's nav is one row, level with the logo (the owner, 16 Dec 2026: "keep it horizontal"), so
-   the studio's box starts just under them. 32px apart: room for a link's icon on hover */
-#nav { position: absolute; left: calc(var(--edge) + 64px + clamp(20px, 2.8vw, 44px)); right: var(--edge); top: calc(12px + env(safe-area-inset-top, 0px)); z-index: 3; }
+   the studio's box starts just under them. Its first link sits where the pages' does (measured: the
+   logo, its own spacing and the bar's gap come to 96.2px), so the bar does not jump between them */
+#nav { position: absolute; left: calc(var(--edge) + 96.2px); right: var(--edge); top: calc(12px + env(safe-area-inset-top, 0px)); z-index: 3; }
 #nav a .lbl { display: inline-block; }
 body.loading #nav a, body.loading #logo { opacity: 0; }
 
@@ -340,10 +341,10 @@ body:not(.loading) .hero-sub { opacity: 1; translate: none; }
 #page { position: fixed; inset: 0; z-index: 10; background: var(--paper); color: var(--ink); visibility: hidden; clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%); }
 /* every move is a simple fade now (the owner, 17 Dec 2026: "it can be a simple transition"): the sheet
    fades in over the home, 0.5s ease-in-out, as every page change does (src/shared/page-slide.css) */
-body.page-open #page { visibility: visible; clip-path: none; animation: sheet-fade-in 0.5s ease-in-out both; }
+body.page-open #page { visibility: visible; clip-path: none; }   /* a plain cut, no fade (the owner, 17 Dec 2026) */
 @keyframes sheet-fade-in { from { opacity: 0; } }
 /* and going home it fades away, the home there under it at the place it was left (src/pages.js LEAVE) */
-body.home-rising #page { animation: sheet-fade-out 0.5s ease-in-out both; }
+body.home-rising #page { visibility: hidden; }
 @keyframes sheet-fade-out { to { opacity: 0; } }
 body.page-instant #page { animation: none; }
 #page h1, #page h2 { font-family: var(--display); text-transform: uppercase; }
@@ -352,12 +353,12 @@ body.page-instant #page { animation: none; }
    on the right. It is part of each page and scrolls with it */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 20px; box-sizing: border-box; height: calc(62px + env(safe-area-inset-top, 0px)); padding: calc(12px + env(safe-area-inset-top, 0px)) var(--edge) 12px; }
 .top .name-mark { color: var(--ink); }
-.top nav { flex: 1; margin-left: clamp(20px, 2.8vw, 44px); }
+.top nav { flex: 1; margin-left: 0; }   /* close to the logo (the owner, 17 Dec 2026) */
 .top-menu { all: unset; display: none; padding: 12px 0 12px 16px; margin: -12px 0 -12px -16px; cursor: pointer; font: 400 16px/1.3 var(--text); color: var(--ink); }
 .top-menu:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 
 /* between two pages: the old one fades out and the new one fades in, quickly */
-.scroller { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(20, 20, 20, 0.2) transparent; transition: opacity 0.25s ease-in-out; }
+.scroller { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(20, 20, 20, 0.2) transparent; }
 body.swapping .scroller { opacity: 0; }
 section.plain .rise { transition: none; }
 

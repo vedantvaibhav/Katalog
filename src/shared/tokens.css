@@ -147,7 +147,7 @@ body { background: var(--paper); color: var(--ink); font: 400 15px/1.55 Geist, "
    .rownav): the links with their icons always shown, then "Say hi" and "Free audit" as pills at the
    right; the page you are on on a soft grey pill. 38px tall, 12px down: the bar is 62px */
 .tb-name { font: 500 16px/1 Geist, sans-serif; letter-spacing: .02em; white-space: nowrap; color: var(--ink); }
-.tb-nav { flex: 1; display: flex; align-items: center; gap: clamp(2px, .5vw, 8px); margin-left: clamp(20px, 2.8vw, 44px); }
+.tb-nav { flex: 1; display: flex; align-items: center; gap: clamp(2px, .5vw, 8px); margin-left: 0; }   /* close to the logo (the owner, 17 Dec 2026: "too much gap") */
 .tb-nav a { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 12px; border-radius: 999px; font: 400 15px/1 Geist, sans-serif; color: rgba(20, 20, 20, .66); white-space: nowrap; transition: color .25s var(--ease), background .25s var(--ease); }
 .tb-nav a:hover { color: var(--ink); background: rgba(20, 20, 20, .05); }
 .tb-nav a[aria-current="page"] { color: var(--ink); background: rgba(20, 20, 20, .07); }
