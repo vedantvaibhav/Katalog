@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>KTLG · hero lab</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/svg+xml" href="/brand/ktlg-mark.svg?v=k1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Geist:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/lab/lab.css">
+</head>
+<body>
+    <!-- Dev only (not in the build): three hero ideas side by side, 16 Dec 2026. -->
+    <nav class="lab-nav" aria-label="Concepts">
+        <b>Hero lab</b>
+        <a href="#d">D · The studio (new)</a>
+        <a href="#a">A · One stage, every aisle</a>
+        <a href="#b">B · Takes on any product</a>
+        <a href="#c">C · The aisle ring</a>
+    </nav>
+
+    <section class="concept" id="d">
+        <header class="c-head">
+            <h1 class="c-line">Your store should<br> never clock out.</h1>
+            <div class="c-cta"><a class="pill-ink" href="/audit">Audit my product page <i>→</i></a><a class="pill-grey" href="/how-it-works">How it works</a></div>
+        </header>
+        <div class="c-box st-box" data-studio data-tone="mist">
+            <div class="st-glow"></div>
+            <p class="st-tag" aria-live="polite"><b></b><span></span></p>
+        </div>
+        <div class="c-aisles st-tones">
+            <button type="button" data-tone="lime">Our lime</button>
+            <button type="button" data-tone="mist" class="is-on">Like your reference</button>
+            <button type="button" data-tone="white">White studio</button>
+        </div>
+        <p class="c-note">D: a procession. The rendered garments and products pass from right to left, one at a time: each comes in small and soft at the right, grows and sharpens in the middle, lingers, and leaves at the left. Clothes and products take turns.</p>
+    </section>
+
+    <section class="concept" id="a" data-concept="a">
+        <header class="c-head">
+            <h1 class="c-line">Your <span class="c-word" data-word>skincare</span> store<br> should never clock out.</h1>
+            <div class="c-cta"><a class="pill-ink" href="/audit">Audit my product page <i>→</i></a><a class="pill-grey" href="/how-it-works">How it works</a></div>
+        </header>
+        <div class="c-box" data-box></div>
+        <div class="c-aisles" data-aisles></div>
+        <p class="c-note">A: one product on a stage, a new aisle every few seconds; the word in the line follows it. Drag to turn it; tap an aisle.</p>
+    </section>
+
+    <section class="concept" id="b" data-concept="b">
+        <header class="c-head">
+            <h1 class="c-line">Every product.<br> Hundreds of takes.</h1>
+            <div class="c-cta"><a class="pill-ink" href="/audit">Audit my product page <i>→</i></a><a class="pill-grey" href="/how-it-works">How it works</a></div>
+        </header>
+        <div class="c-box" data-box></div>
+        <p class="c-note">B: three product pages fanned out, the same product on three takes; the winner rises and ships, then the next aisle flips in. The cards lean to the pointer.</p>
+    </section>
+
+    <section class="concept" id="c" data-concept="c">
+        <header class="c-head">
+            <h1 class="c-line">Your store should<br> never clock out.</h1>
+            <div class="c-cta"><a class="pill-ink" href="/audit">Audit my product page <i>→</i></a><a class="pill-grey" href="/how-it-works">How it works</a></div>
+        </header>
+        <div class="c-box" data-box></div>
+        <p class="c-note">C: one product from every aisle on a slow ring, each with its aisle's name. Drag to spin it; hover one to lift it.</p>
+    </section>
+
+    <script type="module" src="/src/lab/studio.js"></script>
+    <script type="module" src="/src/lab/lab.js"></script>
+</body>
+</html>

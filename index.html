@@ -38,20 +38,21 @@
     </header>
 
     <!-- the front door: one screen, white: the big line and the way in at the top, then the studio as
-         a box full of products to push round (.hero-props, filled by the home's script) -->
+         a box: products from every aisle pass through it from right to left, one at a time
+         (src/home/studio.js fills it) -->
     <section id="hero">
-      <!-- the words above the box, as Lusion's are (16 Dec 2026); the box is only for playing -->
+      <!-- the words above the box, as Lusion's are (16 Dec 2026) -->
       <div class="hero-head">
         <h1 class="hero-line" data-split>Your store should<br> never clock out<i>.</i></h1>
         <div class="hero-cta">
-            <a class="cta-a" href="/audit"><span class="cta-label">Audit my product page</span><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <!-- the main one on the right (the owner, 17 Dec 2026) -->
             <a class="cta-b" href="/how-it-works">How it works</a>
+            <a class="cta-a" href="/audit"><span class="cta-label">Audit my product page</span><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         </div>
       </div>
-      <div class="studio-box">
-        <div id="backdrop" aria-hidden="true"></div>
-        <div id="grain"></div>
-        <div class="hero-props" aria-hidden="true"></div>
+      <div class="studio-box" data-studio aria-hidden="true">
+        <div class="st-glow"></div>
+        <p class="st-tag"></p>
       </div>
     </section>
 
@@ -59,10 +60,10 @@
          page's .sheet it covers the footer, which waits underneath and is lifted off at the end -->
     <div class="home-sheet">
         <!-- the brands, non-fashion first: one line drifting left (src/home/sections.js fills it) -->
-        <section class="home-sec" data-sec="brands" aria-labelledby="h-brands">
-            <p class="quiet rise" id="h-brands">Brands we've made sell</p>
-            <div class="logo-line rise" style="--i:1"></div>
-            <p class="brands-go rise" style="--i:2"><a class="link" href="#/work" data-go="work"><span aria-hidden="true">&#8627;</span> See what we made for them</a></p>
+        <!-- no label over the logos (the owner, 17 Dec 2026: "remove this") -->
+        <section class="home-sec" data-sec="brands" aria-label="Brands we've made sell">
+            <div class="logo-line rise"></div>
+            <p class="brands-go rise" style="--i:1"><a class="link" href="#/work" data-go="work"><span aria-hidden="true">&#8627;</span> See what we made for them</a></p>
         </section>
         <!-- what we do, after variation D of "Four takes on KTLG" (Sai's pick, 16 Dec 2026), and after
              Ploy's sections: each move a picture of what it does, the section a way on (the owner:
@@ -131,20 +132,8 @@
                 </ul>
             </div>
         </section>
-        <!-- a night's work (16 Dec 2026, the owner: "it should be like a proper video playing… a story
-             video playing in 2D"): the words on the left, and on the right a short film of the six things
-             the team does overnight, drawn as the loop's scenes are, playing scene after scene with a
-             bar for each at the top (src/home/night.js builds and runs it). Our lime, flat. -->
-        <section class="home-sec" data-sec="night" aria-labelledby="h-night">
-            <div class="panel panel-lime night-shift" data-night>
-                <div class="ns-left">
-                    <h2 id="h-night" class="rise">A team that<br> never sleeps.</h2>
-                    <p class="ns-line rise" style="--i:1">While you sleep, the loop watches, makes and tests. You wake up to the winner.</p>
-                    <div class="rise" style="--i:2"><p class="sec-cta"><a class="cta-a" href="/audit"><span class="cta-label">Audit my product page</span><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 14"><path d="M1 7H15M10 2L15 7L10 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p></div>
-                </div>
-                <div class="ns-film rise" style="--i:1" role="group" aria-roledescription="film" aria-label="A night's work, in six scenes"></div>
-            </div>
-        </section>
+        <!-- "A team that never sleeps." (the night's film, src/home/night.js) was here: taken off at the
+             owner's word, 17 Dec 2026 ("remove this"); the script and its styles are kept, unused -->
         <!-- three of Work's cards, each opening its case study over the home (src/home/sections.js) -->
         <section class="home-sec" data-sec="work" aria-labelledby="h-work">
             <div class="intro">

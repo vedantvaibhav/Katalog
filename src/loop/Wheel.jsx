@@ -17,10 +17,9 @@
 //   the right, so one stage at a time sits right of centre, big and playing its scene, while its
 //   line sits on the left, clear of every circle: the neighbours pass above and below on the right
 //   only. Arrows under the line step through. On phones the circle is above and the line below it.
-// 3 The hand-over. Once the last stage has held, one picture, the winner on the last scene's
-//   shelf, leaves it and goes down the page into the board, which follows directly: it lands in
-//   the middle of the board, the control the board starts from (hand.js; Board.jsx draws the
-//   picture). The line and the other circles fade; the circle itself stays and leaves with the page.
+// 3 The way out. Once the last stage has held, the line and the other circles fade; the circle in
+//   place stays, its winner on its shelf, and leaves with the page. The board's control appears
+//   once the wheel has gone (Board.jsx; the picture used to fly down into it: hand.js).
 //
 // As on offmenu.design, the wheel does not follow the scroll one-to-one. Where the page is
 // scrolled to sets a target (a turn of the ring, how far it has swung out, which stage is in

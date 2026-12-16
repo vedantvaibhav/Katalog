@@ -5,7 +5,7 @@
 //   terminal.js  ` or "ctrl" or a long press on the K: ctrl:~$ (lazy)
 //   palette.js   ⌘K / Ctrl+K: jump anywhere, run commands (lazy)
 //   night.js     Konami code, or seven taps on the footer's "@": night shoot
-//   cursor.js    desktop: an orange ring that grows over links, "SKU" over pictures
+//   cursor.js    desktop: a green ring that grows over links, "SKU" over pictures
 //   select.js    select text: "ctrl+c ✓"
 //   polaroid.js  the hidden one: `ls -a` in the terminal (lazy)
 //   console.js   console art

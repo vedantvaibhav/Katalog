@@ -12,7 +12,7 @@ html.lenis, html.lenis body { height: auto; }
 .wh-dot { display: inline-block; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
 
 /* ---- The opening: one headline, alone, and the pill ---- */
-.wd-hero { padding-top: clamp(44px, 5vw, 88px); }
+.wd-hero { padding-top: clamp(60px, 6.6vw, 112px); }
 .wd-pill { margin-top: 30px; }
 
 /* ---- What you get: no headline, a small label; three rows, the words left and a picture right ---- */
@@ -128,7 +128,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ---- The Warehouse chapter: its headline, then one pinned story ---- */
 /* the address lands on the wrapper, so the headline sits where a page's would */
-.wh-chapter { padding-top: clamp(44px, 5vw, 88px); }
+.wh-chapter { padding-top: clamp(60px, 6.6vw, 112px); }
 
 /* the story: pinned, stepped. The page's columns, held to the 1560px page on wide screens */
 .ws { position: relative; margin-top: clamp(16px, 2vw, 32px); }

@@ -153,6 +153,7 @@ body { background: var(--paper); color: var(--ink); font: 400 15px/1.55 Geist, "
 .tb-nav a[aria-current="page"] { color: var(--ink); background: rgba(20, 20, 20, .07); }
 .tb-nav .nav-ic-wrap { display: inline-flex; flex: none; }
 .tb-nav .nav-ic { display: block; width: 16px; height: 16px; color: currentColor; }
+.tb-nav a:not(.nav-pill) .nav-ic-wrap { display: none; }   /* the links are words only; Say hi keeps its icon (the owner, 17 Dec 2026) */
 .tb-nav a.nav-pill { padding: 0 16px 0 14px; font-weight: 500; color: var(--ink); }
 .tb-nav .nav-hi { margin-left: auto; background: #ecebe8; }
 .tb-nav .nav-hi:hover, .tb-nav .nav-hi[aria-current="page"] { background: #e2e1dc; }

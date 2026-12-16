@@ -88,6 +88,44 @@ and the C stay as placeholders. On this branch these override the rules below:
   mask) and `v14.jpg`'s dots (green); the originals are in `gen/variations-orange/`. /loop's ring sits
   still on landing (no shadow, no hover); the scroll zooms and swings it left, then hands over to the
   board, without stepping through the six stages.
+- **The hero is the studio now (16 Dec 2026; this replaces the box of products with physics above)**.
+  The owner on the pile: "not looking good at all… not able to land that it is more than a fashion
+  company". They sent a reference (a soda can floating in a periwinkle studio, a glow in the middle)
+  and chose it from four ideas on a test page (`lab.html`, `src/lab/`, dev server only, not built):
+  "I want the elements to come from right to left and keep on going in that manner only, not
+  everything should be visible. The stand should not be required, it should just come in center",
+  and "way more detailed items". So `.studio-box` (`data-studio`) holds `.st-glow`, the `.st-tag`
+  pill (aisle and name of the one in the middle) and a **procession** (`src/home/studio.js`,
+  `startStudio`, styles `.st-*` in site.css): sixteen loops with alpha, a product then a garment,
+  pass from right to left one at a time, each small and soft at the right, big and sharp in the
+  middle where it lingers (`STEP` 5.6 s, played at 0.7 speed), small and soft leaving at the left.
+  Plain DOM and `<video>`, no WebGL; a loop is fetched only as it nears the box; it stops under a
+  sheet and off screen; stills with reduced motion. `window.demo.props.clock = i * 5.6 + 0.3`
+  brings item i to the middle. **The background is the reference's** (the owner: "the background
+  should be like the reference I gave you"): a deep blue-grey room `#54627c` to `#a6b5d3`, darker
+  corners, a grey haze along the top, a wide band of near-white light across the middle leaning 8
+  degrees. It is not green: the owner chose it over "our lime" and a white studio. The eight
+  products (sneaker, perfume, headphones, serum, handbag, watch, protein tub, lipstick; unbranded)
+  are **made in Sloosh**: a picture (Nano Banana 3, 3:4, 2K, 0.756 credits) and a 5 s turn that
+  starts and ends on it (Kling 4.5 preview, 1080p, 14.775), on flat `#ccd1de`, cut out frame by
+  frame and packed to `public/wardrobe/gen/<slug>.webm|mp4|webp` (960×1200). `gen/hero-turns/`
+  keeps the pictures, the videos and the scripts (`turn.sh <slug> [solid]`; rembg, installed with
+  the owner's OK). 124.248 credits in all. Known: the protein tub's label shifts as it turns; the
+  perfume's clear glass is cut solid with a faint blue tint (fine on this background, shows on a
+  pale one); the HEVC files for Safari and iPhones are untested. `src/home/hero3d.js`, `webgl.js`,
+  `startProps` and `public/models/props/` are kept, unused.
+- **The owner's pass (17 Dec 2026)**: the top bar's links (Work, How it works, The loop, Journal) are
+  words only, no icons (Say hi keeps its icon; Free audit had none); the footer's hover icons stay.
+  More room between the bar and the first words: a page's headline starts `clamp(60px, 6.6vw,
+  112px)` under the bar (was `clamp(44px, 5vw, 88px)`), the home's `clamp(32px, 3.8vw, 60px)`. The
+  studio moves quicker and holds longer (`STEP` 5.6 s of which `MOVE` 1.25 s; was a 4.4 s glide) and
+  its pill names the aisle only, one word ("Sneakers", "Outerwear"). /loop: the winner no longer
+  flies from the wheel's last circle into the board; the wheel keeps it and leaves with the page,
+  and the board's control fades and rises in once the board is up (`SHOW_AT` in `Board.jsx`).
+  Then: the "Brands we've made sell" label over the logos is gone; the pointer ring (`src/eggs/cursor.js`)
+  is green with a lime "SKU" label; the hero's main pill sits on the right ("How it works", then "Audit
+  my product page"); **"A team that never sleeps." is off the home** (`src/home/night.js` and the
+  `.nf-*`/`.ns-*` styles kept, unused).
 - Every page is white (`--paper #fff`; the owner, 16 Dec 2026: the home's white on every page), with
   light grey cards (`--fill #f3f3f0`); inside a colour panel cards are white. (Light grey `#f2f2ef`
   pages with white cards, after Ploy, came first.)
@@ -99,8 +137,8 @@ and the C stay as placeholders. On this branch these override the rules below:
   in site.css (the home's `#nav` and the sheets' `.top nav`) and `.tb-nav` in tokens.css (the React
   `TopBar`, which puts the two pills last whatever `NAV`'s order) carry the same numbers; under
   960px the links sit closer. Phones keep Menu; its sheet lists the row's order. Detail pages keep
-  only their back link. A page's headline now starts at **(35, 134) at 1440×900** (the bar's 62px,
-  then `clamp(44px, 5vw, 88px)`); this replaces (35, 235) and the stacked nav in the rules below.
+  only their back link. A page's headline now starts at **(35, 157) at 1440×900** (the bar's 62px,
+  then `clamp(60px, 6.6vw, 112px)`; was (35, 134) until 17 Dec 2026; (16, 122) on a phone); this replaces (35, 235) and the stacked nav in the rules below.
 - Headlines (page, section, band, footer word, big numbers, the phone menu's links) are **Bebas Neue
   capitals** (the owner picked it from a sheet of free condensed faces; FK Screamer, Ploy's, is
   paid). Everything else stays Geist. `.hd-xl` `clamp(48px, 9vw, 148px)/.86`, `.hd-2`

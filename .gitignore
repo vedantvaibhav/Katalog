@@ -4,3 +4,6 @@ dist
 
 # the converter's working files: sampled points, 60+ MB each, made again in seconds
 gen/new-clothes/work/
+
+# the hero turns' working files: frames and cut-outs, about 1 GB, made again in minutes
+gen/hero-turns/work/

@@ -1,15 +1,9 @@
-// The hand-over from the wheel to the board (the owner, 2 Dec 2026: not the whole circle, "just
-// one picture that sort of goes inside"). Once the wheel's last stage has held, the winner on its
-// shelf leaves the scene and goes down the page into the board, which follows the wheel directly:
-// it arrives in the middle of the board as the board comes to rest, with the headline under it.
-// The picture that travels is the board's own (Board.jsx draws it and works out how far it has
-// come, from where the board is on the screen). This is the little the two scenes share:
-//   DROP  how long the wheel stays held while the picture sets off, in viewport heights; the
-//         board then has one more viewport height to come up, so the whole way is DROP + 1
-//   p     how far the picture has come: 0 on the shelf, 1 in the board (the board writes it,
-//         gliding as everything on the page does; the wheel hides the shelf's picture meanwhile)
-//   el    where the shelf's picture is (the wheel writes it)
-// snappier at the owner's word (2 Dec 2026): a shorter hold, and the picture lands with a fifth of
-// the way still to go and catches up quicker than the rest of the page (Board.jsx: LAND, TAU_HAND)
+// What the wheel and the board share. Until 17 Dec 2026 the winner on the wheel's last shelf flew down
+// the page into the board; the owner then asked for the board's picture to "appear once the whole loop
+// goes away" instead, so nothing travels: the wheel keeps its picture and leaves with the page, and the
+// board's control fades in once the board is up (Board.jsx, SHOW_AT).
+//   DROP  how long the wheel stays held after its last stage while its line and other circles fade, in
+//         viewport heights
+//   p, el left from the hand-over: p stays 0, so the wheel never hides its shelf's picture
 export const DROP = 0.35;
 export const hand = { p: 0, el: null };

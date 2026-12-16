@@ -1,8 +1,9 @@
 // The heart of /loop, held on screen while you scroll, straight after the wheel. It opens on ONE
 // picture, the control, in the middle of the board, with the headline under it ("Your photo.
-// Hundreds of takes."): the winner that left the wheel's last scene (hand.js) comes down
-// the page as the board comes up and lands there, never crossing the words, which sit under the
-// board. Then, as you scroll, the words under the board change step by step: three variations
+// Hundreds of takes."). It appears there (a short fade and rise) once the wheel has gone off the
+// screen and the board has come up: nothing travels from the wheel any more (the owner, 17 Dec 2026:
+// "don't make the pic come from the circle… appear once the whole loop goes away"). It never
+// crosses the words, which sit under the board. Then, as you scroll, the words under the board change step by step: three variations
 // appear beside the control; the four go to their places and the board grows out of them to three
 // hundred (the count climbing, the one orange thing); it thins out, 300 → 40 → 8 → 1, until one
 // variation is left and steps forward, the grid behind it blurring away so it stands alone (the
@@ -28,7 +29,7 @@ import { board, cellRect, GRIDS, SEED_LOOKS, WIN_LOOK, LEVELS } from './tiles.js
 import { painter } from './painter.js';
 import { useStill } from './fx.jsx';
 import { useLooks } from './pics.js';
-import { hand, DROP } from './hand.js';
+import { DROP } from './hand.js';
 
 // what the words say: the headline first, then for each step the count and one line
 // (the owner's positioning, 2 Dec 2026: the brand's pictures are the control, we test variations
@@ -50,8 +51,8 @@ const GROW0 = ALONE + THREE;
 const FUN0 = GROW0 + GROW + PAUSE;
 const TALL = FUN0 + 3 * STEP + END;
 const TAU = 0.45;
-/** The picture coming down from the wheel: it lands with a fifth of its way still to scroll, on a quicker clock. */
-const LAND = 0.8, TAU_HAND = 0.26;
+/** The control appearing once the board is up (top of the board this far down the screen, or less), on a quicker clock. */
+const SHOW_AT = 0.04, TAU_SHOW = 0.3;
 const GAP = 2;
 
 const clamp01 = (t) => Math.max(0, Math.min(1, t));
@@ -133,7 +134,7 @@ export function Board() {
     useEffect(() => {
         if (reduce) return;
         let raf = 0, last = 0;
-        // where the board is now: p the control's way here from the wheel's shelf (0 there, 1 here),
+        // where the board is now: p the control shown (0 hidden, 1 in place),
         // v the three variations out, g grown, s the cut, w the winner forward
         const now = { p: 0, v: 0, g: 0, s: 0, w: 0, live: false };
         const put = { n: -1, s: -1, w: -1, count: -1, away: -1, parked: false };
@@ -150,13 +151,10 @@ export function Board() {
             if (!el || !bd || !W) return;
             const vh = window.innerHeight;
             const top = el.getBoundingClientRect().top;
-            // the control sets off from the wheel's shelf DROP before the wheel lets go, and the
-            // board then has a screen's height to come up: that whole stretch is its way here
-            const way = (1 + DROP) * vh;
-            // off screen: before that stretch the picture is still on its shelf, after the board it is here
-            if (top > way + 60 || top < -(TALL + 1) * vh) {
+            // off screen: the control is hidden until the board is up
+            if (top > (1 + DROP) * vh + 60 || top < -(TALL + 1) * vh) {
                 if (top > 0 && !put.parked && seedRefs.current[0]) { seedRefs.current[0].style.opacity = '0'; put.parked = true; }
-                hand.p = top > 0 ? 0 : 1;
+                now.p = top > 0 ? 0 : 1;
                 now.live = false;
                 return;
             }
@@ -170,15 +168,13 @@ export function Board() {
             const sT = y < FUN0 ? 0 : Math.min(3, Math.floor((y - FUN0) / STEP) + 1);
             const wT = sT === 3 && now.s > 2.9 ? 1 : 0;
             const k = now.live ? 1 - Math.exp(-dt / TAU) : 1;
-            now.p += (clamp01((1 - top / way) / LAND) - now.p) * (now.live ? 1 - Math.exp(-dt / TAU_HAND) : 1);
+            now.p += ((top <= SHOW_AT * vh ? 1 : 0) - now.p) * (now.live ? 1 - Math.exp(-dt / TAU_SHOW) : 1);
             now.v += (vT - now.v) * k;
             now.g += (gT - now.g) * k;
             now.s += (sT - now.s) * k;
             now.w += (wT - now.w) * (now.live ? 1 - Math.exp(-dt / (TAU * 1.2)) : 1);
             now.live = true;
             const { p, v, g, s, w } = now;
-            hand.p = p;
-            const flying = p < 0.999 && hand.el;
 
             // the board: how many tiles are out, which cut, how far the winner has stepped forward
             const n = g < 0.002 ? 0 : 4 + 296 * g;
@@ -214,15 +210,10 @@ export function Board() {
                 let box = mix(j === 0 ? mix(one, row, ev) : row, cellRect(r, c, W, H, GAP, cols, rows), eg);
                 let alpha = clamp01(1 + (sd.k - s) * 2.5), lift = 0;
                 if (j === 0) {
-                    // on its way down from the wheel's shelf: its middle between where the shelf's
-                    // picture is and here; it grows late, so it is never large while still low on the screen
-                    if (flying) {
-                        const from = hand.el.getBoundingClientRect(), to = bd.getBoundingClientRect();
-                        const bw2 = lerp(from.width, box.w, p * p), bh2 = lerp(from.height, box.h, p * p);
-                        const cx = lerp(from.left + from.width / 2 - to.left, box.x + box.w / 2, p), cy = lerp(from.top + from.height / 2 - to.top, box.y + box.h / 2, p);
-                        box = { x: cx - bw2 / 2, y: cy - bh2 / 2, w: bw2, h: bh2 };
-                    }
-                    if (p <= 0.003) alpha = 0;
+                    // appearing: a fade, a little rise and a touch of growth, round its own middle
+                    const ep = ease(clamp01(p)), k2 = 0.94 + 0.06 * ep;
+                    box = { x: box.x + box.w * (1 - k2) / 2, y: box.y + box.h * (1 - k2) / 2, w: box.w * k2, h: box.h * k2 };
+                    alpha *= ep; lift = (1 - ep) * 18;
                 } else {
                     // a variation comes out a little after the one before it
                     const a = ease(clamp01(v * 2.4 - (j - 1) * 0.45));

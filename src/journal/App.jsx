@@ -25,7 +25,7 @@ function setMeta(title, desc) {
 
 function NotFound({ slug }) {
     return (
-        <section className="wrap pt-[clamp(44px,5vw,88px)]">
+        <section className="wrap pt-[clamp(60px,6.6vw,112px)]">
             <div className="intro">
                 <Rise as="h1" now className="intro-h hd-xl">This read has wandered off.</Rise>
                 <Rise as="p" now i={1} className="intro-p t-body">Nothing is filed under “{slug}”. Try one of these instead, or see every read.</Rise>
