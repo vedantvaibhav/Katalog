@@ -61,15 +61,18 @@ and the C stay as placeholders. On this branch these override the rules below:
   two more of the case's numbers and a link into it (all from `src/cases.js`); the night's log has the
   headphones bouncing beside it.
 - **The owner's pass after that (16 Dec 2026, Lusion's hero as the reference, "the 3D thing, and then
-  I can play around it")**: the hero's products are a **real-time three.js scene** (`src/home/hero3d.js`,
-  loaded only with WebGL2 and no reduced motion, `src/home/webgl.js`; otherwise the old looped videos,
-  `startProps`). Twelve products on wide screens, eight on phones (`WIDE`/`PHONE`), the GLBs from
-  Blender in `public/models/props/` (headphones, lipstick, perfume, phone, protein, ring, serum,
-  watch). Each sits on a spring to its place; the pointer clears a space round itself, carries and
-  spins what it sweeps through, and a click throws everything near it outward; they knock into each
-  other and settle back. The canvas paints the studio's lime itself (`scene.background`), because
-  three's glass refracts only what is drawn behind it (a transparent canvas made the perfume a white
-  block); glass is front side only, the juice and oil inside it solid. `window.__hero3d` in dev.
+  I can play around it")**: the hero is a **real-time three.js scene** (`src/home/hero3d.js`, loaded
+  only with WebGL2 and no reduced motion, `src/home/webgl.js`; otherwise the old looped videos,
+  `startProps`). Then the owner: "do exactly what Lusion does… pick one shape, do it nicely" (Lusion
+  piles one shape, a six-armed pipe joint, in three finishes). Ours is **one shape, the K** (the
+  logo's path, read from `#mark` in index.html, extruded thick with a rounded bevel), 38 on wide
+  screens and 22 on phones, in glossy green `#22c55e`, glossy ink and soft white (Neutral tone
+  mapping: AgX turned the green pastel). All are drawn to a line across the box and pile up round
+  the words: the headline and its buttons are a soft wall the Ks slide off, so the words stay
+  readable. They knock into each other and tumble; the pointer is a big unseen ball that ploughs
+  through the pile; a click throws everything near it. They shade each other (one shadow-casting
+  key light, no floor). The products tried first in the hero (Blender GLBs in
+  `public/models/props/`) are no longer loaded. `window.__hero3d` in dev.
   **"A team that never sleeps."** is now a dark night panel (`.night-shift`, `src/home/night.js`):
   a clock runs 11 PM → 8 AM in 10 s once it is on screen, a moon crosses the night to a lime sun, each
   line of the log lights up as its time passes, three counts climb (pages watched, takes made, tests
