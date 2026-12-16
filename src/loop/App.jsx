@@ -2,9 +2,9 @@
 // merge into one"; /cro now forwards here), in the order the owner dictated the same day and
 // trimmed after seeing it. White, KTLG's house style; the two held scenes glide on their own clock
 // (time constant 0.45 s).
-//   the wheel (held, Wheel.jsx): the ring round the opening words, all of it on screen on landing
-//     → the six stages, each circle playing its stage (Scenes.jsx)
-//     → the winner leaves the last scene's shelf and goes down into the board (hand.js)
+//   the ring (Wheel.jsx): the ring round the opening words, turning on its own, one circle at a time
+//     playing its stage (Scenes.jsx); scrolling bursts it outward and away as the board comes up
+//     (16 Dec 2026, the owner: no stage-by-stage explanation, "just move away to the section below")
 //   → the board (held, Board.jsx: the board on top, the words centred under it): it lands as the
 //     one control, "Your photo. Hundreds of takes." under it; then, the count and its
 //     line together, 3 takes → 300 → 40 → 8 → 1 winner, the grid blurring away behind it
